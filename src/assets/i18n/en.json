@@ -436,6 +436,7 @@
   },
   "overtime-management": {
     "title": "Overtime Management",
+    
     "overtime-list": {
       "employee-number": "Employee Number",
       "status": "Status",
@@ -952,7 +953,7 @@
       "attendance-status": "Attendance Types",
       "business-details-title": "Entry Details",
       "day-type": "Day Type",
-      
+
       "entry-type": "Entry Type",
       "projects": "Projects",
       "break-name": "Break Name",
