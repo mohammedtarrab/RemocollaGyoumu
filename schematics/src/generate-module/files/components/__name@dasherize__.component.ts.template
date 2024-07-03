@@ -1,0 +1,15 @@
+import { Component, OnInit } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
+import { availableRoutes } from 'src/app/core/constants/routes';
+
+@Component({
+  selector: '<%= dasherize(name)%>',
+  templateUrl: './<%= dasherize(name)%>.component.html',
+  styleUrls: ['./<%= dasherize(name)%>.component.scss'],
+})
+
+export class <%= classify(name)%>Component implements OnInit {
+  accessTranslation = availableRoutes.<%=camelize(name)%>
+  constructor(){}
+  ngOnInit(): void {}
+}

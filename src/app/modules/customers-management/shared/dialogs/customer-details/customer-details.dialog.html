@@ -1,0 +1,25 @@
+<app-custom-dialog
+  [headerTemplate]="headerTemplate"
+  [footerTemplate]="footerTemplate"
+  [hideClose]="true"
+  [messageTemplate]="message"></app-custom-dialog>
+
+<ng-template #headerTemplate>
+  <p class="mat-display-1">Customer Details</p>
+</ng-template>
+<ng-template #message>
+  <div class="mat-typography" *ngIf="customerDetailsFormGroup"></div>
+</ng-template>
+<ng-template #footerTemplate>
+  <button mat-stroked-button color="accent" class="bg-white" (click)="cancel()">
+    {{ 'buttons.cancel' | translate }}
+  </button>
+  <button
+    *ngIf="data.editMode"
+    mat-stroked-button
+    color="primary"
+    class="bg-white"
+    [disabled]="customerDetailsFormGroup.invalid">
+    {{ 'buttons.save' | translate }}
+  </button>
+</ng-template>

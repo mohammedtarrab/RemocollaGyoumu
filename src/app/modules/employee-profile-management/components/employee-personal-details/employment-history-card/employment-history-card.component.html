@@ -1,0 +1,28 @@
+<div class="epm-parent-container" *ngIf="cardName !== currentEdit">
+  <div class="emp-history sticky-position">
+    <div>
+      {{ accessTranslation + '.join-date' | translate }}
+    </div>
+    <div>
+      {{ accessTranslation + '.company-name' | translate }}
+    </div>
+    <div>
+      {{ accessTranslation + '.department' | translate }}
+    </div>
+    <div>
+      {{ accessTranslation + '.resigning-date' | translate }}
+    </div>
+  </div>
+  <div class="emp-history" *ngFor="let history of getData()">
+    <p>{{ history.joining_date | dateTranslate: translateService.currentLang }}</p>
+    <p>{{ history.company_name }}</p>
+    <p>{{ history.department }}</p>
+    <p>{{ history.resigning_date | dateTranslate: translateService.currentLang }}</p>
+  </div>
+</div>
+<div class="edit-icon" *ngIf="cardName !== currentEdit">
+  <button mat-stroked-button color="yellow" (click)="openEdit()" [matTooltip]="'buttons.edit' | translate">
+    <mat-icon svgIcon="edit_list"></mat-icon>
+  </button>
+</div>
+<epm-edit-history-section *ngIf="cardName === currentEdit"></epm-edit-history-section>

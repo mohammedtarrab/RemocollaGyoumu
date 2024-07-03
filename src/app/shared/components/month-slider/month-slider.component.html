@@ -1,0 +1,11 @@
+<div class="monthSlider" *ngIf="months.length && currentMonth >= 0">
+  <div class="arrow" (click)="back()" *ngIf="currentMonth === 1"></div>
+  <mat-icon class="arrow" (click)="back()" *ngIf="currentMonth > 1" svgIcon="arrow_left"></mat-icon>
+  <div class="sliderContent">
+    <span class="monthName">{{ translationAccess + '.' + months[currentMonth].monthName | translate }}</span>
+    <span class="monthRange">{{ dayStartMonth | dateNoYear: translate.currentLang }}</span>
+    ~<span class="monthRange">{{ dayEndMonth | dateNoYear: translate.currentLang }}</span>
+  </div>
+  <mat-icon class="arrow" (click)="forward()" *ngIf="currentMonth < months.length - 1" svgIcon="arrow_right"></mat-icon>
+  <div class="arrow" (click)="back()" *ngIf="currentMonth === months.length - 1"></div>
+</div>

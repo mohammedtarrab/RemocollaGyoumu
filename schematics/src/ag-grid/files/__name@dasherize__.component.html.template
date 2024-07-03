@@ -1,0 +1,28 @@
+<mat-drawer-container hasBackdrop="true" class="wrapper">
+  <mat-drawer #drawer mode="over" position="end">
+    <app-filter-table
+      [drawer]="drawer"
+      [fields]="listOfInputs"
+      [gridOptions]="gridOptions"
+      [outFilter]="true"
+      (paginationConfig)="updateFilter($event)"
+      [accessTranslation]="accessTranslation"></app-filter-table>
+  </mat-drawer>
+  <mat-drawer-content>
+    <ag-grid-angular
+      class="ag-theme-balham list-grid"
+      [gridOptions]="gridOptions"
+      (gridReady)="gridReady($event)"
+      [overlayNoRowsTemplate]="noRowsTemplate"
+      [headerHeight]="60"
+      [suppressPaginationPanel]="true"
+      [rowHeight]="50"
+      style="height: 650px">
+    </ag-grid-angular>
+    <app-grid-paginate
+      [paginationConfig]="paginationConfig"
+      [gridOptions]="gridOptions"
+      (newData)="updatePage($event)">
+    </app-grid-paginate>
+  </mat-drawer-content>
+</mat-drawer-container>

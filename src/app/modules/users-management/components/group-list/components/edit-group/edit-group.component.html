@@ -1,0 +1,50 @@
+<div class="group-edit">
+  <div class="group-header">
+    <h4 class="mat-subheading-1">{{ accessTranslation + '.edit-group' | translate }} - {{ groupName }}</h4>
+  </div>
+  <form [formGroup]="formGroup" (ngSubmit)="onUpdateGroup()" class="group-form-container">
+    <div class="group-details-container">
+      <div class="group-section gr-na">
+        <mat-form-field appearance="outline">
+          <mat-label>{{ accessTranslation + '.group-name' | translate }}</mat-label>
+          <input matInput autocomplete="off" formControlName="name" />
+          <mat-error><app-error-viewer [control]="getControl('name')"></app-error-viewer></mat-error>
+        </mat-form-field>
+        <app-color-picker [colors]="colors" [colorControl]="formGroup.get('color')"></app-color-picker>
+      </div>
+      <div class="group-section">
+        <mat-form-field appearance="outline" class="textarea">
+          <mat-label>{{ accessTranslation + '.description' | translate }}</mat-label>
+          <textarea name="" id="" cols="10" rows="4" formControlName="description" matInput></textarea>
+        </mat-form-field>
+      </div>
+      <div class="group-section group-details">
+        <div>
+          <p class="mat-display-1 green" style="margin-bottom: 1rem !important">
+            {{ accessTranslation + '.edit-group-roles' | translate }}:
+          </p>
+          <app-roles-group [editGroup]="formGroup"></app-roles-group>
+        </div>
+        <div>
+          <p class="mat-display-1 green" style="margin-bottom: 1rem !important">
+            {{ accessTranslation + '.edit-group-users' | translate }}:
+          </p>
+          <app-users-group [editGroup]="formGroup"></app-users-group>
+        </div>
+      </div>
+    </div>
+    <div class="footer-actions">
+      <button type="button" mat-stroked-button color="accent" (click)="cancel()">
+        {{ accessTranslation + '.cancel' | translate }}
+      </button>
+      <button
+        type="submit"
+        mat-stroked-button
+        [color]="formGroup.invalid ? 'accent' : 'primary'"
+        [style.cursor]="formGroup.invalid ? 'not-allowed' : 'pointer'"
+        [disabled]="formGroup.invalid">
+        {{ accessTranslation + '.save' | translate }}
+      </button>
+    </div>
+  </form>
+</div>

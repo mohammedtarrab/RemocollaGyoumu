@@ -1,0 +1,23 @@
+.card {
+  width: 100%;
+  background-color: var(--white);
+  border-radius: var(--borderRadius);
+  padding: 1rem 2rem;
+
+  h6 {
+    color: var(--accentColor);
+    font-weight: 700;
+    font-size: 24px;
+    padding: 0.5rem 0 1rem;
+    margin: 0;
+  }
+}
+.bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  .buttons {
+    display: flex;
+    align-items: center;
+  }
+}

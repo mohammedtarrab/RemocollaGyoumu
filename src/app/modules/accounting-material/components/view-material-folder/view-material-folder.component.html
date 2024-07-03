@@ -1,0 +1,106 @@
+<div class="wrapper">
+  <div class="body">
+    <mat-tab-group>
+      <mat-tab [label]="accessTranslation + '.details' | translate">
+        <div class="folder-details">
+          <h5 class="folder-details-header mat-body-1 accent">
+            {{ accessTranslation + '.folder-details' | translate }}
+          </h5>
+          <div class="folder-details-grid">
+            <div class="item">
+              <span class="mat-display-2 green"> {{ accessTranslation + '.folder-number' | translate }} </span>
+              <span class="mat-body-2 accent br">{{ data?.number }}</span>
+            </div>
+            <div class="item">
+              <span class="mat-display-2 green"> {{ accessTranslation + '.client-name' | translate }} </span>
+              <span class="mat-body-2 accent br">{{ data?.client }}</span>
+            </div>
+            <div class="item">
+              <span class="mat-display-2 green"> {{ accessTranslation + '.date' | translate }} </span>
+              <span class="mat-body-2 accent">{{ data?.date | dateTranslate: translate.currentLang }}</span>
+            </div>
+            <div class="item">
+              <span class="mat-display-2 green"> {{ accessTranslation + '.amount-of-money' | translate }} </span>
+              <span class="mat-body-2 accent br">{{ data?.amount ? data?.amount + '¥' : '' }}</span>
+            </div>
+            <div class="item">
+              <span class="mat-display-2 green"> {{ accessTranslation + '.folder-title' | translate }} </span>
+              <span class="mat-body-2 accent br">{{ data?.title }}</span>
+            </div>
+            <div class="item">
+              <span class="mat-display-2 green"> {{ accessTranslation + '.notes' | translate }} </span>
+              <span class="mat-body-2 accent br">{{ data?.notes }}</span>
+            </div>
+          </div>
+        </div>
+        <div class="transaction-record">
+          <h5 class="transaction-record-header mat-body-1 accent">
+            {{ accessTranslation + '.transaction-record' | translate }}
+          </h5>
+          <app-transactions-record [rowData]="rowData" *ngIf="rowData"></app-transactions-record>
+        </div>
+      </mat-tab>
+      <mat-tab [label]="accessTranslation + '.files' | translate">
+        <div class="files-header">
+          <button mat-stroked-button color="primary" class="bg-white" (click)="upload.click()">
+            <mat-icon svgIcon="add_file_icon"></mat-icon>
+            <span>
+              {{ accessTranslation + '.add-file' | translate }}
+            </span>
+          </button>
+          <input type="file" (change)="addFile($event)" #upload />
+          <button
+            class="view-btn"
+            (click)="changeSortLayout()"
+            [matTooltip]="accessTranslation + '.layout' | translate">
+            <mat-icon>table_view</mat-icon>
+          </button>
+        </div>
+        <div class="files-view-gr sort-layout-{{ sortLayout }}">
+          <div class="{{ sortLayout }}" *ngFor="let file of data?.files">
+            <div class="img-wrapper">
+              <img *ngIf="file.fileName.includes('xlsx'); else pdf" src="assets/icons/excel.svg" />
+              <ng-template #pdf>
+                <img *ngIf="file.extension.includes('pdf'); else docx" src="assets/icons/pdf.svg" />
+              </ng-template>
+              <ng-template #docx>
+                <img
+                  *ngIf="file.fileName.includes('docx') || file.fileName.includes('doc'); else pptx"
+                  src="assets/icons/word.svg" />
+              </ng-template>
+              <ng-template #pptx>
+                <img *ngIf="file.fileName.includes('pptx'); else image" src="assets/icons/powerpoint.svg" />
+              </ng-template>
+              <ng-template #image>
+                <img *ngIf="file.extension.includes('image'); else document" src="assets/icons/image.svg" />
+              </ng-template>
+              <ng-template #document>
+                <img src="assets/icons/document.svg" />
+              </ng-template>
+            </div>
+            <div class="content accent">
+              <span class="mat-body-2" [matTooltip]="file.fileName">{{ file.fileName }}</span>
+              <span class="date"> {{ file.createdAt | dateTranslate: translate.currentLang }}</span>
+            </div>
+            <button mat-icon-button class="more-btn" [matMenuTriggerFor]="menu">
+              <mat-icon svgIcon="more_icon" style="rotate: 90deg"></mat-icon>
+            </button>
+            <mat-menu #menu="matMenu" class="menu">
+              <button mat-menu-item class="download-btn" (click)="downloadFile(file)">
+                <mat-icon svgIcon="download_icon"></mat-icon>
+                <span>{{ 'buttons.download' | translate }}</span>
+              </button>
+              <button mat-menu-item class="delete-btn" (click)="deleteFile(file)">
+                <mat-icon svgIcon="delete_bin"></mat-icon>
+                <span>{{ 'buttons.delete' | translate }}</span>
+              </button>
+            </mat-menu>
+          </div>
+        </div>
+        <span *ngIf="data?.files.length == 0" class="no-data-msg">
+          {{ 'overlay.message' | translate }}
+        </span>
+      </mat-tab>
+    </mat-tab-group>
+  </div>
+</div>

@@ -1,0 +1,12 @@
+<div class="list-wrapper">
+  <ag-grid-angular
+    class="ag-theme-balham list-grid"
+    [gridOptions]="gridOptions"
+    (gridReady)="gridReady($event)"
+    [headerHeight]="60"
+    [suppressPaginationPanel]="true"
+    [rowHeight]="50">
+  </ag-grid-angular>
+  <app-grid-paginate [paginationConfig]="paginationConfig" [gridOptions]="gridOptions" (newData)="updatePage($event)">
+  </app-grid-paginate>
+</div>

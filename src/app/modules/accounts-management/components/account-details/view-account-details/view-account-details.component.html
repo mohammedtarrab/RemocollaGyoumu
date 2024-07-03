@@ -1,0 +1,63 @@
+<mat-card class="card-wrapper mb-1" *ngIf="account as d">
+  <button
+    mat-stroked-button
+    color="yellow"
+    class="card-heading-icon"
+    matTooltipPosition="above"
+    [matTooltip]="!accountsService.isAccountDirector() ? ('permission-needed' | translate) : null"
+    [ngClass]="{ 'custom-disabled-button': !accountsService.isAccountDirector() }"
+    (click)="editAccount()">
+    <mat-icon svgIcon="edit_list"></mat-icon>
+  </button>
+
+  <mat-card-content>
+    <div class="details-container">
+      <div class="column">
+        <div class="row-data">
+          <mat-icon svgIcon="bank_icon" class="bank-icon"></mat-icon>
+          <div class="key">{{ accessTranslation + '.bank-name' | translate }}</div>
+          <div class="value br">{{ d.bankName }}</div>
+        </div>
+        <div class="row-data">
+          <div class="key">{{ accessTranslation + '.branch-name' | translate }}</div>
+          <div class="value br">{{ d.branchName }}</div>
+        </div>
+        <div class="row-data">
+          <div class="key">{{ accessTranslation + '.person-in-charge' | translate }}</div>
+          <div class="value br">{{ d.personInCharge | nameJapan }}</div>
+        </div>
+        <div class="row-data">
+          <div class="key">{{ accessTranslation + '.categories' | translate }}</div>
+          <div class="value">
+            <ng-container *ngFor="let cat of d.categories; last as last">
+              <span class="br">{{ cat.name }}</span> <ng-container *ngIf="!last"> - </ng-container>
+            </ng-container>
+          </div>
+        </div>
+        <div class="row-data">
+          <div class="key">{{ accessTranslation + '.summary' | translate }}</div>
+          <div class="value br">{{ d.summary }}</div>
+        </div>
+      </div>
+
+      <div class="column">
+        <div class="row-data">
+          <div class="key">{{ accessTranslation + '.account-name' | translate }}</div>
+          <div class="value br">{{ d.accountName }}</div>
+        </div>
+        <div class="row-data">
+          <div class="key">{{ accessTranslation + '.account-type' | translate }}</div>
+          <div class="value br">{{ account.accountType.type }}</div>
+        </div>
+        <div class="row-data">
+          <div class="key">{{ accessTranslation + '.account-number' | translate }}</div>
+          <div class="value br">{{ d.accountNumber }}</div>
+        </div>
+        <div class="row-data">
+          <div class="key">{{ accessTranslation + '.use' | translate }}</div>
+          <div class="value br">{{ d.use }}</div>
+        </div>
+      </div>
+    </div>
+  </mat-card-content>
+</mat-card>

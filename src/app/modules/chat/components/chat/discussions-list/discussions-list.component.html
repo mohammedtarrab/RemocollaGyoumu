@@ -1,0 +1,32 @@
+<div class="discussions-list-container" (dragover)="onDragOver($event)">
+  <div class="discussions-list-header"></div>
+  <div class="discussions-list">
+    <app-discussion *ngFor="let discussion of discussions$ | async" [discussion]="discussion"></app-discussion>
+  </div>
+  <ngx-dropzone
+    #drop
+    [disableClick]="true"
+    (change)="onSelect($event)"
+    class="drop-files"
+    [maxFileSize]="5000000"
+    [ngClass]="{ 'ngx-disabled': !view }"
+    *ngIf="view">
+    <ngx-dropzone-label>Drop it</ngx-dropzone-label>
+    <ngx-dropzone-preview *ngFor="let f of files" [removable]="true" (removed)="onRemove(f)">
+      <ngx-dropzone-label>
+        <img *ngIf="f?.type?.includes('image')" class="show-file" [src]="f | sanitizerUrl" />
+        {{ f.name }}
+      </ngx-dropzone-label>
+    </ngx-dropzone-preview>
+  </ngx-dropzone>
+
+  <div class="discussions-list-footer">
+    <input placeholder="Start a discussion" [(ngModel)]="subject" />
+    <div class="add-file">
+      <mat-icon (click)="open()" svgIcon="attachment_icon" color="primary"></mat-icon>
+    </div>
+    <div>
+      <mat-icon (click)="createDiscussion()" svgIcon="send_icon" color="primary" class="send-icon"></mat-icon>
+    </div>
+  </div>
+</div>

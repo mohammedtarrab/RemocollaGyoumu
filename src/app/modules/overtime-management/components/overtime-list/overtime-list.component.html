@@ -1,0 +1,48 @@
+<mat-drawer-container hasBackdrop="true" class="wrapper">
+  <mat-drawer #drawer mode="over" position="end">
+    <app-filter-table
+      [drawer]="drawer"
+      [fields]="listOfInputs"
+      [gridOptions]="gridOptions"
+      [outFilter]="true"
+      (paginationConfig)="updateFilter($event)"
+      [accessTranslation]="accessTranslation"></app-filter-table>
+  </mat-drawer>
+  <mat-drawer-content>
+    <div class="overtime-list-wrapper">
+      <div class="control-buttons">
+        <div class="left">
+          <app-datepicker
+            [month]="true"
+            [day]="false"
+            (newDate)="updateDate($event)"
+            [dateQuery]="currentYear"></app-datepicker>
+        </div>
+        <div class="center">
+          {{ date | rangeDate: transChild.currentLang }}
+        </div>
+        <div class="right">
+          <button mat-stroked-button color="primary" class="filter" (click)="drawer.toggle()">
+            <mat-icon svgIcon="filter" class="mr-05 mb-05"></mat-icon>
+            {{ 'filter.title' | translate }}
+          </button>
+        </div>
+      </div>
+      <ag-grid-angular
+        class="ag-theme-balham list-grid"
+        [gridOptions]="gridOptions"
+        (gridReady)="gridReady($event)"
+        [overlayNoRowsTemplate]="noRowsTemplate"
+        [headerHeight]="60"
+        [suppressPaginationPanel]="true"
+        [rowHeight]="50"
+        style="height: 650px">
+      </ag-grid-angular>
+      <app-grid-paginate
+        [paginationConfig]="paginationConfig"
+        [gridOptions]="gridOptions"
+        (newData)="updatePage($event)">
+      </app-grid-paginate>
+    </div>
+  </mat-drawer-content>
+</mat-drawer-container>

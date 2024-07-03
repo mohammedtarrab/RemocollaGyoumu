@@ -1,0 +1,136 @@
+.dialog-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow-x: hidden !important;
+  box-sizing: border-box;
+  background-color: var(--white);
+  // padding: 10px;
+  border-radius: 10px;
+
+  .dialog-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--white);
+    padding: 0rem 1.6rem;
+    border-radius: 0;
+    color: var(--primaryColor);
+
+    border-bottom: solid 2px var(--primaryColor);
+
+    ::ng-deep {
+      line {
+        stroke: var(--primaryColor);
+      }
+    }
+  }
+
+  .message-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    // justify-content: center;
+    text-align: center;
+    row-gap: 1.4em;
+    height: 100%;
+  }
+
+  .section-container {
+    padding: 0.5rem 0.8rem;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    overflow-x: hidden;
+    height: 100%;
+    row-gap: 1rem;
+    // justify-content: center;
+    background-color: var(--white);
+
+    .dialog-section {
+      display: flex;
+      flex-direction: column;
+      height: max-content;
+      border-radius: 10px;
+      background: var(--white);
+      padding: 20px 15px;
+      margin: 10px;
+      flex-grow: 1;
+      font-size: 14px;
+      box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.1);
+    }
+  }
+
+  .close {
+    cursor: pointer !important;
+  }
+
+  // .dialog-footer:has(:last-child:nth-child(2)) {
+  //   justify-content: flex-end !important;
+  // }
+
+  .dialog-footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-grow: 1;
+
+    gap: 1rem;
+    margin: 1rem 0;
+    padding: 0 1.5rem 0 0;
+  }
+}
+// :host {
+//   position: relative;
+//   width: 100%;
+//   height: 100%;
+//   display: block;
+// }
+:host ::ng-deep {
+  .dialog-footer .mat-stroked-button {
+    min-width: 100px !important;
+    width: fit-content !important;
+  }
+
+  .mat-icon-button {
+    background-color: var(--white) !important;
+    border: 1px solid var(--primaryColor) !important;
+    border-radius: 5px !important;
+    margin-top: -8px !important;
+    line-height: 0px !important;
+  }
+
+  // .section-container .mat-stroked-button {
+  //   width: 0px !important;
+  //   height: 0px !important;
+  // }
+
+  .mat-grid-list {
+    padding-bottom: 15px !important;
+  }
+
+  .mat-grid-tile-content {
+    right: unset;
+    left: 8px;
+  }
+}
+
+// .loader {
+//   position: absolute;
+//   top: 50%;
+//   left: 50%;
+//   translate: -50% -50%;
+//   width: 100%;
+//   height: 100%;
+//   // width: 100%;
+//   // height: 100%;
+//   // display: flex;
+//   // justify-content: center;
+//   // align-items: center;
+//   background-color: rgba($color: #fff, $alpha: 0.5);
+//   z-index: 100000;
+//   // filter: blur(5px);
+// }
+// .blur {
+//   filter: blur(5px);
+// }

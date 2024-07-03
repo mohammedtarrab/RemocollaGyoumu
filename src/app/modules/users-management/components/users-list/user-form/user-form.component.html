@@ -1,0 +1,210 @@
+<div class="dialog-container">
+  <div class="dialog-header">
+    <h4 class="accent mat-subheading-1">
+      {{
+        editMode
+          ? (accessTranslation + '.edit' | translate) + ' - ' + userName
+          : (accessTranslation + '.add-new-user' | translate)
+      }}
+    </h4>
+  </div>
+  <div class="dialog-body">
+    <form [formGroup]="userForm" id="userForm">
+      <div class="d-section pb-5 align-center">
+        <h5 class="mat-display-1 green">{{ accessTranslation + '.employee-number' | translate }}</h5>
+        <mat-form-field appearance="outline" class="emp-num-form-field">
+          <mat-icon *ngIf="getControl('employeeNumber').valid" matSuffix>check</mat-icon>
+          <mat-icon
+            *ngIf="getControl('employeeNumber').invalid && getControl('employeeNumber').value"
+            matSuffix
+            class="invalid-number-icon"
+            >clear</mat-icon
+          >
+          <mat-spinner *ngIf="getControl('employeeNumber').pending" matSuffix [diameter]="18"></mat-spinner>
+          <input matInput autocomplete="off" formControlName="employeeNumber" />
+          <mat-error>
+            <app-error-viewer [control]="getControl('employeeNumber')"></app-error-viewer>
+          </mat-error>
+        </mat-form-field>
+        <span class="mat-caption">
+          <mat-icon
+            style="margin-left: 5px"
+            svgIcon="warning"
+            matTooltipPosition="above"
+            [matTooltip]="accessTranslation + '.unique' | translate"></mat-icon>
+        </span>
+      </div>
+      <div class="d-flex d-section space-between" style="gap: 3.3rem">
+        <div class="name-section w-100">
+          <div class="grid-column">
+            <h5 class="mat-display-1 green">{{ accessTranslation + '.name' | translate }}</h5>
+            <div class="name-form-field-wrapper">
+              <mat-form-field appearance="outline" class="name-form-field">
+                <mat-label>{{ accessTranslation + '.family-name' | translate }}</mat-label>
+                <input matInput formControlName="nameFamilyKanji" autocomplete="off" />
+                <mat-error><app-error-viewer [control]="getControl('nameFamilyKanji')"></app-error-viewer></mat-error>
+              </mat-form-field>
+              <mat-form-field appearance="outline" class="name-form-field">
+                <mat-label>{{ accessTranslation + '.first-name' | translate }}</mat-label>
+                <input matInput formControlName="nameKanji" autocomplete="off" />
+                <mat-error><app-error-viewer [control]="getControl('nameKanji')"></app-error-viewer></mat-error>
+              </mat-form-field>
+            </div>
+          </div>
+          <div class="grid-column">
+            <h5 class="mat-display-1 green">{{ accessTranslation + '.name-katakana' | translate }}</h5>
+            <div class="name-form-field-wrapper">
+              <mat-form-field appearance="outline" class="name-form-field">
+                <mat-label>{{ accessTranslation + '.family-name-katakana' | translate }}</mat-label>
+                <input matInput formControlName="nameFamilyKatakana" autocomplete="off" />
+                <mat-error>
+                  <app-error-viewer [control]="getControl('nameFamilyKatakana')"></app-error-viewer>
+                </mat-error>
+              </mat-form-field>
+              <mat-form-field appearance="outline" class="name-form-field">
+                <mat-label>{{ accessTranslation + '.first-name-katakana' | translate }}</mat-label>
+                <input matInput formControlName="nameKatakana" autocomplete="off" />
+                <mat-error><app-error-viewer [control]="getControl('nameKatakana')"></app-error-viewer></mat-error>
+              </mat-form-field>
+            </div>
+          </div>
+        </div>
+        <div class="name-section w-100">
+          <div class="grid-column">
+            <h5 class="mat-display-1 green">{{ accessTranslation + '.email-address' | translate }}</h5>
+            <div class="name-form-field-wrapper">
+              <mat-form-field appearance="outline" class="name-form-field">
+                <mat-icon *ngIf="getControl('email').valid" matSuffix>check</mat-icon>
+                <mat-icon
+                  *ngIf="getControl('email').invalid && getControl('email').value"
+                  matSuffix
+                  class="invalid-number-icon"
+                  >clear</mat-icon
+                >
+                <mat-spinner *ngIf="getControl('email').pending" matSuffix [diameter]="18"></mat-spinner>
+                <mat-label>{{ accessTranslation + '.email-address' | translate }}</mat-label>
+                <input matInput autocomplete="off" formControlName="email" autocomplete="off" type="email" />
+                <mat-error><app-error-viewer [control]="getControl('email')"></app-error-viewer></mat-error>
+              </mat-form-field>
+            </div>
+          </div>
+          <div class="grid-column">
+            <h5 class="mat-display-1 green">{{ accessTranslation + '.password' | translate }}</h5>
+            <div class="name-form-field-wrapper">
+              <mat-form-field appearance="outline" class="name-form-field" *ngIf="!userId">
+                <mat-label>{{ accessTranslation + '.password' | translate }}</mat-label>
+                <input
+                  matInput
+                  autocomplete="off"
+                  type="text"
+                  [ngClass]="{ 'text-secure': hide }"
+                  formControlName="password" />
+                <mat-error><app-error-viewer [control]="getControl('password')"></app-error-viewer></mat-error>
+                <mat-icon matSuffix [svgIcon]="hide ? 'password_eye' : 'eye'" (click)="hide = !hide"></mat-icon>
+              </mat-form-field>
+              <a
+                *ngIf="userId"
+                class="mat-body-2"
+                style="text-decoration: underline; cursor: pointer"
+                (click)="openChangePassword()">
+                {{ 'changePassword' | translate }}
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="d-section chips-wrapper">
+        <div class="roles">
+          <h5 *ngIf="!userId" class="mat-display-1 green">{{ accessTranslation + '.add-roles' | translate }}</h5>
+          <h5 *ngIf="userId" class="mat-display-1 green">{{ accessTranslation + '.edit-users-roles' | translate }}</h5>
+          <div class="chips">
+            <div class="roles-wrapper">
+              <mat-chip-list cdkDropList cdkDropListOrientation="horizontal">
+                <mat-chip
+                  *ngFor="let role of getRoles()"
+                  [removable]="true"
+                  (removed)="removeRole(role)"
+                  [style.backgroundColor]="role.color"
+                  [style.color]="'var(--white)'"
+                  class="single-role">
+                  {{ role.title }}
+                  <mat-icon matChipRemove>cancel</mat-icon>
+                </mat-chip>
+              </mat-chip-list>
+            </div>
+            <hr class="primary hr" />
+            <div class="select">
+              <div style="margin-top: 15px">
+                <mat-checkbox
+                  [checked]="role.selected"
+                  *ngFor="let role of allRoles"
+                  color="primary"
+                  [value]="role.id.toString()"
+                  (change)="roleFlip($event, role)"
+                  style="margin-left: 16px"
+                  ><span class="accent mat-display-1">
+                    {{ role.title }}
+                  </span>
+                </mat-checkbox>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="groups">
+          <h5 *ngIf="!userId" class="mat-display-1 green">{{ accessTranslation + '.add-groups' | translate }}</h5>
+          <h5 *ngIf="userId" class="mat-display-1 green">
+            {{ accessTranslation + '.edit-users-groups' | translate }}
+          </h5>
+          <div class="chips">
+            <div class="groups-wrapper">
+              <mat-chip-list cdkDropList cdkDropListOrientation="horizontal">
+                <mat-chip
+                  *ngFor="let group of getGroups()"
+                  [removable]="true"
+                  (removed)="removeGroup(group)"
+                  [style.backgroundColor]="group.color"
+                  class="single-group">
+                  {{ group.name }}
+                  <mat-icon matChipRemove>cancel</mat-icon>
+                </mat-chip>
+              </mat-chip-list>
+            </div>
+            <hr class="primary hr" />
+            <div class="select">
+              <div style="margin-top: 15px">
+                <ng-container *ngFor="let group of allGroups">
+                  <mat-checkbox
+                    *ngIf="!group.frozen"
+                    [checked]="group.selected"
+                    color="primary"
+                    [value]="group.id.toString()"
+                    (change)="groupFlip($event, group)"
+                    style="margin-left: 16px"
+                    ><span class="accent mat-display-1">
+                      {{ group.name }}
+                    </span>
+                  </mat-checkbox>
+                </ng-container>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <div class="dialog-actions">
+    <button mat-stroked-button color="accent" (click)="cancel()">
+      {{ accessTranslation + '.cancel' | translate }}
+    </button>
+    <button
+      mat-stroked-button
+      color="primary"
+      type="submit"
+      id="userForm"
+      (click)="submitUserForm()"
+      [disabled]="userForm.invalid || getControl('employeeNumber').pending || getControl('email').pending">
+      {{ accessTranslation + '.save' | translate }}
+    </button>
+  </div>
+</div>

@@ -1,0 +1,28 @@
+<mat-drawer-container hasBackdrop="true">
+  <mat-drawer #drawer mode="over" position="end">
+    <app-filter-table
+      [drawer]="drawer"
+      [fields]="listOfInputs"
+      [accessTranslation]="accessTranslation"
+      (paginationConfig)="updateFilter($event)"
+      [outFilter]="true"></app-filter-table>
+  </mat-drawer>
+  <div class="em-pro-container">
+    <div class="search-section">
+      <button
+        mat-stroked-button
+        color="primary"
+        class="search-btn btn-icon"
+        (click)="openFilter(drawer)"
+        [matTooltip]="'tooltip.search' | translate">
+        <mat-icon svgIcon="filter" class="mr-05"></mat-icon>
+        <span>
+          {{ 'filter.title' | translate }}
+        </span>
+      </button>
+    </div>
+    <ag-grid-angular class="ag-theme-balham grid-list" [gridOptions]="gridOptions" (gridReady)="gridReady($event)">
+    </ag-grid-angular>
+    <app-grid-paginate [paginationConfig]="paginationConfig" (newData)="updatePage($event)"></app-grid-paginate>
+  </div>
+</mat-drawer-container>

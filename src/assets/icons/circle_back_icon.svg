@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36">
+  <g id="Group_8915" data-name="Group 8915" transform="translate(-47.682 -141.682)">
+    <g id="Group_4675" data-name="Group 4675" transform="translate(48 142)">
+      <g id="Group_3829" data-name="Group 3829">
+        <g id="Rectangle_385" data-name="Rectangle 385" transform="translate(-0.318 -0.318)" fill="none" stroke="#35423f" stroke-width="3">
+          <rect width="36" height="36" rx="18" stroke="none"/>
+          <rect x="1.5" y="1.5" width="33" height="33" rx="16.5" fill="none"/>
+        </g>
+      </g>
+    </g>
+    <path id="Icon_ionic-md-arrow-round-back" data-name="Icon ionic-md-arrow-round-back" d="M21.252,12.844h-10.4l4.036-3.86a1.608,1.608,0,0,0,0-2.2,1.438,1.438,0,0,0-2.1,0L6.063,13.3a1.481,1.481,0,0,0-.438,1.089v.019A1.481,1.481,0,0,0,6.063,15.5l6.715,6.515a1.438,1.438,0,0,0,2.1,0,1.608,1.608,0,0,0,0-2.2l-4.036-3.86h10.4A1.522,1.522,0,0,0,22.735,14.4,1.506,1.506,0,0,0,21.252,12.844Z" transform="translate(51.502 145.282)" fill="#35423f"/>
+  </g>
+</svg>

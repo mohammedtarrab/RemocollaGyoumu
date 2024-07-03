@@ -1,0 +1,95 @@
+<app-custom-dialog
+  class="infoDialog"
+  [headerTemplate]="headerTemplate"
+  [sectionTemplate]="[section1, section2, section3, section4]"
+  [footerTemplate]="footerTemplate"
+  [dialogRef]="dialogRef">
+</app-custom-dialog>
+<ng-template #headerTemplate>
+  <div class="mat-typography header">
+    <span class="row-center">
+      <mat-icon class="user-icon mr-1" svgIcon="admin_icon" *ngIf="!userInfo?.image"></mat-icon>
+      <img class="user-icon" *ngIf="userInfo?.image" [src]="userInfo?.image" alt="" />
+      {{ userInfo | nameJapan }}
+    </span>
+    <button *ngIf="show" mat-stroked-button color="warn" (click)="impersonateUser()">
+      <mat-icon svgIcon="impersonate" class="impersonate-icon"></mat-icon>
+      <span style="padding-left: 5px">{{ accessTranslation + '.impersonate' | translate }}</span>
+    </button>
+  </div>
+</ng-template>
+<ng-template #section1>
+  <div class="section-wrapper">
+    <div class="section">
+      <span class="mat-display-1 br">{{ accessTranslation + '.add.name-kanji' | translate }}</span>
+      <div class="section-child">
+        <span class="mat-body-2">
+          <span> {{ userInfo | nameJapan }} </span>
+        </span>
+      </div>
+    </div>
+    <div class="section">
+      <span class="mat-display-1 br">{{ accessTranslation + '.add.name-katakana' | translate }}</span>
+      <div class="section-child">
+        <span class="mat-body-2">
+          <span> {{ (userInfo?.nameFamilyKatakana || ' ') + ' ' + (userInfo?.nameKatakana || ' ') }} </span>
+        </span>
+      </div>
+    </div>
+    <div class="section">
+      <span class="mat-display-1 br">{{ accessTranslation + '.add.employee-number' | translate }}</span>
+      <div class="section-child">
+        <span class="mat-body-2 br">
+          <span>{{ userInfo.employeeNumber }}</span>
+        </span>
+      </div>
+    </div>
+  </div>
+</ng-template>
+<ng-template #section2>
+  <div class="section-wrapper">
+    <div class="section">
+      <span class="mat-display-1">{{ accessTranslation + '.add.email-address' | translate }}</span>
+      <div class="section-child">
+        <span class="mat-body-2 br">
+          <span>{{ userInfo.email }}</span>
+        </span>
+      </div>
+    </div>
+  </div>
+</ng-template>
+<ng-template #section3>
+  <div class="section-wrapper">
+    <div class="section roles">
+      <span class="mat-display-1">{{ accessTranslation + '.roles' | translate }}</span>
+      <div class="section-child">
+        <span class="mat-body-2 br">
+          <span *ngFor="let role of userInfo.roles">{{ role.title }}</span>
+        </span>
+      </div>
+    </div>
+  </div>
+</ng-template>
+<ng-template #section4>
+  <div class="section-wrapper">
+    <div class="section groups">
+      <span class="mat-display-1">{{ accessTranslation + '.groups' | translate }}</span>
+      <div class="section-child">
+        <span class="mat-body-2">
+          <span *ngFor="let group of userInfo.groups">{{ group.name }}</span>
+        </span>
+      </div>
+    </div>
+  </div>
+</ng-template>
+<ng-template #footerTemplate>
+  <button
+    *ngIf="show"
+    mat-stroked-button
+    class="edit-btn"
+    (click)="moveToEditUser()"
+    [style.opacity]="userInfo.frozen ? '0.5' : '1'"
+    [matTooltip]="userInfo.frozen ? (accessTranslation + '.edit-inactive-user-msg' | translate) : ''">
+    {{ accessTranslation + '.edit' | translate }}
+  </button>
+</ng-template>

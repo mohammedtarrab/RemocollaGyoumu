@@ -1,0 +1,15 @@
+<app-custom-dialog [headerTemplate]="headerTemplate" [sectionTemplate]="[section1]" [footerTemplate]="footerTemplate">
+  <ng-template #headerTemplate>
+    <p>{{ name + ' ' + (accessTranslation + '.roles' | translate) }}</p>
+  </ng-template>
+  <ng-template #section1>
+    <div class="role-chips">
+      <mat-chip-list cdkDropList cdkDropListOrientation="horizontal">
+        <mat-chip *ngFor="let role of roles" class="chips-box" selected [style.backgroundColor]="role.color">
+          {{ role.title }}
+        </mat-chip>
+      </mat-chip-list>
+    </div>
+  </ng-template>
+  <ng-template #footerTemplate> </ng-template>
+</app-custom-dialog>

@@ -1,0 +1,38 @@
+<div class="pagination-controllers">
+  <button (click)="goToPrevPage()" class="arrow-btn">
+    <mat-icon svgIcon="arrow_left" class="arrow-icons" color="accent"></mat-icon>
+  </button>
+  <div class="pages">
+    <button
+      *ngFor="let page of arr; let i = index"
+      (click)="goToPage(page)"
+      class="page {{ page == paginationConfig?.current_page ? 'active' : '' }}">
+      {{ page }}
+    </button>
+    <ng-container *ngIf="!pages.includes(paginationConfig?.last_page)">
+      <span>...</span>
+      <button
+        (click)="goToPage(paginationConfig?.last_page)"
+        class="page {{ paginationConfig?.last_page == paginationConfig?.current_page ? 'active' : '' }}">
+        {{ paginationConfig?.last_page }}
+      </button>
+    </ng-container>
+  </div>
+  <button (click)="goToNextPage()" class="arrow-btn">
+    <mat-icon svgIcon="arrow_right" class="arrow-icons"></mat-icon>
+  </button>
+  <div class="vr-break"></div>
+  <p class="mat-body-1">
+    <!-- <span style="margin-right: 12px"> {{ publicTranslation + '.page' | translate }}</span> -->
+    <span style="margin-right: 12px"> {{ publicTranslation + '.go-to' | translate }}</span>
+    <input #input style="margin-right: 12px" type="text" class="page-number" [formControl]="pageControl" />
+    <button
+      (click)="goToPage(pageControl.value)"
+      [disabled]="pageControl.invalid || pageControl.value > paginationConfig?.last_page"
+      class="jump-btn">
+      {{ publicTranslation + '.apply' | translate }}
+    </button>
+    <!-- <span style="margin-right: 12px"> {{ publicTranslation + '.of' | translate }}</span> -->
+    <!-- <span *ngIf="paginationConfig?.last_page !== null">{{ paginationConfig?.last_page }}</span> -->
+  </p>
+</div>

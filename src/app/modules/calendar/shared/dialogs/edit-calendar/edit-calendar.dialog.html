@@ -1,0 +1,22 @@
+<app-custom-dialog
+  [headerTemplate]="headerTemplate"
+  [messageTemplate]="section"
+  [footerTemplate]="footerTemplate"
+  [hideClose]="true"></app-custom-dialog>
+
+<ng-template #headerTemplate>
+  <p class="mat-display-1">{{data.accessTranslation + '.edit-calendar' | translate}}</p>
+</ng-template>
+<ng-template #section>
+  <div class="mat-typography" [formGroup]="editCalendarFormGroup">
+    <p>{{data.accessTranslation + '.are-you-sure-you-want-to-update-calendar-color' | translate}} ?</p>
+  </div>
+</ng-template>
+<ng-template #footerTemplate>
+  <button mat-stroked-button color="accent" class="bg-white" (click)="cancel()">
+    {{ 'buttons.cancel' | translate }}
+  </button>
+  <button mat-stroked-button color="primary" class="bg-white" (click)="save()">
+    {{ 'buttons.update' | translate }}
+  </button>
+</ng-template>

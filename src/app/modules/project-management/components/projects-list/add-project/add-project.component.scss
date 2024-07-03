@@ -1,0 +1,156 @@
+:host {
+  height: 100%;
+  ::ng-deep {
+    app-multi-select-search-list .items {
+      max-height: 18rem;
+    }
+  }
+}
+
+.top-header {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.wrapper {
+  background-color: var(--white);
+  padding: 1rem;
+  // height: 100%;
+}
+.grid {
+  display: flex;
+  gap: 1.5rem;
+}
+.col-1 {
+  display: flex;
+  flex-direction: column;
+  width: 50%;
+  row-gap: 1.2rem;
+  .row {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    &:first-child {
+      mat-form-field {
+        width: 94%;
+      }
+    }
+    &:last-child {
+      mat-form-field {
+        width: 100%;
+      }
+    }
+
+    &.flex-row {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      > * {
+        width: 49% !important;
+      }
+    }
+  }
+}
+
+.error-msg {
+  color: var(--errorColor);
+  font-size: 12px;
+  line-height: 0;
+}
+
+.project-information {
+  margin: 1rem 0 0;
+}
+
+.members-selector {
+  ::ng-deep {
+    .mat-chip-list-wrapper {
+      width: 100%;
+      min-height: 3.75rem;
+      border: solid var(--primaryColor) 2px;
+      border-radius: 5px;
+      scroll-snap-type: y mandatory;
+      max-height: 5rem;
+      overflow-y: scroll;
+    }
+  }
+}
+
+.mat-display-1 {
+  line-height: 2;
+  font-weight: 500;
+}
+
+.col-2 {
+  width: 50%;
+  display: flex;
+  flex-direction: column;
+  row-gap: 1rem;
+}
+
+.single-member {
+  scroll-snap-align: start;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: fit-content;
+}
+
+.members {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  max-height: 24rem;
+  overflow-y: scroll;
+  scroll-snap-type: y mandatory;
+}
+
+.check-box-wrapper {
+  display: flex;
+  column-gap: 1rem;
+  align-items: center;
+  width: 680px;
+  img {
+    border-radius: 50%;
+  }
+}
+
+.checkbox {
+  scroll-snap-align: start;
+  display: flex;
+  padding: 1rem;
+  background-color: var(--white);
+  &:nth-child(even) {
+    background-color: var(--backgroundColor);
+  }
+}
+
+.armor {
+  width: 50px;
+  height: 50px;
+  border-radius: 100%;
+  background-color: red;
+  margin-left: auto;
+}
+
+.set-manager {
+  display: flex;
+  align-items: center;
+  column-gap: 1rem;
+  > *:last-child {
+    min-width: 200px;
+    width: 30%;
+  }
+}
+
+.cancel-btn {
+  margin: 0 1rem 0 auto;
+}
+
+.hr-line {
+  background-color: #e0e0e0;
+  height: 1px;
+  border: none;
+}

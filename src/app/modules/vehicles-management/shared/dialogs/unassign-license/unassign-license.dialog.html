@@ -1,0 +1,18 @@
+<app-custom-dialog
+  [headerTemplate]="headerTemplate"
+  [messageTemplate]="section"
+  [footerTemplate]="footerTemplate"
+  [hideClose]="true"></app-custom-dialog>
+
+<ng-template #headerTemplate>
+  <p class="mat-display-1">{{data.accessTranslation + '.' + 'unassign-license' | translate}}</p>
+</ng-template>
+<ng-template #section>
+  <div class="mat-typography" [formGroup]="unassignLicenseFormGroup">
+    {{data.accessTranslation + '.do-you-want-to-unassign-this-license' | translate }}?
+  </div>
+</ng-template>
+<ng-template #footerTemplate>
+  <button mat-stroked-button color="accent" (click)="cancel()">{{ 'buttons.cancel' | translate }}</button>
+  <button mat-stroked-button color="delete" (click)="save()">{{ 'buttons.unassign' | translate }}</button>
+</ng-template>

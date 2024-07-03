@@ -1,0 +1,32 @@
+.valid-container {
+    display: flex;
+    flex-direction: column;
+    row-gap: 0.8em;
+
+    .valid-row {
+        display: flex;
+        justify-content: space-evenly;
+        align-items: center;
+        column-gap: 1em;
+        margin-bottom: 0.7em;
+
+
+    }
+
+    .save-btn {
+        border: 1px solid var(--primaryColor);
+
+
+    }
+}
+
+
+
+.valid-row ::ng-deep {
+    mat-form-field {
+        width: 48%;
+    }
+
+
+
+}

@@ -1,0 +1,53 @@
+.mat-display-1 {
+  line-height: 3;
+}
+.grid-wrapper {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+.mat-typography {
+  width: 100%;
+}
+
+.field,
+.employees {
+  width: 100%;
+}
+
+.grid-wrapper {
+  display: flex;
+  flex-direction: column;
+  row-gap: 0.5rem;
+  width: 100%;
+  .row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr) 0.1fr;
+    align-items: center;
+    width: 100%;
+    padding: 0 0 0 8px;
+    ::ng-deep {
+      mat-form-field {
+        max-width: 190px;
+      }
+    }
+  }
+}
+.add-wr {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.remove-btn {
+  all: initial;
+  height: fit-content;
+  width: fit-content;
+  display: flex;
+  justify-content: center;
+  align-content: center;
+}
+.mat-typography {
+  display: flex;
+  flex-direction: column;
+  row-gap: 1rem;
+}

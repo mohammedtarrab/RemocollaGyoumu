@@ -1,0 +1,56 @@
+<div class="company-structure">
+  <button mat-stroked-button color="yellow" class="control-btn" *ngIf="!editMode" (click)="editMode = true">
+    <mat-icon svgIcon="edit_list"></mat-icon>
+  </button>
+  <button mat-stroked-button color="save" class="control-btn" *ngIf="editMode" (click)="editMode = false">
+    <mat-icon svgIcon="save"></mat-icon>
+  </button>
+  <ngx-graph
+    *ngIf="dataArrived"
+    [zoomToFit$]="zoomToFit$"
+    [center$]="center$"
+    [autoZoom]="true"
+    [draggingEnabled]="false"
+    [autoCenter]="true"
+    [panningEnabled]="true"
+    [update$]="update$"
+    [layoutSettings]="{
+      orientation: 'TB',
+      marginX: 100,
+      marginY: 50,
+      rankPadding: 180
+    }"
+    [links]="links"
+    [nodes]="nodes">
+    <ng-template #nodeTemplate let-node>
+      <svg:g class="node">
+        <svg:foreignObject width="300" height="1">
+          <xhtml:div
+            class="cardContainer"
+            (click)="editNode(node)"
+            style="--border-color : {{ node.department?.color }}">
+            <label class="name" [title]="node.label">{{ node.label }}</label>
+            <div class="control-buttons" *ngIf="editMode">
+              <button (click)="addNode($event, node)" class="add">
+                <mat-icon svgIcon="add_job_title"></mat-icon>
+              </button>
+              <button
+                (click)="deleteNode($event, node)"
+                class="remove"
+                [matTooltip]="node.is_used ? (accessTranslation + '.job-title-is-used' | translate) : ''"
+                *ngIf="node !== nodes[0]">
+                <mat-icon svgIcon="remove_job_title"></mat-icon>
+              </button>
+            </div>
+          </xhtml:div>
+        </svg:foreignObject>
+      </svg:g>
+    </ng-template>
+
+    <ng-template #linkTemplate let-link>
+      <svg:g class="edge" *ngIf="link.source !== link.target">
+        <svg:path class="line" stroke-width="2"></svg:path>
+      </svg:g>
+    </ng-template>
+  </ngx-graph>
+</div>

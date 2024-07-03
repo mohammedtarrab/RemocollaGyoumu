@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="25" height="25" viewBox="0 0 25 25">
+  <defs>
+    <clipPath id="clip-path">
+      <rect id="Rectangle_1686" data-name="Rectangle 1686" width="25" height="25" fill="#65676d" stroke="#707070" stroke-width="1"/>
+    </clipPath>
+  </defs>
+  <g id="Mask_Group_1" data-name="Mask Group 1" clip-path="url(#clip-path)">
+    <g id="layout-fluid" transform="translate(0 0.412)">
+      <path id="Path_4349" data-name="Path 4349" d="M2.083,11.458H13.542a2.083,2.083,0,0,0,2.083-2.083V2.083A2.083,2.083,0,0,0,13.542,0H2.083A2.083,2.083,0,0,0,0,2.083V9.375A2.083,2.083,0,0,0,2.083,11.458Zm0-9.375H13.542V9.375H2.083Z" fill="#65676d"/>
+      <path id="Path_4350" data-name="Path 4350" d="M26.458,0H23.333A2.083,2.083,0,0,0,21.25,2.083V9.375a2.083,2.083,0,0,0,2.083,2.083h3.125a2.083,2.083,0,0,0,2.083-2.083V2.083A2.083,2.083,0,0,0,26.458,0Zm0,9.375H23.333V2.083h3.125Z" transform="translate(-3.542)" fill="#65676d"/>
+      <path id="Path_4351" data-name="Path 4351" d="M5.208,16.25H2.083A2.083,2.083,0,0,0,0,18.333v7.292a2.083,2.083,0,0,0,2.083,2.083H5.208a2.083,2.083,0,0,0,2.083-2.083V18.333A2.083,2.083,0,0,0,5.208,16.25Zm0,9.375H2.083V18.333H5.208Z" transform="translate(0 -2.708)" fill="#65676d"/>
+      <path id="Path_4352" data-name="Path 4352" d="M24.792,16.25H13.333a2.083,2.083,0,0,0-2.083,2.083v7.292a2.083,2.083,0,0,0,2.083,2.083H24.792a2.083,2.083,0,0,0,2.083-2.083V18.333A2.083,2.083,0,0,0,24.792,16.25Zm0,9.375H13.333V18.333H24.792Z" transform="translate(-1.875 -2.708)" fill="#65676d"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,47 @@
+<mat-drawer-container hasBackdrop="true" class="wrapper">
+  <mat-drawer #drawer mode="over" position="end">
+    <app-filter-table
+      [drawer]="drawer"
+      [fields]="listOfInputs"
+      [outFilter]="true"
+      (paginationConfig)="updateFilter($event)"
+      [accessTranslation]="accessTranslation"></app-filter-table>
+  </mat-drawer>
+  <mat-drawer-content>
+    <div class="header">
+      <!-- <p class="title br">{{ accessTranslation + '.title' | translate }}:</p> -->
+      <div class="buttons">
+        <button
+          mat-stroked-button
+          color="primary"
+          (click)="addCategory()"
+          [matTooltip]="'tooltip.add-m10-category' | translate">
+          <mat-icon svgIcon="add"></mat-icon>
+          {{ accessTranslation + '.add-category' | translate }}
+        </button>
+        <button
+          mat-stroked-button
+          color="primary"
+          class="search-btn btn-icon bg-white"
+          (click)="drawer.toggle()"
+          [matTooltipPosition]="'left'"
+          [matTooltip]="'tooltip.filter-categories' | translate">
+          <mat-icon svgIcon="filter" style="scale: 1; margin-right: 0.5rem"></mat-icon>
+          {{ 'filter.title' | translate }}
+        </button>
+      </div>
+    </div>
+    <div class="body">
+      <div *ngIf="categories?.length == 0" class="overlay">
+        <app-overlay></app-overlay>
+      </div>
+      <m10-category-card
+        *ngFor="let category of categories; let id = index"
+        [accessTranslation]="accessTranslation"
+        [category]="category"
+        [index]="id"
+        [deleteFn]="deleteFn">
+      </m10-category-card>
+    </div>
+  </mat-drawer-content>
+</mat-drawer-container>

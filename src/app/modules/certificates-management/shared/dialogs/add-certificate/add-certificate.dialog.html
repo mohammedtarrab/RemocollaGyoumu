@@ -1,0 +1,91 @@
+<app-custom-dialog
+  [headerTemplate]="headerTemplate"
+  [messageTemplate]="section"
+  [footerTemplate]="footerTemplate"
+  [hideClose]="true"></app-custom-dialog>
+
+<ng-template #headerTemplate>
+  <p class="mat-display-1">{{data.accessTranslation + '.add-certificate' | translate}}</p>
+</ng-template>
+<ng-template #section>
+  <div class="mat-typography" [formGroup]="addCertificateFormGroup">
+    <div class="field">
+      <span>{{ data.accessTranslation + '.certificate-title' | translate }}:</span>
+      <mat-form-field appearance="outline">
+        <mat-label> {{ data.accessTranslation + '.certificate-title' | translate }} </mat-label>
+        <input
+          type="text"
+          matInput
+          autocomplete="off"
+          type="text"
+          formControlName="title"
+          [matTooltip]="'tooltip.enter-certificate-title' |translate" />
+        <mat-error><app-error-viewer [control]="addCertificateFormGroup.get('title')"></app-error-viewer></mat-error>
+      </mat-form-field>
+    </div>
+    <div class="field">
+      <span>{{ data.accessTranslation + '.validity' | translate }}:</span>
+      <mat-form-field appearance="outline">
+        <mat-label> {{ data.accessTranslation + '.validity' | translate }} </mat-label>
+        <input type="text" matInput autocomplete="off" type="text" formControlName="validity" />
+        <mat-error><app-error-viewer [control]="addCertificateFormGroup.get('validity')"></app-error-viewer></mat-error>
+      </mat-form-field>
+    </div>
+    <div class="field" style="align-items: flex-start">
+      <mat-checkbox formControlName="hasValidity" (change)="onHasValidityChange($event)" color="primary"
+        >{{data.accessTranslation + '.has-validity' | translate}}
+      </mat-checkbox>
+    </div>
+    <div class="field">
+      <span>{{ data.accessTranslation + '.category' | translate }}:</span>
+      <mat-form-field appearance="outline">
+        <mat-label> {{ data.accessTranslation + '.category' | translate }} </mat-label>
+        <mat-select formControlName="category" [matTooltip]="'tooltip.choose-category'|translate">
+          <mat-option *ngFor="let category of data.categories" [value]="category.value"> {{category.key}} </mat-option>
+        </mat-select>
+        <mat-error><app-error-viewer [control]="addCertificateFormGroup.get('category')"></app-error-viewer></mat-error>
+      </mat-form-field>
+    </div>
+    <div class="field">
+      <span>{{ data.accessTranslation + '.sub-category' | translate }}:</span>
+      <mat-form-field appearance="outline">
+        <mat-label> {{ data.accessTranslation + '.sub-category' | translate }} </mat-label>
+        <mat-select formControlName="subCategory" [matTooltip]="'tooltip.choose-sub-category'|translate">
+          <mat-option *ngFor="let subcategory of subCategories" [value]="subcategory.id">
+            {{subcategory.title}}
+          </mat-option>
+        </mat-select>
+        <mat-spinner [diameter]="20" *ngIf="isLoading" matSuffix></mat-spinner>
+        <mat-error
+          ><app-error-viewer [control]="addCertificateFormGroup.get('subCategory')"></app-error-viewer
+        ></mat-error>
+      </mat-form-field>
+    </div>
+    <div class="field">
+      <span>{{ data.accessTranslation + '.notes' | translate }}:</span>
+      <mat-form-field appearance="outline" class="textarea">
+        <mat-label> {{ data.accessTranslation + '.notes' | translate }} </mat-label>
+        <textarea
+          matInput
+          autocomplete="off"
+          formControlName="notes"
+          rows="5"
+          [matTooltip]="'tooltip.enter-notes' | translate"></textarea>
+        <mat-error><app-error-viewer [control]="addCertificateFormGroup?.get('notes')"></app-error-viewer></mat-error>
+      </mat-form-field>
+    </div>
+  </div>
+</ng-template>
+<ng-template #footerTemplate>
+  <button mat-stroked-button color="accent" class="bg-white" (click)="cancel()">
+    {{ 'buttons.cancel' | translate }}
+  </button>
+  <button
+    mat-stroked-button
+    color="primary"
+    class="bg-white"
+    (click)="save()"
+    [disabled]="addCertificateFormGroup.invalid || isLoading">
+    {{ 'buttons.save' | translate }}
+  </button>
+</ng-template>

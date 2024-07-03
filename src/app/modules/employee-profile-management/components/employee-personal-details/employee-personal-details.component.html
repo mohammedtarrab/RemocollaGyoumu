@@ -1,0 +1,105 @@
+<div class="emp-personal">
+  <div class="goBack">
+    <button mat-stroked-button color="back" (click)="back()">
+      <mat-icon svgIcon="back" class="back"></mat-icon>
+    </button>
+    <div class="mat-display-1 user-name">{{ this.selectedEmployeeName | nameJapan }}</div>
+  </div>
+
+  <epm-personal-details-card></epm-personal-details-card>
+
+  <mat-accordion class="headers-align" [multi]="true">
+    <mat-expansion-panel>
+      <mat-expansion-panel-header>
+        <mat-panel-title>
+          <button mat-icon-button>
+            <mat-icon svgIcon="insurance"></mat-icon>
+          </button>
+          <span class="bold">{{ accessTranslation + '.social-insurance.label' | translate }}</span>
+        </mat-panel-title>
+      </mat-expansion-panel-header>
+      <emp-social-insurance></emp-social-insurance>
+    </mat-expansion-panel>
+    <mat-expansion-panel>
+      <mat-expansion-panel-header>
+        <mat-panel-title>
+          <button mat-icon-button>
+            <mat-icon svgIcon="family"></mat-icon>
+          </button>
+          <span class="bold">
+            {{ accessTranslation + '.family-details.label' | translate }}
+          </span>
+        </mat-panel-title>
+      </mat-expansion-panel-header>
+      <epm-family-details-card></epm-family-details-card>
+    </mat-expansion-panel>
+
+    <mat-expansion-panel>
+      <mat-expansion-panel-header>
+        <mat-panel-title>
+          <button mat-icon-button>
+            <mat-icon svgIcon="history"></mat-icon>
+          </button>
+          <span class="bold">
+            {{ accessTranslation + '.employment-history.label' | translate }}
+          </span>
+        </mat-panel-title>
+      </mat-expansion-panel-header>
+      <epm-employment-history-card></epm-employment-history-card>
+    </mat-expansion-panel>
+    <mat-expansion-panel>
+      <mat-expansion-panel-header>
+        <mat-panel-title>
+          <button mat-icon-button>
+            <mat-icon svgIcon="academy"></mat-icon>
+          </button>
+          <span class="bold">
+            {{ accessTranslation + '.academic-background.label' | translate }}
+          </span>
+        </mat-panel-title>
+      </mat-expansion-panel-header>
+      <epm-academic-background></epm-academic-background>
+    </mat-expansion-panel>
+    <mat-expansion-panel>
+      <mat-expansion-panel-header>
+        <mat-panel-title>
+          <button mat-icon-button>
+            <mat-icon svgIcon="qualifications"></mat-icon>
+          </button>
+          <span class="bold">
+            {{ accessTranslation + '.qualification.label' | translate }}
+          </span>
+        </mat-panel-title>
+      </mat-expansion-panel-header>
+      <epm-qualification-card></epm-qualification-card>
+    </mat-expansion-panel>
+
+    <mat-expansion-panel>
+      <mat-expansion-panel-header>
+        <mat-panel-title>
+          <button mat-icon-button>
+            <mat-icon svgIcon="work"></mat-icon>
+          </button>
+          <span class="bold">
+            {{ accessTranslation + '.work.label' | translate }}
+          </span>
+        </mat-panel-title>
+      </mat-expansion-panel-header>
+      <epm-work-expertise-card></epm-work-expertise-card>
+    </mat-expansion-panel>
+
+    <mat-expansion-panel>
+      <mat-expansion-panel-header>
+        <mat-panel-title>
+          <button mat-icon-button>
+            <mat-icon svgIcon="salary_payments"></mat-icon>
+          </button>
+          <span class="bold">
+            {{ accessTranslation + '.salary-bank.label' | translate }}
+          </span>
+        </mat-panel-title>
+      </mat-expansion-panel-header>
+      <emp-salary-bank-card></emp-salary-bank-card>
+    </mat-expansion-panel>
+  </mat-accordion>
+</div>

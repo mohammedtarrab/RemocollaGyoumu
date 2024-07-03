@@ -1,0 +1,262 @@
+<div class="wrapper">
+  <div class="calendar-selector">
+    <mat-calendar [(selected)]="date" (selectedChange)="changeDate($event)" #s></mat-calendar>
+  </div>
+  <div class="calendar">
+    <div class="header" (click)="isMyOpen = !isMyOpen">
+      <div class="left-side">
+        <h6 class="mat-body-1">{{ accessTranslation + '.my-calendars' | translate }}</h6>
+      </div>
+      <div class="right-side">
+        <button
+          *ngIf="calendarManager && calendars?.myCalendar.length == 1"
+          class="add disabled-btn"
+          (click)="$event.stopPropagation()"
+          [matTooltip]="accessTranslation + '.you-cant-add-more-than-one-calendar' | translate"
+          tooltipPosition="top">
+          <mat-icon svgIcon="add"></mat-icon>
+        </button>
+        <button
+          *ngIf="calendarManager && calendars?.myCalendar.length != 1"
+          class="add"
+          [matMenuTriggerFor]="colors"
+          (click)="$event.stopPropagation()"
+          [matTooltip]="accessTranslation + '.add-calendar' | translate"
+          tooltipPosition="top">
+          <mat-icon svgIcon="add"></mat-icon>
+        </button>
+        <mat-menu #colors="matMenu">
+          <div class="colors">
+            <button
+              class="color"
+              *ngFor="let color of getColors"
+              style="--color : {{ color }}"
+              (click)="addCalendar($event, 'my-calendar', color)"></button>
+          </div>
+        </mat-menu>
+        <div
+          class="arrow"
+          style="--degree : {{ isMyOpen ? '-45deg' : '135deg' }};"
+          [ngStyle]="{ 'margin-bottom': isMyOpen ? '0' : '10px' }"></div>
+      </div>
+    </div>
+    <div class="body" *ngIf="isMyOpen">
+      <mat-checkbox
+        *ngFor="let calendar of calendars?.myCalendar"
+        (change)="changeCheckbox($event, calendar)"
+        [checked]="calendar.selected !== undefined ? calendar.selected : true"
+        class="checkbox"
+        style="--checkbox-color : {{ calendar.color }}"
+        [matTooltip]="calendar.summary">
+        <div class="body-wrapper">
+          <img [src]="calendar?.image" class="image" />
+          <span class="summary">{{ calendar.summary }}</span>
+          <button
+            class="more-btn"
+            (click)="$event.stopPropagation()"
+            [matMenuTriggerFor]="menu"
+            *ngIf="calendarManager">
+            <mat-icon svgIcon="more_icon"></mat-icon>
+          </button>
+        </div>
+        <mat-menu #menu="matMenu" class="menu">
+          <button mat-menu-item [matMenuTriggerFor]="colors">
+            {{ accessTranslation + '.edit-calendar' | translate }}
+          </button>
+          <button mat-menu-item (click)="deleteCalendar(calendar, 'myCalendar')" class="delete">
+            {{ accessTranslation + '.delete-calendar' | translate }}
+          </button>
+        </mat-menu>
+        <mat-menu #colors="matMenu">
+          <div class="colors">
+            <button
+              class="color"
+              *ngFor="let color of getColors"
+              style="--color : {{ color }}"
+              (click)="editCalendar(calendar, 'myCalendar', color)"></button>
+          </div>
+        </mat-menu>
+      </mat-checkbox>
+    </div>
+  </div>
+
+  <div class="calendar" *ngIf="calendarManager">
+    <div class="header" (click)="isEmployeeOpen = !isEmployeeOpen">
+      <div class="left-side">
+        <h6 class="mat-body-1">{{ accessTranslation + '.employees-calendars' | translate }}</h6>
+      </div>
+      <div class="right-side">
+        <div
+          tooltipPosition="top"
+          class="add"
+          (click)="addCalendar($event, 'employee-calendar')"
+          [matTooltip]="accessTranslation + '.add-calendar' | translate">
+          <mat-icon svgIcon="add"></mat-icon>
+        </div>
+        <div
+          class="arrow"
+          style="--degree : {{ isEmployeeOpen ? '-45deg' : '135deg' }};"
+          [ngStyle]="{ 'margin-bottom': isEmployeeOpen ? '0' : '10px' }"></div>
+      </div>
+    </div>
+    <div class="body" *ngIf="isEmployeeOpen && calendars?.employeeCalendars.length > 0">
+      <mat-form-field>
+        <mat-label>{{ accessTranslation + '.search-for-a-calendar' | translate }}</mat-label>
+        <input autocomplete="off" #searchEmployeeInput type="text" matInput />
+      </mat-form-field>
+      <mat-checkbox
+        *ngFor="
+          let calendar of calendars?.employeeCalendars | searchCalendar: searchEmployeeInput.value;
+          let last = last
+        "
+        [checked]="calendar.selected !== undefined ? calendar.selected : false"
+        (change)="changeCheckbox($event, calendar)"
+        class="checkbox"
+        style="--checkbox-color : {{ calendar.color }}"
+        [matTooltip]="calendar.summary">
+        <div class="body-wrapper">
+          <img [src]="calendar?.image" class="image" />
+          <span class="summary"> {{ calendar.summary }}</span>
+          <button class="more-btn" (click)="$event.stopPropagation()" [matMenuTriggerFor]="menu">
+            <mat-icon svgIcon="more_icon"></mat-icon>
+          </button>
+        </div>
+        <mat-menu #menu="matMenu" class="menu">
+          <button mat-menu-item [matMenuTriggerFor]="colors">
+            {{ accessTranslation + '.edit-calendar' | translate }}
+          </button>
+          <button mat-menu-item (click)="deleteCalendar(calendar, 'employeeCalendars')" class="delete">
+            {{ accessTranslation + '.delete-calendar' | translate }}
+          </button>
+        </mat-menu>
+        <mat-menu #colors="matMenu">
+          <div class="colors">
+            <button
+              class="color"
+              *ngFor="let color of getColors"
+              style="--color : {{ color }}"
+              (click)="editCalendar(calendar, 'employeeCalendars', color)"></button>
+          </div>
+        </mat-menu>
+      </mat-checkbox>
+      <span *ngIf="(calendars?.employeeCalendars | searchCalendar: searchEmployeeInput.value).length == 0">{{
+        'overlay.message' | translate
+      }}</span>
+    </div>
+  </div>
+  <!--
+  <div class="calendar">
+    <div class="header" (click)="isCompanyOpen = !isCompanyOpen">
+      <div class="left-side">
+        <h6 class="mat-body-1">{{ accessTranslation + '.company-calendar' | translate }}</h6>
+      </div>
+      <div class="right-side">
+        <button
+          *ngIf="calendarManager"
+          class="add"
+          [disabled]="calendars?.companyCalendar.length == 1"
+          [matMenuTriggerFor]="companyColors"
+          (click)="$event.stopPropagation()"
+          tooltip
+          [tooltipContent]="
+            calendars?.companyCalendar.length == 1
+              ? (accessTranslation + '.you-cant-add-more-than-one-calendar' | translate)
+              : (accessTranslation + '.add-calendar' | translate)
+          "
+          tooltipPosition="top">
+          <mat-icon svgIcon="add"></mat-icon>
+        </button>
+        <mat-menu #companyColors="matMenu">
+          <div class="colors">
+            <button
+              class="color"
+              *ngFor="let color of ['#d50000', '#f09300', '#7cb342', '#10a0e6', '#b39ddb', '#616161']"
+              style="--color : {{ color }}"
+              (click)="addCalendar($event, 'company-calendar', color)"></button>
+          </div>
+        </mat-menu>
+        <div
+          class="arrow"
+          style="--degree : {{ isCompanyOpen ? '-45deg' : '135deg' }};margin-bottom: 10px"
+          [ngStyle]="{ 'margin-bottom': isCompanyOpen ? '0' : '10px' }"></div>
+      </div>
+    </div>
+    <div class="body" *ngIf="isCompanyOpen">
+      <mat-checkbox
+        *ngFor="let calendar of calendars.companyCalendar"
+        [checked]="calendar.selected !== undefined ? calendar.selected : false"
+        (change)="changeCheckbox($event, calendar)"
+        class="checkbox"
+        style="--checkbox-color : {{ calendar.color }}"
+        tooltip
+        [tooltipContent]="calendar.summary"
+        tooltipPosition="top">
+        <div class="body-wrapper">
+          <span class="summary"> {{ calendar.summary }}</span>
+          <button
+            class="more-btn"
+            (click)="$event.stopPropagation()"
+            [matMenuTriggerFor]="menu"
+            *ngIf="calendarManager">
+            <mat-icon svgIcon="more_icon"></mat-icon>
+          </button>
+        </div>
+        <mat-menu #menu="matMenu" class="menu">
+          <button mat-menu-item [matMenuTriggerFor]="colors">
+            {{ accessTranslation + '.edit-calendar' | translate }}
+          </button>
+          <button mat-menu-item (click)="deleteCalendar(calendar, 'companyCalendar')" class="delete">
+            {{ accessTranslation + '.delete-calendar' | translate }}
+          </button>
+        </mat-menu>
+        <mat-menu #colors="matMenu">
+          <div class="colors">
+            <button
+              class="color"
+              *ngFor="let color of getColors"
+              style="--color : {{ color }}"
+              (click)="editCalendar(calendar, 'companyCalendar', color)"></button>
+          </div>
+        </mat-menu>
+      </mat-checkbox>
+    </div>
+  </div> -->
+</div>
+
+<!-- <div class="calendar">
+    <div class="header" (click)="isProjectOpen = !isProjectOpen">
+      <div class="left-side">
+        <h6 class="mat-body-1">{{ accessTranslation + '.projects-calendars' | translate }}</h6>
+      </div>
+      <div class="right-side">
+        <div class="add" (click)="addCalendar($event, 'project-calendar')">
+          <mat-icon svgIcon="add"></mat-icon>
+        </div>
+        <div
+          class="arrow"
+          style="--degree : {{ isProjectOpen ? '-45deg' : '135deg' }};"
+          [ngStyle]="{ 'margin-bottom': isProjectOpen ? '0' : '10px' }"></div>
+      </div>
+    </div>
+    <div class="body" *ngIf="isProjectOpen">
+      <mat-checkbox
+        *ngFor="let calendar of calendars.projectCalendars"
+        class="checkbox"
+        style="--checkbox-color : {{ calendar.color }}">
+        <div class="body-wrapper">
+          <span class="summary" [matTooltip]="calendar.summary"> {{ calendar.summary }}</span>
+          <button class="more-btn" (click)="$event.stopPropagation()" [matMenuTriggerFor]="menu">
+            <mat-icon svgIcon="more_icon"></mat-icon>
+          </button>
+        </div>
+        <mat-menu #menu="matMenu" class="menu">
+          <button mat-menu-item (click)="editCalendar(calendar, 'projectCalendars')">
+            {{ accessTranslation + '.edit-calendar' | translate }}
+          </button>
+          <button mat-menu-item (click)="deleteCalendar(calendar.id, 'projectCalendars')">
+            {{ accessTranslation + '.delete-calendar' | translate }}
+          </button>
+        </mat-menu>
+      </mat-checkbox>
+    </div>
+  </div> -->

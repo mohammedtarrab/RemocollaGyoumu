@@ -1,0 +1,32 @@
+<mat-form-field appearance="outline" class="date-picker" *ngIf="!isRange">
+  <mat-label>{{ name }}</mat-label>
+  <input
+    matInput
+    [matDatepicker]="startPicker"
+    [formControl]="control"
+    readonly
+    autocomplete="off"
+    [min]="minDate"
+    [max]="maxDate" />
+  <mat-datepicker-toggle matSuffix [for]="startPicker"></mat-datepicker-toggle>
+  <mat-datepicker #startPicker (closed)="blur.emit($event)"></mat-datepicker>
+  <mat-error>
+    <app-error-viewer [control]="control"> </app-error-viewer>
+  </mat-error>
+</mat-form-field>
+
+<mat-form-field appearance="outline" *ngIf="isRange" class="date-picker" [formGroup]="formGroup">
+  <mat-label>{{ name }}</mat-label>
+  <mat-date-range-input [formGroupName]="control ? control : 'datePickerRange'" [rangePicker]="picker">
+    <input matStartDate formControlName="start" readonly />
+    <input matEndDate formControlName="end" readonly />
+  </mat-date-range-input>
+  <button *ngIf="resettable" matSuffix class="reset-btn" (click)="resetFormGroup()">
+    <mat-icon svgIcon="close"></mat-icon>
+  </button>
+  <mat-datepicker-toggle matSuffix [for]="picker" (click)="onClick()"></mat-datepicker-toggle>
+  <mat-date-range-picker #picker></mat-date-range-picker>
+  <mat-error>
+    <app-error-viewer [control]="formGroup.get(control ? control : 'datePickerRange').get('end')"> </app-error-viewer>
+  </mat-error>
+</mat-form-field>

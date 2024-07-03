@@ -1,0 +1,12 @@
+<ng-container *ngIf="props?.withLoader">
+  <loader-button [clickFn]="props?.clickFn" [color]="props?.color" [svgIcon]="props?.svgIcon">
+    <ng-content></ng-content>
+  </loader-button>
+</ng-container>
+
+<ng-container *ngIf="!props?.withLoader">
+  <button mat-stroked-button [color]="props?.color || 'primary'" class="btn" (click)="click()">
+    <mat-icon [svgIcon]="props?.svgIcon"></mat-icon>
+    <ng-content></ng-content>
+  </button>
+</ng-container>

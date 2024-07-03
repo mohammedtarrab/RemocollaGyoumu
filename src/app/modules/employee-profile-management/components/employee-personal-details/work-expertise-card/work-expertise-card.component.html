@@ -1,0 +1,24 @@
+<div class="epm-parent-container" *ngIf="cardName !== currentEdit">
+  <div class="work-card sticky-position">
+    <div *ngFor="let col of columns" [ngStyle]="{ 'grid-column': 'span ' + col.columnSpan }">
+      {{ accessTranslation + '.' + col.field | translate }}
+    </div>
+  </div>
+  <div class="work-card">
+    <ng-container *ngFor="let work of getData(); let i = index">
+      <p>{{ work.project_name }}</p>
+      <p>{{ work.start | dateTranslate: translateService.currentLang }}</p>
+      <span class="tilde" [ngStyle]="{ 'grid-row': i + 1 }">~</span>
+
+      <p>{{ work.end | dateTranslate: translateService.currentLang }}</p>
+      <p>{{ work.role }}</p>
+      <p>{{ work.responsibilities }}</p>
+    </ng-container>
+  </div>
+</div>
+<div class="edit-icon" *ngIf="cardName !== currentEdit">
+  <button mat-stroked-button color="yellow" (click)="openEdit()" [matTooltip]="'buttons.edit' | translate">
+    <mat-icon svgIcon="edit_list"></mat-icon>
+  </button>
+</div>
+<epm-edit-work-section *ngIf="cardName === currentEdit"></epm-edit-work-section>

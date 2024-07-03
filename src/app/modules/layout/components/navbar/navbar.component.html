@@ -1,0 +1,219 @@
+<mat-toolbar class="toolbar no-print">
+  <mat-toolbar-row>
+    <div class="logo-wrapper" (click)="drawer.toggle()">
+      <span class="logo"> <mat-icon svgIcon="logo"></mat-icon> </span>
+    </div>
+    <div class="mat-white d">
+      <div class="path-container">
+        <div *ngFor="let breadcrumb of breadcrumbs$ | async; let i = index" class="path-part">
+          <a
+            mat-button
+            [ngClass]="{ active: (breadcrumbs$ | async).length - 1 === i }"
+            [routerLink]="breadcrumb.url"
+            style="padding: 0 8px">
+            {{ 'breadcrumbs.' + breadcrumb.label | translate }}
+          </a>
+          <mat-icon *ngIf="(breadcrumbs$ | async).length - 1 !== i">keyboard_arrow_right</mat-icon>
+        </div>
+      </div>
+      <span class="spacer"></span>
+      <button
+        mat-stroked-button
+        color="warn"
+        class="deactivate-mode ml-3"
+        (click)="deactivateMode()"
+        *ngIf="show"
+        [title]="'deactivate-impersonate-mode' | translate">
+        <mat-icon svgIcon="impersonate"></mat-icon>
+        {{ 'deactivate-impersonate-mode' | translate }}
+      </button>
+      <ng-container *ngIf="m4Privalage">
+        <div class="work-section">
+          <button
+            mat-icon-button
+            [matTooltip]="
+              attendanceTime?.edit_arrival ||
+              attendanceTime?.edit_arrival === 0 ||
+              attendanceTime?.actual_arrival ||
+              attendanceTime?.actual_arrival == 0
+                ? ('tooltip.edit-time-arrival' | translate)
+                : ('tooltip.start-work' | translate)
+            "
+            [ngStyle]="{
+              cursor: !(
+                attendanceTime?.edit_arrival ||
+                attendanceTime?.edit_arrival === 0 ||
+                attendanceTime?.actual_arrival ||
+                attendanceTime?.actual_arrival == 0
+              )
+                ? 'pointer'
+                : 'initial'
+            }"
+            (click)="setArrivalTime()"
+            style="align-items: flex-end; justify-content: center; padding-bottom: 2px">
+            <mat-icon svgIcon="arrive"></mat-icon>
+          </button>
+          <span 
+            class="mat-display-1"
+            [matTooltip]="
+              attendanceTime?.edit_arrival || attendanceTime?.edit_arrival === 0
+                ? (timeTranslationAccess + '.arrival-time-edited' | translate)
+                : (timeTranslationAccess + '.arrival-time-actual' | translate)
+            ">
+            {{
+              attendanceTime?.edit_arrival || attendanceTime?.edit_arrival === 0
+                ? (attendanceTime?.edit_arrival | floatToTime)
+                : (attendanceTime?.actual_arrival | floatToTime)
+            }}</span
+          >
+        </div>
+        <div>~</div>
+        <div class="work-section">
+          <button
+            mat-icon-button
+            style="align-items: flex-end; justify-content: center; padding-bottom: 2px"
+            [ngClass]="{
+              disable: !(
+                attendanceTime?.edit_arrival ||
+                attendanceTime?.edit_arrival === 0 ||
+                attendanceTime?.actual_arrival ||
+                attendanceTime?.actual_arrival == 0
+              )
+            }"
+            [matTooltip]="
+              !(
+                attendanceTime?.edit_arrival ||
+                attendanceTime?.edit_arrival === 0 ||
+                attendanceTime?.actual_arrival ||
+                attendanceTime?.actual_arrival == 0
+              )
+                ? ('tooltip.no-start-work-yet' | translate)
+                : !attendanceTime?.actual_departure &&
+                    attendanceTime?.actual_departure !== 0 &&
+                    attendanceTime?.edit_departure !== 0 &&
+                    !attendanceTime?.edit_departure
+                  ? ('tooltip.end-work' | translate)
+                  : ('tooltip.edit-time-departure' | translate)
+            "
+            [ngStyle]="{
+              cursor:
+                (attendanceTime?.edit_arrival ||
+                  attendanceTime?.edit_arrival === 0 ||
+                  attendanceTime?.actual_arrival ||
+                  attendanceTime?.actual_arrival == 0) &&
+                !attendanceTime?.actual_departure &&
+                attendanceTime?.actual_departure !== 0 &&
+                attendanceTime?.edit_departure !== 0 &&
+                !attendanceTime?.edit_departure
+                  ? 'pointer'
+                  : 'initial'
+            }"
+            (click)="setDepartureTime()">
+            <mat-icon svgIcon="departure"></mat-icon>
+          </button>
+          <span
+            class="mat-display-1"
+            [matTooltip]="
+              attendanceTime?.edit_departure || attendanceTime?.edit_departure === 0
+                ? (timeTranslationAccess + '.departure-time-edited' | translate)
+                : (timeTranslationAccess + '.departure-time-actual' | translate)
+            "
+            >{{
+              attendanceTime?.edit_departure || attendanceTime?.edit_departure === 0
+                ? (attendanceTime?.edit_departure | floatToTime)
+                : (attendanceTime?.actual_departure | floatToTime)
+            }}</span
+          >
+        </div>
+      </ng-container>
+
+
+      
+      <button mat-icon-button class="ml-3 security-icon" *ngIf="!hasChanged" style="cursor: initial">
+        <mat-icon>security</mat-icon>
+        <div class="popup">
+          <div class="arrow shadow"></div>
+          <div class="content">
+            {{ accessTranslation + '.update-your-password' | translate }}
+          </div>
+        </div>
+      </button>
+      <button
+        mat-icon-button
+        class="ml-3"
+        (click)="openWorkDialog()"
+        [matTooltip]="'tooltip.edit-attendance-times' | translate">
+        <mat-icon svgIcon="edit-time-setting" class="icon-clock"></mat-icon>
+      </button>
+      <button mat-icon-button class="ml-3">
+        <mat-icon svgIcon="info"></mat-icon>
+      </button>
+      <button mat-icon-button class="ml-3">
+        <mat-icon svgIcon="chat"></mat-icon>
+      </button>
+      <app-notification-menu class="ml-3"></app-notification-menu>
+      <app-profile [showLogout]="!show"></app-profile>
+    </div>
+  </mat-toolbar-row>
+</mat-toolbar>
+
+<ng-template #editArrival>
+  <div class="d-flex-column" [formGroup]="timeFormGroup">
+    <p class="mat-display-1">{{ timeTranslationAccess + '.attendance-times' | translate }}</p>
+    <div class="d-flex">
+      <app-time-picker-drop
+        class="time-picker"
+        [min]="workInstruction?.starts_at"
+        [max]="workInstruction?.ends_at"
+        [fullWidth]="true"
+        [slot]="timeStep"
+        [fieldName]="timeTranslationAccess + '.arrival-time'"
+        [valueControl]="geTimeDateControl('edit_arrival')"
+        [v]="geTimeDateControl('edit_arrival')?.value"></app-time-picker-drop>
+      <button
+        mat-stroked-button
+        color="primary"
+        (click)="updateArrivalTime()"
+        class="set-time"
+        [disabled]="geTimeDateControl('edit_arrival').invalid">
+        {{ timeTranslationAccess + '.set' | translate }}
+      </button>
+    </div>
+    <div class="d-flex">
+      <app-time-picker-drop
+        class="time-picker"
+        [min]="workInstruction?.starts_at"
+        [max]="workInstruction?.ends_at"
+        [fullWidth]="true"
+        [slot]="timeStep"
+        [fieldName]="timeTranslationAccess + '.departure-time'"
+        [valueControl]="geTimeDateControl('edit_departure')"
+        [v]="geTimeDateControl('edit_departure')?.value"></app-time-picker-drop>
+      <button
+        mat-stroked-button
+        color="primary"
+        (click)="updateDepartureTime()"
+        class="set-time"
+        [matTooltip]="
+          attendanceTime?.actual_departure !== 0 && !attendanceTime?.actual_departure
+            ? ('tooltip.set-actual-departure-first' | translate)
+            : ''
+        "
+        [ngClass]="{
+          disable:
+            attendanceTime?.actual_departure !== 0 &&
+            !attendanceTime?.actual_departure &&
+            !attendanceTime?.edit_departure &&
+            attendanceTime?.edit_departure !== 0
+        }"
+        [disabled]="
+          attendanceTime?.actual_departure !== 0 &&
+          !attendanceTime?.actual_departure &&
+          !attendanceTime?.edit_departure &&
+          attendanceTime?.edit_departure !== 0
+        ">
+        {{ timeTranslationAccess + '.set' | translate }}
+      </button>
+    </div>
+  </div>
+</ng-template>

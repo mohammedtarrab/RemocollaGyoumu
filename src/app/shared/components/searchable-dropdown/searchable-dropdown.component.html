@@ -1,0 +1,46 @@
+<mat-form-field appearance="outline" (click)="initApi()" cdk-overlay-origin>
+  <mat-label>{{ accessTranslation + '.' + label | translate }}</mat-label>
+  <mat-select
+    #selectElement
+    (selectionChange)="optionSelected($event)"
+    [formControl]="getControl"
+    panelClass="{{ isFilterPanel ? 'searchable-select-panel searchable-filter-panel' : 'searchable-select-panel' }}">
+    <!-- <mat-select-trigger> hola</mat-select-trigger> -->
+    <mat-option class="search-wrapper">
+      <lib-mat-select-search
+        [list]="[]"
+        [searchProperties]="[]"
+        (input)="onInput($event)"
+        [searchPlaceHolder]="accessTranslation + '.' + placeholder | translate">
+      </lib-mat-select-search>
+      <mat-spinner [diameter]="20" class="search-loader" *ngIf="isLoading"></mat-spinner>
+    </mat-option>
+
+    <!-- <mat-option disabled>
+      <mat-spinner [diameter]="20"></mat-spinner>
+    </mat-option> -->
+    <div class="options" infiniteScroll (scrollPosition)="onScroll($event)">
+      <mat-option *ngFor="let item of filteredList" [value]="item.id" style="height: 3.5em !important">
+        <div class="item-container">
+          <img [src]="item?.image" *ngIf="item?.image" />
+          <span *ngFor="let property of showProperties">{{ item[property] }} </span>
+        </div>
+      </mat-option>
+      <mat-option *ngIf="currentValue?.id" [value]="currentValue.id" style="height: 3.5em !important; display: none">
+        <div class="item-container">
+          <img [src]="currentValue?.image" *ngIf="currentValue?.image" />
+          <span *ngFor="let property of showProperties">{{ currentValue[property] }} </span>
+        </div>
+      </mat-option>
+      <mat-option class="error-msg" *ngIf="errorMsg" disabled>{{
+        'input-validation.' + errorMsg | translate
+      }}</mat-option>
+      <mat-option *ngIf="isScrolling" disabled class="scroll-loader">
+        <mat-spinner [diameter]="20"></mat-spinner>
+      </mat-option>
+    </div>
+  </mat-select>
+  <mat-error>
+    <app-error-viewer [control]="getControl"></app-error-viewer>
+  </mat-error>
+</mat-form-field>

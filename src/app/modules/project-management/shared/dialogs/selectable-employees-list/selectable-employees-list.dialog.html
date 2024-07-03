@@ -1,0 +1,34 @@
+<app-custom-dialog
+  [headerTemplate]="headerTemplate"
+  [messageTemplate]="section"
+  [footerTemplate]="footerTemplate"
+  [hideClose]="true"></app-custom-dialog>
+
+<ng-template #headerTemplate>
+  <p class="mat-display-1">{{accessTranslation + '.add-team-member' | translate}}</p>
+</ng-template>
+<ng-template #section>
+  <div class="wrapper">
+    <app-multi-select-search-list
+      [color]="data.color"
+      filterOn="employeeName"
+      [apiEndpoint]="'project-management/team-member/not-participating-project/' + data.id"
+      name="choose-team-member"
+      [accessTranslation]="accessTranslation"
+      [placeholder]="'search-for-an-employee'"
+      (selectedList)="onSelectedListChange($event)"></app-multi-select-search-list>
+  </div>
+</ng-template>
+<ng-template #footerTemplate>
+  <button mat-stroked-button color="accent" class="bg-white" (click)="cancel()">
+    {{ 'buttons.cancel' | translate }}
+  </button>
+  <button
+    mat-stroked-button
+    class="bg-white"
+    (click)="save()"
+    [disabled]="selectedList.length == 0"
+    [color]="selectedList.length == 0 ? 'accent' : 'primary'">
+    {{ 'buttons.save' | translate }}
+  </button>
+</ng-template>

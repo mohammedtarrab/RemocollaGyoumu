@@ -1,0 +1,50 @@
+<div class="app-wrapper">
+  <header>
+    <div class="buttons">
+      <button class="burgerbutton {{ drawer.opened ? 'active' : '' }}" (click)="drawer.toggle()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <div class="change-date">
+        <button (click)="back()">
+          <mat-icon svgIcon="arrow_left"></mat-icon>
+        </button>
+        <button (click)="next()">
+          <mat-icon svgIcon="arrow_right"></mat-icon>
+        </button>
+      </div>
+      <button (click)="today()" mat-stroked-button color="primary" appTooltip="hi">
+        <mat-icon svgIcon="today_icon"></mat-icon>
+        {{ accessTranslation + '.today' | translate }}
+      </button>
+    </div>
+    <h2 class="accent">
+      {{ this.calendarComponentRef?.getApi()?.view?.title }}
+    </h2>
+    <mat-button-toggle-group
+      name="fontStyle"
+      aria-label="date format"
+      (change)="dateDisplayChange($event)"
+      value="month">
+      <mat-button-toggle value="month">{{ accessTranslation + '.month' | translate }}</mat-button-toggle>
+      <mat-button-toggle value="week">{{ accessTranslation + '.week' | translate }}</mat-button-toggle>
+      <mat-button-toggle value="day">{{ accessTranslation + '.day' | translate }}</mat-button-toggle>
+    </mat-button-toggle-group>
+  </header>
+  <mat-drawer-container class="example-container">
+    <mat-drawer #drawer class="example-sidenav" mode="over">
+      <m20-calendar-sidebar
+        [calendarManager]="isCalendarManager"
+        *ngIf="calendars"
+        (selectedDate)="changeDate($event)"
+        [calendars]="calendars"
+        (outputtedCalendar)="selectCalendar($event)"
+        (calendarColor)="calendarColor($event)"
+        [date]="dateSelected"></m20-calendar-sidebar>
+    </mat-drawer>
+    <mat-drawer-content>
+      <full-calendar [options]="calendarOptions"> </full-calendar>
+    </mat-drawer-content>
+  </mat-drawer-container>
+</div>

@@ -1,0 +1,77 @@
+<div class="datePicker" *ngIf="dateGroup">
+  <form [formGroup]="dateGroup" class="datePicker" [style]="!fullWidth ? '' : 'width:100%'">
+    <div class="dateField">
+      <h4 *ngIf="!withLabels" class="fieldName mat-custom-caption">{{ accessTranslation + 'year' | translate }}</h4>
+      <mat-form-field appearance="outline" [style]="!fullWidth ? 'width: 180px' : 'width:100%'">
+        <mat-label *ngIf="withLabels"> {{ accessTranslation + 'year' | translate }} </mat-label>
+        <mat-select
+          formControlName="year"
+          disableOptionCentering
+          md-container-class="mySelect"
+          panelClass="dropDown-overlay">
+          <mat-option *ngFor="let year of years" [value]="year">
+            {{ year }} {{ 'years.' + year | translate }}
+          </mat-option>
+        </mat-select>
+        <mat-error *ngIf="isRequired">
+          <app-error-viewer [control]="dateGroup.get('year')"></app-error-viewer>
+        </mat-error>
+      </mat-form-field>
+    </div>
+    <div class="dateField" *ngIf="month">
+      <h4 *ngIf="!withLabels" class="fieldName mat-custom-caption">{{ accessTranslation + 'month' | translate }}</h4>
+      <mat-form-field appearance="outline" [style]="!fullWidth ? 'width: 100px' : 'width:100%'">
+        <mat-label *ngIf="withLabels"> {{ accessTranslation + 'month' | translate }} </mat-label>
+        <mat-select
+          formControlName="month"
+          disableOptionCentering
+          md-container-class="mySelect"
+          panelClass="dropDown-overlay">
+          <mat-option *ngFor="let month of months" [value]="month">
+            {{ month }} {{ accessTranslation + 'month-in-select' | translate }}
+          </mat-option>
+        </mat-select>
+
+        <mat-error *ngIf="isRequired">
+          <app-error-viewer [control]="dateGroup.get('month')"></app-error-viewer>
+        </mat-error>
+      </mat-form-field>
+    </div>
+
+    <div class="dateField" *ngIf="day">
+      <h4 *ngIf="!withLabels" class="fieldName mat-custom-caption">{{ accessTranslation + 'day' | translate }}</h4>
+      <mat-form-field appearance="outline" style="width: 100px">
+        <mat-label *ngIf="withLabels"> {{ accessTranslation + 'day' | translate }} </mat-label>
+        <mat-select
+          formControlName="day"
+          disableOptionCentering
+          md-container-class="mySelect"
+          panelClass="dropDown-overlay">
+          <mat-option *ngFor="let day of days" [value]="day">
+            {{ day }} {{ accessTranslation + 'day-in-select' | translate }}
+          </mat-option>
+        </mat-select>
+        <mat-error *ngIf="isRequired"><app-error-viewer [control]="dateGroup.get('day')"></app-error-viewer></mat-error>
+      </mat-form-field>
+    </div>
+
+    <div class="dateField" *ngIf="week">
+      <h4 *ngIf="!withLabels" class="fieldName mat-custom-caption">{{ accessTranslation + 'week' | translate }}</h4>
+      <mat-form-field
+        appearance="outline"
+        style="width: 100px"
+        [ngClass]="{ 'week-range': translate.currentLang === 'en', 'jp-week-range': translate.currentLang === 'jp' }">
+        <mat-select
+          formControlName="week"
+          disableOptionCentering
+          md-container-class="mySelect"
+          panelClass="dropDown-overlay">
+          <mat-option *ngFor="let week of weeks; let i = index" [value]="i + 1">
+            {{ week.start | date: 'yyyy-MM-dd' | dateTranslate: translate.currentLang }} ~
+            {{ week.end | date: 'yyyy-MM-dd' | dateTranslate: translate.currentLang }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,65 @@
+<div class="table">
+  <div class="table-header">
+    <span>
+      {{ accessTranslation + '.number' | translate }}
+    </span>
+    <span>
+      {{ 'id' | translate }}
+    </span>
+    <span>
+      {{ accessTranslation + '.construction-start-date' | translate }}
+    </span>
+    <span>
+      {{ accessTranslation + '.construction-end-date' | translate }}
+    </span>
+    <span>
+      {{ accessTranslation + '.contract-date' | translate }}
+    </span>
+    <span>
+      {{ accessTranslation + '.amount' | translate }}
+    </span>
+    <span>
+      {{ accessTranslation + '.summary' | translate }}
+    </span>
+  </div>
+  <div class="table-body">
+    <div class="no-data" *ngIf="getFormArrayControllers?.length === 0">
+      {{ accessTranslation + '.no-data-to-show' | translate }}
+    </div>
+    <div class="row" *ngFor="let formGroup of getFormArrayControllers; let i = index">
+      <span class="br">{{ formGroup.get('number').value || '' }}</span>
+      <span class="br">{{ formGroup.get('id').value || '' }}</span>
+      <span class="br">{{
+        (formGroup.get('constructionStartDate').value | dateTranslate: translate.currentLang) || ''
+      }}</span>
+      <span class="br">{{
+        (formGroup.get('constructionEndDate').value | dateTranslate: translate.currentLang) || ''
+      }}</span>
+      <span class="br">{{ (formGroup.get('contractDate').value | dateTranslate: translate.currentLang) || '' }}</span>
+      <span class="br">
+        {{
+          formGroup.get('amount').value ? (formGroup.get('amount').value | currency: 'JPY' : 'symbol' : '1.0-0') : ''
+        }}
+      </span>
+      <span class="br">{{ formGroup.get('summary').value }}</span>
+      <div *ngIf="+sale.status.value == 2||+sale.status.value == 4" class="actions-buttons">
+        <button mat-stroked-button color="yellow" (click)="onEditContractDetails(formGroup)">
+          <mat-icon svgIcon="edit_list"></mat-icon>
+        </button>
+        <button mat-stroked-button color="red" (click)="onDeleteContractDetails(formGroup, i)">
+          <mat-icon svgIcon="delete_bin"></mat-icon>
+        </button>
+      </div>
+    </div>
+  </div>
+  <button
+    *ngIf="+sale.status.value === 2|| +sale.status.value == 4"
+    mat-stroked-button
+    color="add"
+    type="submit"
+    class="add-btn"
+    (click)="onAddContractDetails()"
+    [matTooltip]="'buttons.add' | translate">
+    <mat-icon svgIcon="add"></mat-icon>
+  </button>
+</div>

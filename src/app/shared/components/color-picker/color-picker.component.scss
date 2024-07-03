@@ -1,0 +1,57 @@
+.color-select-btn {
+  all: initial;
+  display: block;
+  cursor: pointer;
+  position: relative;
+  width: 30px;
+  height: 30px;
+  background-color: var(--selected-color);
+  border: 1px solid rgba(0, 0, 0, 0.5);
+  border-radius: 100%;
+}
+
+.color-select-btns {
+  all: initial;
+  display: block;
+  cursor: pointer;
+  position: relative;
+  width: 32px;
+  height: 32px;
+  background-color: var(--selected-color);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 100%;
+}
+
+.color-wrapper {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  padding: 1rem;
+  justify-content: center;
+  // height: 100%;
+  border-radius: 100%;
+  width: 100%;
+}
+
+.selected::after {
+  content: '✓';
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 100%;
+  color: var(--white);
+  font-size: 1.5rem;
+}
+
+.viewed-color {
+  all: initial;
+  display: block;
+  position: relative;
+  width: 30px;
+  height: 30px;
+  background-color: var(--selected-color);
+  border: 1px solid rgba(0, 0, 0, 0.5);
+  border-radius: 100%;
+}

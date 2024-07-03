@@ -1,0 +1,123 @@
+<form [formGroup]="salaryForm" class="salary-container" #salaryContainer>
+  <span class="primary-line"></span>
+  <div class="salary-bank">
+    <div>
+      {{ accessTranslation + '.bank-name' | translate }}
+    </div>
+    <div>
+      {{ accessTranslation + '.branch-name' | translate }}
+    </div>
+    <div>
+      {{ accessTranslation + '.bank-account-name' | translate }}
+    </div>
+    <div>
+      {{ accessTranslation + '.account-type' | translate }}
+    </div>
+    <div>
+      {{ accessTranslation + '.account-number' | translate }}
+    </div>
+    <div>
+      {{ accessTranslation + '.use' | translate }}
+    </div>
+  </div>
+  <ng-container formArrayName="salaryBankAccounts">
+    <div class="salary-bank" *ngFor="let account of getAccounts().controls; let i = index" [formGroupName]="i">
+      <div>
+        <mat-form-field appearance="outline" [matTooltip]="'tooltip.enter-the-employees-bank-name' | translate">
+          <mat-label> {{ accessTranslation + '.bank-name' | translate }}</mat-label>
+          <input matInput autocomplete="off" formControlName="bank_name" />
+          <mat-error><app-error-viewer [control]="getControl(account, 'bank_name')"></app-error-viewer></mat-error>
+        </mat-form-field>
+      </div>
+      <div>
+        <mat-form-field appearance="outline" class="my-input" [matTooltip]="'tooltip.enter-branch-name' | translate">
+          <mat-label> {{ accessTranslation + '.branch-name' | translate }}</mat-label>
+          <input matInput autocomplete="off" formControlName="branch_name" />
+          <mat-error><app-error-viewer [control]="getControl(account, 'branch_name')"></app-error-viewer></mat-error>
+        </mat-form-field>
+      </div>
+      <div>
+        <mat-form-field
+          appearance="outline"
+          class="my-input"
+          [matTooltip]="'tooltip.enter-bank-account-name' | translate">
+          <mat-label> {{ accessTranslation + '.bank-account-name' | translate }}</mat-label>
+          <input matInput autocomplete="off" formControlName="bank_account_name" />
+          <mat-error
+            ><app-error-viewer [control]="getControl(account, 'bank_account_name')"></app-error-viewer
+          ></mat-error>
+        </mat-form-field>
+      </div>
+
+      <div>
+        <mat-form-field appearance="outline" class="w-75">
+          <mat-label> {{ accessTranslation + '.account-type' | translate }}</mat-label>
+          <mat-select formControlName="account_type" md-container-class="mySelect" panelClass="dropDown-overlay">
+            <!-- <mat-option [value]="">{{
+              accessTranslation + '.account-types.select-account-type' | translate
+            }}</mat-option> -->
+            <mat-option
+              *ngFor="let accountsType of employeeChildService.accountsTypes | keyvalue"
+              [value]="+accountsType.key"
+              >{{ accessTranslation + '.account-types.' + accountsType.value | translate }}</mat-option
+            >
+          </mat-select>
+
+          <mat-error><app-error-viewer [control]="getControl(account, 'account_type')"></app-error-viewer></mat-error>
+        </mat-form-field>
+      </div>
+      <div>
+        <mat-form-field appearance="outline" class="my-input" [matTooltip]="'tooltip.enter-account-number' | translate">
+          <mat-label> {{ accessTranslation + '.account-number' | translate }}</mat-label>
+          <input matInput autocomplete="off" formControlName="account_number" />
+          <mat-error><app-error-viewer [control]="getControl(account, 'account_number')"></app-error-viewer></mat-error>
+        </mat-form-field>
+      </div>
+      <div>
+        <mat-form-field appearance="outline" class="my-input" [matTooltip]="'tooltip.enter-use' | translate">
+          <mat-label> {{ accessTranslation + '.use' | translate }}</mat-label>
+          <input matInput autocomplete="off" formControlName="use" />
+          <mat-error><app-error-viewer [control]="getControl(account, 'use')"></app-error-viewer></mat-error>
+        </mat-form-field>
+      </div>
+    </div>
+  </ng-container>
+</form>
+<div class="epm-footer-action">
+  <div class="epm-row">
+    <button
+      mat-stroked-button
+      color="yellow"
+      type="button"
+      class="save-btn"
+      (click)="addAccount()"
+      [disabled]="salaryForm.invalid"
+      [matTooltip]="'tooltip.add-new-bank' | translate"
+      tooltipPosition="left">
+      <mat-icon svgIcon="add"></mat-icon>
+    </button>
+  </div>
+  <div class="epm-row">
+    <button
+      mat-stroked-button
+      color="yellow"
+      type="button"
+      class="emp-close"
+      (click)="closeEditMode()"
+      [matTooltip]="'buttons.cancel' | translate"
+      tooltipPosition="left">
+      <mat-icon svgIcon="close"></mat-icon>
+    </button>
+    <button
+      [matTooltip]="'buttons.save' | translate"
+      tooltipPosition="top"
+      mat-stroked-button
+      color="yellow"
+      type="button"
+      class="save-btn"
+      (click)="editForm()"
+      [disabled]="salaryForm.invalid">
+      <mat-icon svgIcon="save"></mat-icon>
+    </button>
+  </div>
+</div>

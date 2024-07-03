@@ -1,0 +1,184 @@
+<div class="fill-in-contract-wrapper">
+  <div class="header">
+    <h4 class="mat-subheading-1">
+      <button mat-stroked-button color="back" (click)="back()">
+        <mat-icon svgIcon="back"></mat-icon>
+      </button>
+    </h4>
+    <h4 class="mat-subheading-1 page">
+      <span class="mat-subheading-1">
+        {{ accessTranslation + '.page' | translate }}
+      </span>
+      <button class="arrow-right-btn" [disabled]="false" style="opacity: 0.4; cursor: unset">
+        <mat-icon svgIcon="arrow_left"></mat-icon>
+      </button>
+      <span class="mat-subheading-1"> 1 </span>
+      <button class="arrow-right-btn" (click)="nextPage()">
+        <mat-icon svgIcon="arrow_right"></mat-icon>
+      </button>
+    </h4>
+    <div class="right-side-page">
+      <div class="d-flex">
+        <div class="buttons">
+          <!-- <button mat-stroked-button (click)="printPage()" color="print" class="print-btn">
+            <mat-icon svgIcon="print"></mat-icon>
+          </button> -->
+          <button
+            mat-stroked-button
+            (click)="editPage()"
+            color="yellow"
+            class="edit-btn"
+            matTooltipPosition="above"
+            [matTooltip]="
+              viewContractPage1FormGroup.get('status').value === 5
+                ? (accessTranslation + '.validation.you-cant-edit-rescinded-contract' | translate)
+                : ''
+            "
+            [disabled]="viewContractPage1FormGroup.get('status').value === 5"
+            *ngIf="viewContractPage1FormGroup.get('status').value !== 4">
+            <mat-icon svgIcon="edit_list"></mat-icon>
+          </button>
+        </div>
+        <div class="status" style="column-gap: 8px !important">
+          <span class="mat-body-1" style="width: max-content">
+            {{ accessTranslation + '.status' | translate }}
+          </span>
+          <span *ngIf="this.viewContractService?.contractData?.status == 4" class="expired-status"
+            >{{ accessTranslation + '.expired' | translate }}
+          </span>
+          <mat-form-field
+            appearance="outline"
+            [formGroup]="viewContractPage1FormGroup"
+            *ngIf="this.viewContractService?.contractData?.status != 4">
+            <mat-select formControlName="status" (selectionChange)="changeStatus()">
+              <mat-option [value]="2" class="active">{{ accessTranslation + '.active' | translate }}</mat-option>
+              <mat-option [value]="3" class="draft">{{ accessTranslation + '.draft' | translate }}</mat-option>
+              <mat-option [value]="5" class="rescinded">{{ accessTranslation + '.rescinded' | translate }}</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+      </div>
+
+      <h6 style="margin: 12px" *ngIf="this.viewContractService?.contractData?.status !== 4">
+        {{ message() }}
+      </h6>
+    </div>
+  </div>
+  <form class="body">
+    <div class="card print1">
+      <h4 class="mat-subheading-1">{{ viewContractService?.contractData?.template?.titlePage1 }}</h4>
+      <section class="top-section">
+        <div>
+          <p class="mat-body-1 green">{{ accessTranslation + '.employee-name' | translate }} :</p>
+          <p class="mat-body-1 br">
+            {{ viewContractService?.contractData?.employee | nameJapan }}
+          </p>
+        </div>
+        <div>
+          <p class="mat-body-1 green">{{ accessTranslation + '.employee-number' | translate }} :</p>
+          <p class="mat-body-1 br">{{ viewContractService?.contractData?.employee?.employeeNumber }}</p>
+        </div>
+        <!-- TODO: ADD DYNAMIC NAME FROM BACKEND -->
+        <!-- <p class="mat-body-1">{{ accessTranslation + '.creato-corporation' | translate }}</p>
+        <div>
+          <p class="mat-body-1 green">{{ accessTranslation + '.representative-director' | translate }}</p>
+          <p class="mat-body-1 br">{{ viewContractService?.contractData?.personInCharge }}</p>
+        </div> -->
+      </section>
+      <section class="description-section">
+        <div class="headline">
+          <h4 class="mat-body-1 br">{{ viewContractService?.contractData?.template?.descriptionPage1 }}</h4>
+        </div>
+        <div class="description-form-wrapper">
+          <div>
+            <span class="mat-display-2 green">{{ accessTranslation + '.department' | translate }}</span>
+            <span class="mat-display-2" *ngIf="viewContractService?.contractData?.department?.name">{{
+              viewContractService?.contractData?.department?.name
+            }}</span>
+            <span *ngIf="!viewContractService?.contractData?.department?.name">- - - - -</span>
+          </div>
+          <div>
+            <span class="mat-display-2 green">{{ accessTranslation + '.job-title' | translate }}</span>
+            <span class="mat-display-2" *ngIf="viewContractService?.contractData?.jobTitle?.name">{{
+              viewContractService?.contractData?.jobTitle?.name
+            }}</span>
+            <span *ngIf="!viewContractService?.contractData?.jobTitle?.name">- - - - -</span>
+          </div>
+          <div>
+            <span class="mat-display-2 green">{{ accessTranslation + '.employment-type' | translate }}</span>
+            <span class="mat-display-2" *ngIf="viewContractService?.contractData?.employmentType === 1">{{
+              accessTranslation + '.full-time' | translate
+            }}</span>
+            <span class="mat-display-2" *ngIf="viewContractService?.contractData?.employmentType === 3">{{
+              accessTranslation + '.director-manager' | translate
+            }}</span>
+            <span *ngIf="!viewContractService?.contractData?.employmentType">- - - - -</span>
+          </div>
+          <div>
+            <span class="mat-display-2 green">{{ accessTranslation + '.month-working-hours' | translate }}</span>
+            <span class="mat-display-2 br">{{ viewContractService?.contractData?.monthWorkingHours }}</span>
+          </div>
+          <div>
+            <span class="mat-display-2 green">{{ accessTranslation + '.daily-travel-expenses' | translate }}</span>
+
+            <span class="mat-display-2">
+              {{ viewContractService?.contractData?.dailyTravelExpenses || 0 | yin }}
+            </span>
+          </div>
+          <div>
+            <span class="mat-display-2 green">{{ accessTranslation + '.need-work-instructions' | translate }}</span>
+
+            <span class="mat-display-2">
+              {{
+                viewContractService?.contractData?.needWorkInstructions
+                  ? (accessTranslation + '.yes' | translate)
+                  : (accessTranslation + '.no' | translate) || 0
+              }}
+            </span>
+          </div>
+          <div>
+            <span class="mat-display-2 green">{{ accessTranslation + '.special-overtime' | translate }}</span>
+            <span class="mat-display-2 br">{{
+              viewContractService?.contractData?.specialOvertime + ('shared.hour-sign' | translate)
+            }}</span>
+          </div>
+
+          <div>
+            <span class="mat-display-2 green">{{ accessTranslation + '.total-monthly-salary' | translate }}</span>
+            <span class="mat-display-2">{{ viewContractService?.contractData?.totalMonthlySalary | yin }}</span>
+          </div>
+          <div>
+            <span class="mat-display-2 green">{{ accessTranslation + '.annual-salary' | translate }}</span>
+            <span class="mat-display-2">{{ viewContractService?.contractData?.annualSalary | yin }}</span>
+          </div>
+        </div>
+      </section>
+      <section class="note-section">
+        <div class="headline">
+          <h4 class="mat-body-1">{{ accessTranslation + '.special-note' | translate }}</h4>
+        </div>
+        <div class="note-form-wrapper">
+          <p class="mat-body-2" style="word-break: break-all; max-width: 930px">
+            {{ viewContractService?.contractData?.specialNote }}
+          </p>
+        </div>
+      </section>
+      <div class="logo" *ngIf="viewContractService?.contractData?.template?.withLogo">
+        <img class="logo" [src]="viewContractService?.contractData?.logo" alt="ロゴ" />
+      </div>
+    </div>
+  </form>
+  <!-- <footer class="footer">
+    <button mat-stroked-button color="accent" class="footer-buttons" (click)="back()">
+      {{ 'buttons.cancel' | translate }}
+    </button>
+    <button
+      mat-stroked-button
+      color="primary"
+      class="footer-buttons"
+      (click)="next()"
+      [disabled]="fillInContractFormGroup.invalid">
+      {{ 'buttons.next' | translate }}
+    </button>
+  </footer> -->
+</div>

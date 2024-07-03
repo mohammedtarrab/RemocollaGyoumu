@@ -1,0 +1,197 @@
+<form class="social-insurance" [formGroup]="socialForm" style="padding-bottom: 32px">
+  <ng-container>
+    <div class="social-input-container">
+      <span class="mat-display-1">
+        {{ accessTranslation + '.health-insurance-date' | translate }}
+      </span>
+      <div>
+        <app-date-handler
+          [dayOn]="true"
+          [dateForm]="getDateControl('health_insurance_public_welfare_enrollment_date')"></app-date-handler>
+      </div>
+    </div>
+    <div class="social-input-container">
+      <span class="mat-display-1">
+        {{ accessTranslation + '.health-insurance-number' | translate }}
+      </span>
+      <div class="d-flex gy-25">
+        <mat-form-field
+          appearance="outline"
+          class="my-input"
+          [matTooltip]="'tooltip.enter-company-health-insurance-number' | translate">
+          <mat-label>{{ accessTranslation + '.company-no' | translate }}</mat-label>
+          <input matInput autocomplete="off" formControlName="company_no" />
+          <mat-error><app-error-viewer [control]="getControl('company_no')"></app-error-viewer></mat-error>
+        </mat-form-field>
+        <mat-form-field
+          appearance="outline"
+          class="my-input"
+          [matTooltip]="'tooltip.enter-employees-personal-health-insurance-number' | translate">
+          <mat-label>{{ accessTranslation + '.personal-no' | translate }}</mat-label>
+          <input matInput autocomplete="off" formControlName="personal_no" />
+          <mat-error><app-error-viewer [control]="getControl('personal_no')"></app-error-viewer></mat-error>
+        </mat-form-field>
+      </div>
+    </div>
+    <div class="social-input-container">
+      <span class="mat-display-1">
+        {{ accessTranslation + '.defined-contribution-date' | translate }}
+      </span>
+
+      <app-date-handler
+        [dayOn]="true"
+        [dateForm]="getDateControl('defined_contribution_enrollment_date')"></app-date-handler>
+    </div>
+    <div class="social-input-container">
+      <span class="mat-display-1">
+        {{ accessTranslation + '.defined-contribution-number' | translate }}
+      </span>
+      <div>
+        <mat-form-field
+          appearance="outline"
+          class="my-input"
+          [matTooltip]="'tooltip.enter-the-employees-defined-contribution' | translate"
+          style="width: 50%">
+          <mat-label>{{ accessTranslation + '.defined-contribution-number' | translate }}</mat-label>
+          <input matInput autocomplete="off" formControlName="defined_contribution_number" />
+          <mat-error
+            ><app-error-viewer [control]="getControl('defined_contribution_number')"></app-error-viewer
+          ></mat-error>
+        </mat-form-field>
+      </div>
+    </div>
+    <div class="social-input-container">
+      <span class="mat-display-1">
+        {{ accessTranslation + '.has-public' | translate }}
+      </span>
+      <div>
+        <mat-slide-toggle
+          color="primary"
+          formControlName="has_public_insurance"
+          (change)="disablePublic($event)"></mat-slide-toggle>
+      </div>
+    </div>
+    <div class="social-input-container">
+      <span class="mat-display-1">
+        {{ accessTranslation + '.public-number' | translate }}
+      </span>
+      <div class="d-flex gy-25">
+        <mat-form-field
+          appearance="outline"
+          class="my-input"
+          [matTooltip]="
+            getControl('has_public_insurance')?.value
+              ? ('tooltip.enter-the-employees-public-welfare-number' | translate)
+              : ''
+          ">
+          <input matInput autocomplete="off" formControlName="public_welfare_number1" />
+          <mat-error><app-error-viewer [control]="getControl('public_welfare_number1')"></app-error-viewer></mat-error>
+        </mat-form-field>
+        <mat-form-field
+          appearance="outline"
+          class="my-input"
+          [matTooltip]="
+            getControl('has_public_insurance')?.value
+              ? ('tooltip.enter-the-employees-public-welfare-number' | translate)
+              : ''
+          ">
+          <input matInput autocomplete="off" formControlName="public_welfare_number2" />
+          <mat-error><app-error-viewer [control]="getControl('public_welfare_number2')"></app-error-viewer></mat-error>
+        </mat-form-field>
+      </div>
+    </div>
+    <div class="social-input-container">
+      <span class="mat-display-1">
+        {{ accessTranslation + '.has-employment' | translate }}
+      </span>
+      <div>
+        <mat-slide-toggle
+          color="primary"
+          formControlName="has_employment_insurance"
+          (change)="disableEmployment($event)"></mat-slide-toggle>
+      </div>
+    </div>
+    <div class="social-input-container">
+      <span class="mat-display-1">
+        {{ accessTranslation + '.employment-insurance-date' | translate }}
+      </span>
+      <div>
+        <app-date-handler
+          [dayOn]="true"
+          [dateForm]="getDateControl('employment_insurance_enrollment_date')"></app-date-handler>
+      </div>
+    </div>
+    <div class="social-input-container">
+      <span class="mat-display-1">
+        {{ accessTranslation + '.employment-insurance-number' | translate }}
+      </span>
+      <div>
+        <div class="d-flex gy-25">
+          <mat-form-field
+            appearance="outline"
+            class="my-input"
+            [matTooltip]="
+              getControl('has_employment_insurance')?.value
+                ? ('tooltip.enter-the-employees-employment-insurance-number' | translate)
+                : ''
+            ">
+            <input matInput autocomplete="off" formControlName="employment_insurance_number1" />
+            <mat-error
+              ><app-error-viewer [control]="getControl('employment_insurance_number1')"></app-error-viewer
+            ></mat-error>
+          </mat-form-field>
+          <mat-form-field
+            appearance="outline"
+            class="my-input"
+            [matTooltip]="
+              getControl('has_employment_insurance')?.value
+                ? ('tooltip.enter-the-employees-employment-insurance-number' | translate)
+                : ''
+            ">
+            <input matInput autocomplete="off" formControlName="employment_insurance_number2" />
+            <mat-error
+              ><app-error-viewer [control]="getControl('employment_insurance_number2')"></app-error-viewer
+            ></mat-error>
+          </mat-form-field>
+          <mat-form-field
+            appearance="outline"
+            class="my-input"
+            [matTooltip]="
+              getControl('has_employment_insurance')?.value
+                ? ('tooltip.enter-the-employees-employment-insurance-number' | translate)
+                : ''
+            ">
+            <input matInput autocomplete="off" formControlName="employment_insurance_number3" />
+            <mat-error
+              ><app-error-viewer [control]="getControl('employment_insurance_number3')"></app-error-viewer
+            ></mat-error>
+          </mat-form-field>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+</form>
+<div class="edit-icon">
+  <button
+    mat-stroked-button
+    color="save"
+    type="button"
+    (click)="editSocial()"
+    tooltip
+    [matTooltip]="'buttons.save' | translate"
+    tooltipPosition="top">
+    <mat-icon svgIcon="save"></mat-icon>
+  </button>
+</div>
+<div class="cancel-icon">
+  <button
+    mat-stroked-button
+    color="gray"
+    type="button"
+    (click)="closeEditMode()"
+    tooltip
+    [matTooltip]="'buttons.cancel' | translate"
+    tooltipPosition="left">
+    <mat-icon svgIcon="close"></mat-icon>
+  </button>
+</div>

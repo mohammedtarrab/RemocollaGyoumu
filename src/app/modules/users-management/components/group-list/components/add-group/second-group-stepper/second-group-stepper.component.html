@@ -1,0 +1,17 @@
+<!-- Second => First -->
+<form [formGroup]="secondFormGroup" class="second-child-form">
+  <p class="fw-500 green mat-display-1" style="margin-bottom: 1rem !important">
+    {{ accessTranslation + '.add-user-title' | translate }}
+  </p>
+  <ag-grid-angular
+    class="ag-theme-balham"
+    style="width: 100%; height: 550px"
+    [gridOptions]="gridOptions"
+    (gridReady)="gridReady($event)"
+    [overlayNoRowsTemplate]="noRowsTemplate"
+    [headerHeight]="60"
+    [rowHeight]="50"
+    [frameworkComponents]="frameworkComponents"
+    (bodyScrollEnd)="onScrollEnd($event)">
+  </ag-grid-angular>
+</form>

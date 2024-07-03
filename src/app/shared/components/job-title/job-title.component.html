@@ -1,0 +1,8 @@
+<mat-form-field appearance="outline" class="mb-3 my-input" [formGroup]="form">
+  <mat-label>{{ 'job-title' | translate }}</mat-label>
+  <mat-select formControlName="job_title_id">
+    <mat-option [value]="">{{ 'filter.select' | translate }}</mat-option>
+    <mat-option *ngFor="let jobTitle of jobTitles" [value]="jobTitle.id">{{ jobTitle.name }}</mat-option>
+  </mat-select>
+  <mat-error><app-error-viewer [control]="getControl('job_title_id')"></app-error-viewer></mat-error>
+</mat-form-field>

@@ -1,0 +1,42 @@
+<app-custom-dialog
+  [headerTemplate]="headerTemplate"
+  [messageTemplate]="messageTemplate"
+  [footerTemplate]="footerTemplate"
+  [hideClose]="true"
+  [centralize]="true"></app-custom-dialog>
+<ng-template #headerTemplate>
+  <div class="mat-typography" style="padding: 16px 0">
+    <h5 class="mat-display-1">{{ (accessTranslation+'.leave-period' |translate) }}</h5>
+  </div>
+</ng-template>
+<ng-template #messageTemplate>
+  <h5 class="mat-display-1 mb-3">{{accessTranslation+'.leave-message' |translate}}</h5>
+  <div class="row-flex">
+    <h5 class="mat-display-1 font">{{accessTranslation+'.start-date' |translate}}</h5>
+    <app-date-handler [dayOn]="true" [dateForm]="getFormDate('start')"></app-date-handler>
+  </div>
+  <div class="row-flex">
+    <h5 class="mat-display-1 font">{{accessTranslation+'.return-date' |translate}}</h5>
+    <app-date-handler [dayOn]="true" [dateForm]="getFormDate('end')"></app-date-handler>
+  </div>
+  <div class="row-flex" style="justify-content: center">
+    <mat-checkbox color="primary" (change)="newCheck($event)">
+      <h5 class="mat-display-1">{{accessTranslation+'.return-message' |translate}}</h5></mat-checkbox
+    >
+  </div>
+</ng-template>
+<ng-template #footerTemplate>
+  <div class="mat-typography footer">
+    <button mat-stroked-button color="accent" (click)="cancel()">
+      {{ accessTranslation + '.cancel' | translate }}
+    </button>
+    <button
+      mat-stroked-button
+      color="primary"
+      style="background: white"
+      (click)="applyLeave()"
+      [disabled]="formDate.invalid">
+      {{ accessTranslation + '.confirm' | translate }}
+    </button>
+  </div>
+</ng-template>

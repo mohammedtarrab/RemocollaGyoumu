@@ -1,0 +1,31 @@
+<app-custom-dialog
+  [headerTemplate]="headerTemplate"
+  [sectionTemplate]="[section]"
+  [footerTemplate]="footerTemplate"
+  [hideClose]="true"></app-custom-dialog>
+
+<ng-template #headerTemplate>
+  <div>
+    <h4>{{ accessTranslation + '.create-new-template' | translate }}</h4>
+  </div>
+</ng-template>
+
+<ng-template #section>
+  <div class="section-container">
+    <h6 class="mat-display-2" style="line-height: 1.5rem;">{{ accessTranslation + '.create-new-template-message' | translate:{year:data.nextYear} }}</h6>
+
+    <h6 class="mat-display-2 warning">
+      {{
+
+            (accessTranslation + '.these-template-will-use' | translate:{year:data.currentYear})
+      }}
+    </h6>
+  </div>
+</ng-template>
+
+<ng-template #footerTemplate>
+  <button mat-stroked-button color="accent" (click)="cancel()">
+    {{ 'buttons.cancel' | translate }}
+  </button>
+  <button mat-stroked-button color="primary" (click)="addYear()">{{ 'buttons.create' | translate }}</button>
+</ng-template>

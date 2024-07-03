@@ -1,0 +1,24 @@
+@import '../social-insurance-card.component.scss';
+
+.save-btn {
+  border: 1px solid var(--primaryColor);
+}
+
+.social-insurance ::ng-deep {
+  .mat-form-field-infix {
+    width: auto !important;
+  }
+}
+
+
+.social-input-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  row-gap: 0.8em;
+}
+
+.d-flex {
+  display: flex;
+  margin-top: 8px;
+}

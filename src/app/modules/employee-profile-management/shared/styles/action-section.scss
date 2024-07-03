@@ -1,0 +1,17 @@
+/** Share actions styles used in M2 cards by importing this file in the cards components. */
+.epm-footer-action {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  align-items: flex-end;
+  justify-content: flex-end;
+  row-gap: 1em;
+  margin-top: 5px;
+  .epm-row {
+    display: flex;
+    column-gap: 0em;
+  }
+  .emp-close {
+    border: 1px solid var(--gray);
+  }
+}

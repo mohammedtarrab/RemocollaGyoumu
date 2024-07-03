@@ -1,0 +1,22 @@
+{
+  "$schema": "http://json-schema.org/schema",
+  "$id": "create-ag-grid-component",
+  "title": "Create new ag grid component",
+  "description": "Creates Ag Grid component",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "The name of the component",
+      "default": "AgGrid",
+      "x-prompt": "What's the name of the component?"
+    },
+    "path": {
+      "type": "string",
+      "description": "The path to the new component",
+      "default": "app/modules",
+      "x-prompt": "Where should be created the new component?"
+    }
+  },
+  "required": []
+}

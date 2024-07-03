@@ -1,0 +1,14 @@
+:host {
+  display: block;
+}
+::ng-deep {
+  .mat-option-text {
+    font-size: 14px !important;
+  }
+}
+
+
+.wrapper {
+  height: 100% !important;
+  overflow-y: scroll;
+}

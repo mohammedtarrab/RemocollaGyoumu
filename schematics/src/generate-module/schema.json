@@ -1,0 +1,22 @@
+{
+  "$schema": "http://json-schema.org/schema",
+  "$id": "Create-new-module",
+  "title": "Create new module",
+  "description": "Create new module based on template",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "The name to the new module",
+      "default": "Sami",
+      "x-prompt": "What's the name of the module?"
+    },
+    "path": {
+      "type": "string",
+      "description": "The path to the new module",
+      "default": "app/modules",
+      "x-prompt": "Where should be created the new module?"
+    }
+  },
+  "required": []
+}

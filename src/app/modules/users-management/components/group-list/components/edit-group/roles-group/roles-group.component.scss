@@ -1,0 +1,16 @@
+@import '../edit-group.component.scss';
+
+.chip-wrapper {
+  min-height: 45px;
+  max-height: 48px;
+  scroll-snap-type: y mandatory;
+  overflow-y: auto;
+  .single-chip {
+    scroll-snap-align: start;
+    color: var(--white);
+  }
+}
+.group-roles {
+  font-weight: 700;
+  font-size: 16px;
+}

@@ -1,0 +1,104 @@
+<app-custom-dialog
+  [headerTemplate]="headerTemplate"
+  [sectionTemplate]="[body]"
+  [footerTemplate]="footerTemplate"
+  [hideClose]="true">
+  <ng-template #headerTemplate>
+    <p>{{ accessTranslation + '.add-new-account' | translate }}</p>
+  </ng-template>
+  <ng-template #body>
+    <div [formGroup]="accountForm" *ngIf="data">
+      <div class="row">
+        <mat-form-field appearance="outline" class="w-50">
+          <mat-label> {{ accessTranslation + '.bank-name' | translate }} </mat-label>
+          <input matInput autocomplete="off" formControlName="bankName" />
+          <mat-error><app-error-viewer [control]="accountForm?.get('bankName')"></app-error-viewer></mat-error>
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="w-50">
+          <mat-label> {{ accessTranslation + '.branch-name' | translate }} </mat-label>
+          <input matInput autocomplete="off" formControlName="branchName" />
+          <mat-error><app-error-viewer [control]="accountForm?.get('branchName')"></app-error-viewer></mat-error>
+        </mat-form-field>
+      </div>
+      <div class="row">
+        <mat-form-field appearance="outline" class="w-50">
+          <mat-label> {{ accessTranslation + '.account-name' | translate }} </mat-label>
+          <input matInput autocomplete="off" formControlName="accountName" />
+          <mat-error><app-error-viewer [control]="accountForm?.get('accountName')"></app-error-viewer></mat-error>
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="w-50">
+          <mat-label>{{ accessTranslation + '.account-type' | translate }}</mat-label>
+          <mat-select
+            matNativeControl
+            formControlName="accountType"
+            panelClass="dropDown-overlay"
+            [matTooltip]="
+              data.accountTypes.length === 0 ? (accessTranslation + '.add-account-types-first' | translate) : null
+            "
+            [ngClass]="{ 'custom-disabled-button': data.accountTypes.length === 0 }">
+            <mat-option *ngFor="let t of data.accountTypes" [value]="t.id">
+              {{ t.type }}
+            </mat-option>
+          </mat-select>
+          <mat-error><app-error-viewer [control]="accountForm?.get('accountType')"></app-error-viewer></mat-error>
+        </mat-form-field>
+      </div>
+      <div class="row">
+        <mat-form-field appearance="outline" class="w-50">
+          <mat-label> {{ accessTranslation + '.account-number' | translate }} </mat-label>
+          <input matInput autocomplete="off" formControlName="accountNumber" />
+          <mat-spinner *ngIf="status == 'loading'" matSuffix [diameter]="18"></mat-spinner>
+          <mat-error><app-error-viewer [control]="accountForm?.get('accountNumber')"></app-error-viewer></mat-error>
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="w-50">
+          <mat-label> {{ accessTranslation + '.use' | translate }} </mat-label>
+          <input matInput autocomplete="off" formControlName="use" />
+          <mat-error><app-error-viewer [control]="accountForm?.get('use')"></app-error-viewer></mat-error>
+        </mat-form-field>
+      </div>
+      <div class="row">
+        <mat-form-field appearance="outline" class="w-50">
+          <mat-label>{{ accessTranslation + '.categories' | translate }}</mat-label>
+          <mat-select
+            matNativeControl
+            formControlName="categories"
+            panelClass="dropDown-overlay"
+            multiple
+            [matTooltip]="
+              data.categories.length === 0 ? (accessTranslation + '.add-categories-first' | translate) : null
+            "
+            [ngClass]="{ 'custom-disabled-button': data.categories.length === 0 }">
+            <mat-option *ngFor="let category of data.categories" [value]="category.id">
+              {{ category.name }}
+            </mat-option>
+          </mat-select>
+          <mat-error><app-error-viewer [control]="accountForm?.get('categories')"></app-error-viewer></mat-error>
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="w-50">
+          <mat-label>{{ accessTranslation + '.person-in-charge' | translate }}</mat-label>
+          <mat-select matNativeControl formControlName="personInCharge" panelClass="dropDown-overlay">
+            <mat-option *ngFor="let person of data.employees" [value]="person.id">
+              {{ person.nameFamilyKanji + ' ' + person.nameKanji }}
+            </mat-option>
+          </mat-select>
+          <mat-error><app-error-viewer [control]="accountForm?.get('personInCharge')"></app-error-viewer></mat-error>
+        </mat-form-field>
+      </div>
+      <div class="row">
+        <mat-form-field appearance="outline" class="textarea" style="width: 100% !important">
+          <mat-label> {{ accessTranslation + '.summary' | translate }} </mat-label>
+          <textarea matInput autocomplete="off" formControlName="summary"></textarea>
+          <mat-error><app-error-viewer [control]="accountForm?.get('summary')"></app-error-viewer></mat-error>
+        </mat-form-field>
+      </div>
+    </div>
+  </ng-template>
+  <ng-template #footerTemplate>
+    <button mat-stroked-button [color]="'accent'" (click)="matDialogRef.close()">
+      {{ 'buttons.cancel' | translate }}
+    </button>
+    <button mat-stroked-button color="primary" [disabled]="accountForm.invalid || status != 'done'" (click)="save()">
+      {{ 'buttons.save' | translate }}
+    </button>
+  </ng-template>
+</app-custom-dialog>

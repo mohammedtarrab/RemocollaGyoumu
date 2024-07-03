@@ -1,0 +1,29 @@
+<app-custom-dialog
+  [headerTemplate]="headerTemplate"
+  [messageTemplate]="section"
+  [footerTemplate]="footerTemplate"
+  [hideClose]="true"></app-custom-dialog>
+
+<ng-template #headerTemplate>
+  <p class="mat-display-1" *ngIf="data.editMode">{{data.accessTranslation + '.edit-recurring-event' |translate}}</p>
+  <p class="mat-display-1" *ngIf="!data.editMode">{{data.accessTranslation + '.delete-recurring-event' |translate}}</p>
+</ng-template>
+<ng-template #section>
+  <div class="mat-typography wrapper" [formGroup]="calendarRepeatFormGroup">
+    <mat-radio-group class="radio-group-wrapper" formControlName="flag">
+      <mat-radio-button [value]="1">{{data.accessTranslation + '.this-event' |translate}}</mat-radio-button>
+      <mat-radio-button [value]="2"
+        >{{data.accessTranslation + '.this-and-the-following-events' |translate}}</mat-radio-button
+      >
+      <mat-radio-button [value]="3" *ngIf="data.allEvents"
+        >{{data.accessTranslation + '.all-events' |translate}}</mat-radio-button
+      >
+    </mat-radio-group>
+  </div>
+</ng-template>
+<ng-template #footerTemplate>
+  <button mat-stroked-button color="accent" class="bg-white" (click)="cancel()">
+    {{ 'buttons.cancel' | translate }}
+  </button>
+  <button mat-stroked-button color="primary" class="bg-white" (click)="save()">{{ 'buttons.ok' | translate }}</button>
+</ng-template>

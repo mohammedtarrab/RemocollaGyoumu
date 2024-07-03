@@ -1,0 +1,54 @@
+<div class="grid" [formGroup]="rejectedFormGroup">
+  <div class="g1">
+    <p>{{ sale?.accessTranslation + '.company-name' | translate }}</p>
+    <span class="br">
+      <ng-container *ngIf="!editMode">
+        {{ rejectedFormGroup.value.companyName }}
+      </ng-container>
+      <mat-form-field appearance="outline" *ngIf="editMode" [matTooltip]="'tooltip.enter-company-name' | translate">
+        <mat-label>{{ sale?.accessTranslation + '.company-name' | translate }}</mat-label>
+        <input type="text" matInput formControlName="companyName" autocomplete="off" />
+        <mat-error>
+          <app-error-viewer [control]="rejectedFormGroup.get('companyName')"></app-error-viewer>
+        </mat-error>
+      </mat-form-field>
+    </span>
+  </div>
+  <div class="g2">
+    <p>{{ sale.accessTranslation + '.amount' | translate }}</p>
+    <span class="br">
+      <ng-container *ngIf="!editMode">
+        {{
+          rejectedFormGroup.value.rejectedAmount
+            ? (rejectedFormGroup.value.rejectedAmount | currency: 'JPY' : 'symbol' : '1.0-0')
+            : ''
+        }}
+      </ng-container>
+      <mat-form-field appearance="outline" *ngIf="editMode" [matTooltip]="'tooltip.enter-amount-of-money' | translate">
+        <mat-label>{{ sale.accessTranslation + '.amount' | translate }}</mat-label>
+        <input type="text" matInput formControlName="rejectedAmount" autocomplete="off" />
+        <span matPrefix>¥</span>
+        <mat-error>
+          <app-error-viewer [control]="rejectedFormGroup.get('rejectedAmount')"></app-error-viewer>
+        </mat-error>
+      </mat-form-field>
+    </span>
+  </div>
+  <div class="g3 span-2">
+    <p>{{ sale.accessTranslation + '.comment' | translate }}</p>
+    <span class="br">
+      <ng-container *ngIf="!editMode">
+        {{ rejectedFormGroup.value.comment }}
+      </ng-container>
+      <mat-form-field
+        appearance="outline"
+        class="textarea"
+        *ngIf="editMode"
+        [matTooltip]="'tooltip.enter-your-comments' | translate">
+        <mat-label>{{ sale.accessTranslation + '.comment' | translate }}</mat-label>
+        <textarea matInput cols="90" rows="5" formControlName="comment" autocomplete="off"></textarea>
+        <mat-error><app-error-viewer [control]="rejectedFormGroup.get('comment')"></app-error-viewer></mat-error>
+      </mat-form-field>
+    </span>
+  </div>
+</div>

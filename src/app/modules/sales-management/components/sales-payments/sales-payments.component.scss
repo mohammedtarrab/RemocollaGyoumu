@@ -1,0 +1,28 @@
+:host {
+  height: 100%;
+  ::ng-deep {
+    app-datepicker {
+      h4 {
+        display: none;
+      }
+    }
+    .headerCell[col-id='status'] {
+      .ag-header-cell-label {
+        justify-content: center !important;
+      }
+    }
+    .ag-ltr .ag-cell[col-id='status'] {
+      display: flex;
+      justify-content: center !important;
+    }
+  }
+}
+
+// .custom-btn {
+//     height: 50px;
+// }
+section {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}

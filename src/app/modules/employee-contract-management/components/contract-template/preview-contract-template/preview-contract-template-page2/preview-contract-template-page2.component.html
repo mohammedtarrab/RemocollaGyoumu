@@ -1,0 +1,150 @@
+<div class="fill-in-contract-wrapper">
+  <div class="header">
+    <h4 class="mat-subheading-1 year-selector">
+      {{ accessTranslation + '.template' | translate }}
+    </h4>
+    <h6 class="mat-body-2" style="min-width: 14.375rem" *ngIf="contractTemplateService?.contractTemplateData?.date">
+      {{
+        (contractTemplateService?.contractTemplateData?.date?.from | dateTranslate: translate.currentLang) +
+          '~' +
+          (contractTemplateService?.contractTemplateData?.date?.to | dateTranslate: translate.currentLang)
+      }}
+    </h6>
+    <h4 class="mat-subheading-1 page">
+      <span class="mat-subheading-1">
+        {{ accessTranslation + '.page' | translate }}
+      </span>
+      <button class="arrow-right-btn" style="opacity: 0; cursor: unset">
+        <mat-icon svgIcon="arrow_left"></mat-icon>
+      </button>
+      <span class="mat-subheading-1"> 2 </span>
+      <button class="arrow-right-btn" style="opacity: 0; cursor: unset">
+        <mat-icon svgIcon="arrow_right"></mat-icon>
+      </button>
+    </h4>
+  </div>
+  <form class="body">
+    <div class="card">
+      <!-- TODO: ADD DYNAMIC NAME FROM BACKEND -->
+      <h4 class="mat-subheading-1">
+        {{ this.editContractTemplateService?.contractTemplateData?.titlePage2 }}
+      </h4>
+      <section class="top-section">
+        <div>
+          <p class="mat-body-1 green">{{ accessTranslation + '.employee-name' | translate }} :</p>
+          <p class="mat-body-1">XXXX</p>
+        </div>
+        <div>
+          <p class="mat-body-1 green">{{ accessTranslation + '.employee-number' | translate }} :</p>
+          <p class="mat-body-1">0000000</p>
+        </div>
+        <div>
+          <!-- TODO: ADD DYNAMIC NAME FROM BACKEND -->
+          <p class="mat-body-1 green">{{ accessTranslation + '.month-working-hours' | translate }} :</p>
+          <p class="mat-body-1">- - - -</p>
+        </div>
+        <div>
+          <!-- TODO: ADD DYNAMIC NAME FROM BACKEND -->
+          <p class="mat-body-1 green">{{ accessTranslation + '.employment-type' | translate }} :</p>
+          <p class="mat-body-1">- - - -</p>
+        </div>
+
+        <!-- TODO: ADD DYNAMIC NAME FROM BACKEND -->
+        <!-- <p class="mat-body-1">{{ accessTranslation + '.creato-corporation' | translate }}</p>
+        <div>
+          <p class="mat-body-1 green">{{ accessTranslation + '.representative-director' | translate }}</p>
+
+          <p class="mat-body-1">- - - -</p>
+        </div> -->
+      </section>
+      <section class="description-section">
+        <div class="headline">
+          <!-- TODO: ADD DYNAMIC DESCRIPTION FROM BACKEND -->
+          <h4 class="mat-body-1">{{ this.editContractTemplateService.contractTemplateData?.descriptionPage2 }}</h4>
+        </div>
+      </section>
+      <section class="grid-section">
+        <div class="grid-header">
+          <span class="mat-body-2 g1" style="color: var(--m4Head) !important">
+            {{ accessTranslation + '.type' | translate }}
+          </span>
+          <span class="mat-body-2 g2" style="color: var(--m4Head) !important">
+            {{ accessTranslation + '.main-category' | translate }}
+          </span>
+          <span class="mat-body-2 g3" style="color: var(--m4Head) !important">
+            {{ accessTranslation + '.sub-category' | translate }}
+          </span>
+          <span class="mat-body-2 g4" style="color: var(--m4Head) !important">
+            {{ accessTranslation + '.amount' | translate }}
+          </span>
+          <span class="mat-body-2 g5" style="color: var(--m4Head) !important">
+            {{ accessTranslation + '.notes' | translate }}
+          </span>
+        </div>
+        <div class="grid-body">
+          <ng-container *ngFor="let type of editContractTemplateService?.contractTemplateData?.types">
+            <div class="grid-first-level" [ngClass]="{ 'overtime-border': type.name.toLowerCase() === 'overtime' }">
+              <ng-container *ngIf="type.isMain">
+                <span class="mat-body-1 g1">{{
+                  accessTranslation + '.' + type.name.toLowerCase().split(' ').join('-') | translate
+                }}</span>
+              </ng-container>
+
+              <ng-container *ngIf="!type.isMain">
+                <span class="mat-body-1 g1">{{ type.name }}</span>
+              </ng-container>
+              <ng-container *ngIf="type.name.toLowerCase() == 'overtime'">
+                <span
+                  class="grid-second-level"
+                  *ngFor="let x of type.categories; let i = index"
+                  [style]="{ 'grid-row': i + 1 + ' / span 1' }">
+                  <span class="mat-body-1">{{
+                    accessTranslation + '.' + x.name.toLowerCase().split(' ').join('-') | translate
+                  }}</span>
+                  <span class="mat-body-1 fixed-value">- - - -</span>
+                </span>
+              </ng-container>
+              <ng-container *ngIf="type.name.toLowerCase() != 'overtime'">
+                <span
+                  class="grid-second-level"
+                  *ngFor="let category of type.categories; let i = index"
+                  [style]="{ 'grid-row': i + 1 + ' / span 1' }">
+                  <span class="mat-body-1">{{ category.name }} </span>
+                  <ng-container *ngIf="category.subCategory.length !== 0">
+                    <span
+                      class="grid-last-level"
+                      *ngFor="let subCate of category?.subCategory; let i = index"
+                      [style]="{ 'grid-row': i + 1 + ' / span 1' }">
+                      <span class="mat-body-1">{{ subCate.name }}</span>
+                      <span class="mat-display-1">- - - -</span>
+                      <span class="mat-display-1">- - - -</span>
+                    </span>
+                  </ng-container>
+
+                  <ng-container *ngIf="category.subCategory.length === 0">
+                    <span class="mat-display-1 input-1">- - - -</span>
+                    <span class="mat-display-1 input-2">- - - -</span>
+                  </ng-container>
+                </span>
+              </ng-container>
+            </div>
+            <div class="total" *ngIf="type.name.toLowerCase() !== 'overtime'">
+              <span class="mat-body-1" *ngIf="type.isMain">
+                {{ accessTranslation + '.total' + '-' + type.name.toLowerCase().split(' ').join('-') | translate }}
+              </span>
+              <span class="mat-body-1 total-name" *ngIf="!type.isMain" [ngClass]="{ jp: checkLang() }">
+                <span>{{ accessTranslation + '.total' | translate }}</span>
+                <span>{{ type.name }}</span>
+              </span>
+            </div>
+          </ng-container>
+        </div>
+      </section>
+    </div>
+  </form>
+  <footer class="footer">
+    <button mat-stroked-button color="accent" class="footer-buttons" (click)="close()">
+      {{ 'buttons.close' | translate }}
+    </button>
+  </footer>
+</div>

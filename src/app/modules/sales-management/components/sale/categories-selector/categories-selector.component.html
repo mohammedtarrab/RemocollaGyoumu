@@ -1,0 +1,52 @@
+<form class="search">
+  <mat-form-field
+    appearance="outline"
+    class="autocomplete"
+    [matTooltip]="'tooltip.enter-country-city-street-or-customer-name' | translate">
+    <mat-label>{{ accessTranslation + '.search-for-category' | translate }}</mat-label>
+    <mat-icon svgIcon="search" matPrefix style="scale: 0.8"></mat-icon>
+    <input
+      #input
+      matInput
+      [matAutocomplete]="auto"
+      [formControl]="searchControl"
+      (input)="onInput(input.value)"
+      autocomplete="off" />
+    <mat-autocomplete #auto="matAutocomplete" (optionSelected)="optionSelected($event)" [displayWith]="displayCategory">
+      <div class="wrapper">
+        <mat-option *ngFor="let list of filteredList" [value]="list" class="search-categories-list">
+          <div *ngFor="let category of list; let last = last">
+            {{ category?.name }}
+            <mat-icon svgIcon="arrow_right" *ngIf="!last"></mat-icon>
+          </div>
+        </mat-option>
+        <mat-option [disabled]="true" *ngIf="isEmpty" class="search-categories-list">
+          <div>
+            {{ accessTranslation + '.no-data-to-show' | translate }}
+          </div>
+        </mat-option>
+        <div class="spinner" *ngIf="isScrolling">
+          <mat-spinner [diameter]="30"></mat-spinner>
+        </div>
+      </div>
+    </mat-autocomplete>
+    <mat-spinner [diameter]="20" class="input-spinner" *ngIf="isLoading" matSuffix></mat-spinner>
+    <button class="cancel-btn" matSuffix (click)="resetSearch()" type="button" *ngIf="!isLoading">
+      <mat-icon svgIcon="cancel_search_icon"></mat-icon>
+    </button>
+    <mat-error>
+      <app-error-viewer [control]="searchControl"></app-error-viewer>
+    </mat-error>
+  </mat-form-field>
+</form>
+<div class="categories-wrapper">
+  <m34-sale-category-card
+    *ngFor="let item of [null, null, null, null]; let i = index"
+    [searchedNodes]="searchedNodes"
+    [index]="i"
+    [selectedNode]="selectedNode"
+    (selectNode)="selectNode($event)"
+    (categoryFourSelected)="categoryFourSelected($event)"
+    [accessTranslation]="accessTranslation"
+    [saleId]="saleId"></m34-sale-category-card>
+</div>

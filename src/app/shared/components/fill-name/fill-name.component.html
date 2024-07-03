@@ -1,0 +1,40 @@
+<div class="name-container" [formGroup]="form">
+  <div class="grid-column">
+    <h5 class="mat-display-1">{{ accessTranslation + '.name' | translate }}:</h5>
+    <div class="name-form-field-wrapper">
+      <mat-form-field appearance="outline" class="name-form-field">
+        <mat-label>
+          {{ accessTranslation + '.family-name' | translate }}
+        </mat-label>
+        <input type="text" matInput autocomplete="off" type="text" formControlName="family_name" />
+        <mat-error><app-error-viewer [control]="getControl('family_name')"></app-error-viewer></mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline" class="name-form-field">
+        <mat-label>
+          {{ accessTranslation + '.first-name' | translate }}
+        </mat-label>
+        <input type="text" matInput autocomplete="off" type="text" formControlName="first_name" />
+        <mat-error><app-error-viewer [control]="getControl('first_name')"></app-error-viewer></mat-error>
+      </mat-form-field>
+    </div>
+  </div>
+  <div class="grid-column">
+    <h5 class="mat-display-1">{{ accessTranslation + '.name-katakana' | translate }}:</h5>
+    <div class="name-form-field-wrapper">
+      <mat-form-field appearance="outline" class="name-form-field">
+        <mat-label>
+          {{ accessTranslation + '.family-name-katakana' | translate }}
+        </mat-label>
+        <input type="text" matInput autocomplete="off" formControlName="family_name_katakana" />
+        <mat-error><app-error-viewer [control]="getControl('family_name_katakana')"></app-error-viewer></mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline" class="name-form-field">
+        <mat-label>
+          {{ accessTranslation + '.first-name-katakana' | translate }}
+        </mat-label>
+        <input type="text" matInput autocomplete="off" formControlName="first_name_katakana" />
+        <mat-error><app-error-viewer [control]="getControl('first_name_katakana')"></app-error-viewer></mat-error>
+      </mat-form-field>
+    </div>
+  </div>
+</div>

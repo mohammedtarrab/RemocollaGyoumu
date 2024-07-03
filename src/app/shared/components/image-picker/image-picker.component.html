@@ -1,0 +1,10 @@
+<div class="pick-image">
+  <img *ngIf="imgSrc" [src]="imgSrc | sanitizerUrl" class="image-actual" />
+  <img *ngIf="!imgSrc && imageControl.value" [src]="imageControl.value" class="image-actual" />
+  <input #fileInput type="file" (change)="onFileInput($event)" class="hide-image" accept="image/*" />
+  <div class="picker">
+    <button mat-icon-button (click)="fileInput.click()" class="image-btn">
+      <mat-icon svgIcon="camera" class="icon"></mat-icon>
+    </button>
+  </div>
+</div>

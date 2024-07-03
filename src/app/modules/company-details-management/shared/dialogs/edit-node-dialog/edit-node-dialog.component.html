@@ -1,0 +1,43 @@
+<app-custom-dialog
+  [headerTemplate]="headerTemplate"
+  [sectionTemplate]="[section]"
+  [footerTemplate]="footerTemplate"
+  [hideClose]="true"></app-custom-dialog>
+
+<form [formGroup]="editNodeFormGroup">
+  <ng-template #headerTemplate>
+    <h4>{{ accessTranslation + '.edit-job-title' | translate }}</h4>
+  </ng-template>
+  <ng-template #section>
+    <div class="section-container">
+      <mat-form-field appearance="outline" autocomplete="off">
+        <mat-label>{{ accessTranslation + '.job-title-name' | translate }}</mat-label>
+        <input type="text" formControlName="job_title" matInput #jobTitle autocomplete="off"/>
+        <mat-error>
+          <app-error-viewer [control]="editNodeFormGroup.get('job_title')"></app-error-viewer>
+        </mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>{{ accessTranslation + '.department' | translate }}</mat-label>
+        <mat-select formControlName="department_id">
+          <mat-option *ngFor="let x of data.departments" [value]="x.id">
+            {{ x.name }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+  </ng-template>
+  <ng-template #footerTemplate>
+    <button mat-stroked-button [color]="'accent'" type="button" (click)="closeDialog()">
+      {{ 'buttons.cancel' | translate }}
+    </button>
+    <button
+      mat-stroked-button
+      [color]="editNodeFormGroup.invalid ? 'accent' : 'primary'"
+      type="button"
+      (click)="editNode()"
+      [disabled]="editNodeFormGroup.invalid">
+      {{ 'buttons.save' | translate }}
+    </button>
+  </ng-template>
+</form>

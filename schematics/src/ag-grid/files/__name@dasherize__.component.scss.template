@@ -1,0 +1,4 @@
+.list-grid {
+  width: 100%;
+  height: 67vh !important;
+}

@@ -1,0 +1,34 @@
+<ng-container *ngIf="accountDetails">
+  <div class="d-flex mb-1">
+    <div class="d-flex">
+      <button mat-stroked-button color="back" (click)="location.back()">
+        <mat-icon svgIcon="back"></mat-icon>
+      </button>
+    </div>
+    <button
+      mat-stroked-button
+      color="primary"
+      class="btn-icon bg-white"
+      (click)="addMainTransaction()"
+      matTooltipPosition="above"
+      [matTooltip]="!accountsService.isAccountManager() ? ('permission-needed' | translate) : null"
+      [ngClass]="{ 'custom-disabled-button': !accountsService.isAccountManager() }">
+      <mat-icon svgIcon="add" class="mr-05"></mat-icon>
+      {{ accessTranslation + '.add-transaction' | translate }}
+    </button>
+  </div>
+
+  <view-account-details (editMode)="changeMode($event)" *ngIf="!editMode" [account]="account"> </view-account-details>
+
+  <edit-account-details
+    (editMode)="changeMode($event)"
+    (updatedAccount)="handleUpdateAccount($event)"
+    *ngIf="editMode"
+    [accountDetails]="accountDetails"
+    [account]="account"></edit-account-details>
+
+  <app-transactions-list
+    [mainTransactions]="accountDetails.mainTransaction"
+    [meta]="meta"
+    (page)="handlePaginate($event)"></app-transactions-list>
+</ng-container>

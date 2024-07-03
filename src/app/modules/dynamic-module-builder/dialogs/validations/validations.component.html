@@ -1,0 +1,55 @@
+<app-custom-dialog
+  [headerTemplate]="headerTemplate"
+  [sectionTemplate]="[section]"
+  [footerTemplate]="footerTemplate"
+  [hideClose]="true"></app-custom-dialog>
+
+<div class="mat-typography">
+  <ng-template #headerTemplate>
+    <div>
+      <h4>{{ accessTranslation + '.edit-validations' | translate }}</h4>
+    </div>
+  </ng-template>
+
+  <ng-template #section>
+    <div class="section" [formGroup]="validationsForm">
+      <div class="valid-container">
+        <mat-checkbox color="primary" formControlName="required"> Required </mat-checkbox>
+        <mat-checkbox color="primary" formControlName="unique"> Unique </mat-checkbox>
+        <ng-container formArrayName="validations">
+          <div class="valid-row" *ngFor="let valid of getValidations()?.controls; let i = index" [formGroupName]="i">
+            <mat-form-field appearance="outline">
+              <mat-label>{{ accessTranslation + '.type' | translate }}</mat-label>
+              <mat-select md-container-class="mySelect" panelClass="dropDown-overlay" formControlName="type">
+                <mat-option *ngFor="let valid of data?.available_validations" [value]="valid.type">{{
+                  valid.label
+                }}</mat-option>
+              </mat-select>
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>{{ accessTranslation + '.value' | translate }}</mat-label>
+              <input matInput formControlName="label" />
+            </mat-form-field>
+          </div>
+        </ng-container>
+
+        <button mat-stroked-button color="yellow" type="button" class="save-btn" (click)="addValidation()">
+          <mat-icon svgIcon="add"></mat-icon>
+        </button>
+      </div>
+    </div>
+  </ng-template>
+
+  <ng-template #footerTemplate>
+    <button mat-stroked-button [color]="'accent'" (click)="close()">
+      {{ 'buttons.cancel' | translate }}
+    </button>
+    <button
+      mat-stroked-button
+      [color]="validationsForm.invalid ? 'accent' : 'primary'"
+      [disabled]="validationsForm.invalid"
+      (click)="save()">
+      {{ 'buttons.save' | translate }}
+    </button>
+  </ng-template>
+</div>

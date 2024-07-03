@@ -1,0 +1,83 @@
+<form [formGroup]="academicForm" class="epm-parent-container" #epmAcademic>
+  <div class="academic-back sticky-position">
+    <div>
+      {{ accessTranslation + '.degree' | translate }}
+    </div>
+    <div>
+      {{ accessTranslation + '.graduation-date' | translate }}
+    </div>
+    <div>
+      {{ accessTranslation + '.school-name' | translate }}
+    </div>
+    <div>
+      {{ accessTranslation + '.faculty-name' | translate }}
+    </div>
+  </div>
+  <ng-container formArrayName="academicBackgrounds">
+    <div class="academic-back" *ngFor="let member of getAcademicControls(); let i = index" [formGroupName]="i">
+      <div>
+        <mat-form-field
+          appearance="outline"
+          class="my-input"
+          [matTooltip]="'tooltip.enter-an-obtained-degree' | translate">
+          <mat-label> {{ accessTranslation + '.degree' | translate }}</mat-label>
+          <input matInput autocomplete="off" formControlName="degree" />
+          <mat-error><app-error-viewer [control]="getControl(i, 'degree')"></app-error-viewer></mat-error>
+        </mat-form-field>
+      </div>
+      <div>
+        <app-date-handler [dateForm]="getControl(i, 'graduation_date')" [dayOn]="true"></app-date-handler>
+      </div>
+      <div>
+        <mat-form-field appearance="outline" class="my-input" [matTooltip]="'tooltip.enter-school-name' | translate">
+          <mat-label> {{ accessTranslation + '.school-name' | translate }}</mat-label>
+          <input matInput autocomplete="off" formControlName="school_name" />
+          <mat-error><app-error-viewer [control]="getControl(i, 'school_name')"></app-error-viewer></mat-error>
+        </mat-form-field>
+      </div>
+      <div>
+        <mat-form-field appearance="outline" class="my-input" [matTooltip]="'tooltip.enter-faculty-name' | translate">
+          <mat-label> {{ accessTranslation + '.faculty-name' | translate }}</mat-label>
+          <input matInput autocomplete="off" formControlName="faculty_name" />
+          <mat-error><app-error-viewer [control]="getControl(i, 'faculty_name')"></app-error-viewer></mat-error>
+        </mat-form-field>
+      </div>
+    </div>
+  </ng-container>
+</form>
+
+<div class="epm-footer-action">
+  <div class="epm-row">
+    <button
+      mat-stroked-button
+      color="yellow"
+      type="button"
+      class="save-btn"
+      (click)="addAcademic()"
+      [disabled]="academicForm.invalid"
+      [matTooltip]="'tooltip.add-employees-academic-background' | translate">
+      <mat-icon svgIcon="add"></mat-icon>
+    </button>
+  </div>
+  <div class="epm-row">
+    <button
+      mat-stroked-button
+      color="yellow"
+      type="button"
+      class="emp-close"
+      (click)="closeEditMode()"
+      [matTooltip]="'buttons.cancel' | translate">
+      <mat-icon svgIcon="close"></mat-icon>
+    </button>
+    <button
+      [matTooltip]="'buttons.save' | translate"
+      mat-stroked-button
+      color="yellow"
+      type="button"
+      class="save-btn"
+      (click)="editForm()"
+      [disabled]="academicForm.invalid || !length">
+      <mat-icon svgIcon="save"></mat-icon>
+    </button>
+  </div>
+</div>

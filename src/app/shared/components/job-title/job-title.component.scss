@@ -1,0 +1,11 @@
+// .my-input {
+//     // width: 90%
+// }
+:host {
+  display: grid;
+  ::ng-deep {
+    .mat-form-field {
+      margin: 0 !important;
+    }
+  }
+}

@@ -1,0 +1,10 @@
+@import '../personal-details-card.component.scss';
+
+:host {
+  width: 100%;
+}
+
+.d-flex {
+  display: flex;
+  column-gap: 1em;
+}

@@ -1,0 +1,14 @@
+.mat-display-1 {
+  line-height: 3;
+}
+
+.grid {
+  width: 100%;
+  .row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    justify-content: space-between;
+    gap: 1rem;
+    width: 100%;
+  }
+}

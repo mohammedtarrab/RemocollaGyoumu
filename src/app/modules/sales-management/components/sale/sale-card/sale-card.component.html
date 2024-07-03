@@ -1,0 +1,44 @@
+<div class="card">
+  <div class="bar">
+    <h6>{{ name }}</h6>
+    <div class="buttons" *ngIf="mode !== 'add' && !acceptedStatus">
+      <button
+        mat-stroked-button
+        color="yellow"
+        (click)="edit()"
+        *ngIf="
+          !editMode &&
+          !is_proposal &&
+          ((+sale.status.value == 2 &&
+            (+sale.saleFormGroup.value?.status == 1 || +sale.saleFormGroup.value?.status == 2)) ||
+            (+sale.status.value == 3 && +sale.saleFormGroup.value?.status == 3) ||
+            +sale.status.value == 4)
+        "
+        [matTooltip]="'buttons.edit' | translate">
+        <mat-icon svgIcon="edit_list"></mat-icon>
+      </button>
+      <button
+        mat-stroked-button
+        color="yellow"
+        (click)="edit()"
+        *ngIf="!editMode && is_proposal"
+        [matTooltip]="'buttons.edit' | translate">
+        <mat-icon svgIcon="edit_list"></mat-icon>
+      </button>
+      <ng-container *ngIf="editMode">
+        <button mat-stroked-button color="gray" (click)="cancel()" [matTooltip]="'buttons.cancel' | translate">
+          <mat-icon svgIcon="close"></mat-icon>
+        </button>
+        <button
+          mat-stroked-button
+          color="save"
+          (click)="save()"
+          [disabled]="iFormGroup.invalid"
+          [matTooltip]="'buttons.save' | translate">
+          <mat-icon svgIcon="save"></mat-icon>
+        </button>
+      </ng-container>
+    </div>
+  </div>
+  <ng-content></ng-content>
+</div>

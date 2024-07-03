@@ -1,0 +1,65 @@
+<form class="epm-parent-container" [formGroup]="workForm" #epmWork>
+  <div class="work-card sticky-position">
+    <div *ngFor="let col of columns" [ngStyle]="{ 'grid-column': 'span ' + col.columnSpan }">
+      {{ accessTranslation + '.' + col.field | translate }}
+    </div>
+  </div>
+
+  <ng-container formArrayName="workExpertise">
+    <div class="work-card" *ngFor="let work of getWorksControl(); let i = index" [formGroupName]="i">
+      <ng-container *ngFor="let col of ColumnDef">
+        <div *ngIf="col.type === 'input'" [matTooltip]="col.tooltipContent | translate">
+          <mat-form-field appearance="outline" class="my-input">
+            <mat-label> {{ accessTranslation + '.' + col.field | translate }}</mat-label>
+            <input matInput autocomplete="off" [formControlName]="col.control" />
+            <mat-error><app-error-viewer [control]="getDateControl(i, col.control)"></app-error-viewer></mat-error>
+          </mat-form-field>
+        </div>
+        <div *ngIf="col.type === 'date'">
+          <app-date-handler [dayOn]="false" [dateForm]="getDateControl(i, col.control)"></app-date-handler>
+        </div>
+
+        <span *ngIf="col.type === 'range'" class="tilde" style="grid-row: 2; left: 23%; top: -30px">~</span>
+      </ng-container>
+    </div>
+  </ng-container>
+</form>
+
+<div class="epm-footer-action">
+  <div class="epm-row">
+    <button
+      mat-stroked-button
+      color="yellow"
+      type="button"
+      class="save-btn"
+      (click)="addWork()"
+      [disabled]="workForm.invalid"
+      [matTooltip]="'tooltip.add-employees-previous-projects' | translate"
+      tooltipPosition="left">
+      <mat-icon svgIcon="add"></mat-icon>
+    </button>
+  </div>
+  <div class="epm-row">
+    <button
+      mat-stroked-button
+      color="yellow"
+      type="button"
+      class="emp-close"
+      (click)="closeEditMode()"
+      [matTooltip]="'buttons.cancel' | translate"
+      tooltipPosition="left">
+      <mat-icon svgIcon="close"></mat-icon>
+    </button>
+    <button
+      [matTooltip]="'buttons.save' | translate"
+      tooltipPosition="top"
+      mat-stroked-button
+      color="yellow"
+      type="button"
+      class="save-btn"
+      (click)="editForm()"
+      [disabled]="workForm.invalid || !length">
+      <mat-icon svgIcon="save"></mat-icon>
+    </button>
+  </div>
+</div>

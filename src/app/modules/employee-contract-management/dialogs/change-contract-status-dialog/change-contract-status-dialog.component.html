@@ -1,0 +1,45 @@
+<app-custom-dialog
+  [headerTemplate]="headerTemplate"
+  [sectionTemplate]="[section]"
+  [footerTemplate]="footerTemplate"
+  [hideClose]="true"></app-custom-dialog>
+<div>
+  <ng-template #headerTemplate>
+    <span class="mat-display-1">
+      {{
+        data.status === 2
+          ? (accessTranslation + '.active-contract' | translate)
+          : (accessTranslation + '.rescind-contract' | translate)
+      }}
+    </span>
+  </ng-template>
+  <ng-template #section>
+    <div class="section-wrapper">
+      <span class="mat-display-2"> {{ accessTranslation + '.select-the-date' | translate }}</span>
+      <app-date-handler
+        [dateForm]="dateForm"
+        [dayOn]="true"
+        [date]="viewContractService.date"
+        class="handler"></app-date-handler>
+      <span class="mat-display-2">
+        {{
+          data.status === 2
+            ? (accessTranslation + '.the-contract-will-be-active-on-the-above-date' | translate)
+            : (accessTranslation + '.the-contract-will-be-rescind-on-the-above-date' | translate)
+        }}</span
+      >
+    </div>
+  </ng-template>
+  <ng-template #footerTemplate>
+    <button mat-stroked-button color="accent" (click)="cancel()">
+      {{ 'buttons.cancel' | translate }}
+    </button>
+    <button
+      mat-stroked-button
+      [color]="dateForm.invalid ? 'accent' : 'primary'"
+      [disabled]="dateForm.invalid"
+      (click)="save()">
+      {{ 'buttons.save' | translate }}
+    </button>
+  </ng-template>
+</div>

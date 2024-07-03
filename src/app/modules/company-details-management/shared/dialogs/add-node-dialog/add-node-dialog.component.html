@@ -1,0 +1,46 @@
+<app-custom-dialog
+  [headerTemplate]="headerTemplate"
+  [sectionTemplate]="[section]"
+  [footerTemplate]="footerTemplate"
+  [hideClose]="true"></app-custom-dialog>
+
+<form [formGroup]="addNodeFormGroup">
+  <ng-template #headerTemplate>
+    <h4>{{ accessTranslation + '.add-a-new-job-title' | translate }}</h4>
+  </ng-template>
+  <ng-template #section>
+    <div class="section-container">
+      <mat-form-field appearance="outline" autocomplete="off">
+        <mat-label>{{ accessTranslation + '.job-title-name' | translate }}</mat-label>
+        <input type="text" formControlName="job_title" matInput #jobTitle autocomplete="off" />
+        <mat-error>
+          <app-error-viewer [control]="addNodeFormGroup.get('job_title')"></app-error-viewer>
+        </mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>{{ accessTranslation + '.department' | translate }}</mat-label>
+        <mat-select formControlName="department_id">
+          <mat-option *ngFor="let x of data.departments" [value]="x.id">
+            {{ x.name }}
+          </mat-option>
+        </mat-select>
+        <mat-error>
+          <app-error-viewer [control]="addNodeFormGroup.get('department_id')"></app-error-viewer>
+        </mat-error>
+      </mat-form-field>
+    </div>
+  </ng-template>
+  <ng-template #footerTemplate>
+    <button mat-stroked-button [color]="'accent'" type="button" (click)="closeDialog()">
+      {{ 'buttons.cancel' | translate }}
+    </button>
+    <button
+      mat-stroked-button
+      [color]="addNodeFormGroup.invalid ? 'accent' : 'primary'"
+      type="button"
+      (click)="addNode()"
+      [disabled]="addNodeFormGroup.invalid">
+      {{ 'buttons.save' | translate }}
+    </button>
+  </ng-template>
+</form>

@@ -1,0 +1,52 @@
+:host {
+  height: 100%;
+}
+
+.salary-list-container {
+  .search-btn {
+    background: white;
+  }
+
+  .search-section {
+    display: flex;
+    justify-content: space-between;
+    // padding: 8px 16px;
+    align-items: center;
+
+    .date-section {
+      display: flex;
+      align-items: center;
+      column-gap: 1em;
+    }
+
+    .filter {
+      background-color: white;
+    }
+  }
+
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.grid-list {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+:host {
+  ::ng-deep {
+    .ag-pinned-right-header {
+      background-color: var(--white);
+    }
+    height: 100%;
+    .ag-theme-balham {
+      --ag-borders: unset !important;
+    }
+
+    .ag-header-group-cell {
+      display: flex;
+      justify-content: center !important;
+    }
+  }
+}

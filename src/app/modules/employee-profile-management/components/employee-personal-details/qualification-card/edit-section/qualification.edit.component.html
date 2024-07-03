@@ -1,0 +1,68 @@
+<form [formGroup]="qualificationForm" class="epm-parent-container" #epmQualification>
+  <div class="epm-qualification sticky-position">
+    <div *ngFor="let col of ColumnDef">
+      {{ accessTranslation + '.' + col.field | translate }}
+    </div>
+  </div>
+
+  <ng-container formArrayName="qualifications">
+    <div
+      class="epm-qualification"
+      *ngFor="let qualification of getQualificationsControls(); let i = index"
+      [formGroupName]="i">
+      <ng-container *ngFor="let col of ColumnDef">
+        <div *ngIf="col.type === 'input'">
+          <mat-form-field
+            appearance="outline"
+            class="my-input"
+            tooltip
+            [tooltipContent]="col.tooltipContent | translate">
+            <mat-label> {{ accessTranslation + '.' + col.field | translate }}</mat-label>
+            <input matInput autocomplete="off" [formControlName]="col.control" />
+            <mat-error><app-error-viewer [control]="getDateControl(i, col.control)"></app-error-viewer></mat-error>
+          </mat-form-field>
+        </div>
+        <div *ngIf="col.type === 'date'">
+          <app-date-handler [dayOn]="col.hasDay" [dateForm]="getDateControl(i, col.control)"></app-date-handler>
+        </div>
+      </ng-container>
+    </div>
+  </ng-container>
+</form>
+
+<div class="epm-footer-action">
+  <div class="epm-row">
+    <button
+      mat-stroked-button
+      color="yellow"
+      type="button"
+      class="save-btn"
+      (click)="addQualification()"
+      [matTooltip]="'tooltip.add-employees-qualifications' | translate"
+      [disabled]="qualificationForm.invalid">
+      <mat-icon svgIcon="add"></mat-icon>
+    </button>
+  </div>
+  <div class="epm-row">
+    <button
+      mat-stroked-button
+      color="yellow"
+      type="button"
+      class="emp-close"
+      (click)="closeEditMode()"
+      [matTooltip]="'buttons.cancel' | translate"
+      tooltipPosition="left">
+      <mat-icon svgIcon="close"></mat-icon>
+    </button>
+    <button
+      [matTooltip]="'buttons.save' | translate"
+      mat-stroked-button
+      color="yellow"
+      type="button"
+      class="save-btn"
+      (click)="editForm()"
+      [disabled]="qualificationForm.invalid || !length">
+      <mat-icon svgIcon="save"></mat-icon>
+    </button>
+  </div>
+</div>

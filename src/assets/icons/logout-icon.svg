@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<clipPath id="samimam">
+<rect transform="translate(185 854)" width="30" height="30" fill="#dc3545" stroke="#707070" data-name="Rectangle 1782"/>
+</clipPath>
+</defs>
+<g transform="translate(-185 -854)" clip-path="url(#samimam)" data-name="Mask Group 21">
+<g transform="translate(185 854)" fill="#dc3545" data-name="power (1)">
+<path d="m18.741 4.809a1.274 1.274 0 0 0 0.786 1.157 11.245 11.245 0 0 1 6.711 10.641 11.246 11.246 0 1 1-22.489-0.365 11.245 11.245 0 0 1 6.71-10.275 1.278 1.278 0 0 0 0.786-1.159 1.249 1.249 0 0 0-1.717-1.161 13.744 13.744 0 1 0 10.934 0 1.249 1.249 0 0 0-1.72 1.162z" data-name="Path 4380"/>
+<rect transform="translate(13.744)" width="2.499" height="9.995" rx="1.249" data-name="Rectangle 1783"/>
+</g>
+</g>
+</svg>

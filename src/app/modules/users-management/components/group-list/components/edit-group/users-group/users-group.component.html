@@ -1,0 +1,45 @@
+<div [formGroup]="editGroup" class="group-roles">
+  <div class="chip">
+    <div class="users-wrapper">
+      <mat-chip-list formControlName="user_id">
+        <mat-chip
+          *ngFor="let user of getSelectedUsers()"
+          [removable]="true"
+          (removed)="onToppingRemoved(user.id)"
+          class="user">
+          <span class="row-center chip-img">
+            <mat-icon class="user-icon mr-1" svgIcon="admin_icon" *ngIf="!user?.image"></mat-icon>
+            <img class="user-icon" *ngIf="user?.image" [src]="user?.image" />
+            {{ user | nameJapan }}
+          </span>
+          <mat-icon matChipRemove>cancel</mat-icon>
+        </mat-chip>
+      </mat-chip-list>
+    </div>
+    <hr class="hr" />
+    <div class="group-item">
+      <div class="wrapper">
+        <div class="item" *ngFor="let user of getAllUsers()" (click)="flipUser(user)">
+          <span [matTooltip]="user.employee_number">
+            <mat-checkbox
+              color="primary"
+              (change)="flipUser(user)"
+              [checked]="user.selected ? true : false"
+              style="pointer-events: none">
+              <span class="accent">{{ user.employee_number }}</span>
+            </mat-checkbox>
+          </span>
+          <span class="row-center">
+            <mat-icon class="user-icon" svgIcon="admin_icon" *ngIf="!user?.image"></mat-icon>
+            <img class="user-icon" *ngIf="user?.image" [src]="user?.image" />
+            <span class="accent"> {{ user | nameJapan }} </span>
+          </span>
+          <span class="mr-1 accent" [matTooltip]="user.email">{{ user.email }}</span>
+          <span class="icon" (click)="openUserInfo($event, user.id)">
+            <mat-icon class="profile-icon" svgIcon="user_profile"></mat-icon>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

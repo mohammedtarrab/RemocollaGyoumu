@@ -1,0 +1,147 @@
+<div class="personal-card" *ngIf="currentEdit !== cardName">
+  <div class="personal-info">
+    <img *ngIf="getData()?.image" [src]="getData()?.image" class="user-image" />
+
+    <app-name-japan [data]="getInfo()"></app-name-japan>
+
+    <button mat-stroked-button class="employed-btn only-show" *ngIf="getData()?.employee_state === 1">
+      {{ 'buttons-status.employed' | translate }}
+    </button>
+    <button mat-stroked-button class="resigned-btn only-show" *ngIf="getData()?.employee_state === 3">
+      {{ 'buttons-status.resigned' | translate }}
+    </button>
+    <button mat-stroked-button class="leave-btn only-show" *ngIf="getData()?.employee_state === 2">
+      {{ 'buttons-status.on-leave' | translate }}
+    </button>
+  </div>
+
+  <div class="personal-info-rest">
+    <div class="rest-cell border-bottom">
+      <div class="mat-display-1 category-name">{{ accessTranslation + '.employment-information' | translate }}</div>
+      <div class="d-grid-columns">
+        <div class="d-flex-column">
+          <div class="mat-display-1">{{ accessTranslation + '.department' | translate }}</div>
+          <p class="mat-body-1">{{ employeeDetails?.data?.department?.name }}</p>
+        </div>
+        <div class="d-flex-column">
+          <div class="mat-display-1">{{ accessTranslation + '.job-title' | translate }}</div>
+          <p class="mat-body-1">{{ employeeDetails?.data?.job_title?.name }}</p>
+        </div>
+        <div class="d-flex-column">
+          <div class="mat-display-1">{{ accessTranslation + '.employment-type' | translate }}</div>
+          <p class="mat-body-1">{{ getEmploymentType() | translate }}</p>
+        </div>
+        <div class="d-flex-column">
+          <div class="mat-display-1">{{ accessTranslation + '.employee-number' | translate }}</div>
+          <p>{{ employeeDetails?.data?.employeeNumber }}</p>
+        </div>
+        <div class="d-flex-column">
+          <div class="mat-display-1">{{ accessTranslation + '.years-service' | translate }}</div>
+          <p class="mat-body-1">
+            {{ getYearsService() }}
+          </p>
+        </div>
+        <div class="d-flex-column">
+          <div class="mat-display-1">{{ accessTranslation + '.joining-date' | translate }}</div>
+          <p class="mat-body-1">
+            {{ getData()?.joining_date | dateTranslate: translateService.currentLang }}
+          </p>
+        </div>
+        <div class="d-flex-column">
+          <div class="mat-display-1">{{ accessTranslation + '.office' | translate }}</div>
+          <p class="mat-body-1">{{ getData()?.office }}</p>
+        </div>
+      </div>
+    </div>
+    <div class="rest-cell border-bottom">
+      <div class="mat-display-1 category-name">{{ accessTranslation + '.personal-information' | translate }}</div>
+      <div class="d-grid-columns">
+        <div class="d-flex-column">
+          <div class="mat-display-1">{{ accessTranslation + '.current-age' | translate }}</div>
+          <p class="mat-body-1">{{ getData()?.current_age }}</p>
+        </div>
+        <div class="d-flex-column">
+          <div class="mat-display-1">{{ accessTranslation + '.company-day-based-age' | translate }}</div>
+          <p class="mat-body-1">{{ getData()?.company_day_based_age }}</p>
+        </div>
+        <div class="d-flex-column">
+          <div class="mat-display-1">{{ accessTranslation + '.date-birth' | translate }}</div>
+          <p class="mat-body-1">
+            {{ getData()?.date_of_birth | dateTranslate: translateService.currentLang }}
+          </p>
+        </div>
+        <div class="d-flex-column">
+          <div class="mat-display-1">{{ accessTranslation + '.gender' | translate }}</div>
+          <p class="mat-body-1">{{ getGender() | translate }}</p>
+        </div>
+        <div class="d-flex-column">
+          <div class="mat-display-1">{{ accessTranslation + '.blood-group' | translate }}</div>
+          <m2-blood-group [info]="getData()"></m2-blood-group>
+          <!-- <p class="mat-body-1">{{  getData()?.| translate }}</p> -->
+        </div>
+        <div class="d-flex-column">
+          <div class="mat-display-1">{{ accessTranslation + '.my-number' | translate }}</div>
+          <p class="mat-body-1">{{ getData()?.my_number }}</p>
+        </div>
+      </div>
+    </div>
+    <div class="rest-cell border-bottom">
+      <div class="mat-display-1 category-name">{{ accessTranslation + '.contact-details' | translate }}</div>
+      <div class="d-grid-columns">
+        <div class="d-flex-column">
+          <div class="mat-display-1">{{ accessTranslation + '.company-email-address' | translate }}</div>
+          <p class="mat-body-1">{{ getData()?.company_email_address }}</p>
+        </div>
+        <div class="d-flex-column">
+          <div class="mat-display-1">{{ accessTranslation + '.company-phone-number' | translate }}</div>
+          <p class="mat-body-1">{{ getData()?.company_phone_number }}</p>
+        </div>
+        <div class="d-flex-column">
+          <div class="mat-display-1">{{ accessTranslation + '.personal-email-address' | translate }}</div>
+          <p class="mat-body-1">{{ getData()?.personal_email_address }}</p>
+        </div>
+
+        <div class="d-flex-column">
+          <div class="mat-display-1">{{ accessTranslation + '.personal-phone-number' | translate }}</div>
+          <p class="mat-body-1">{{ getData()?.personal_phone_number }}</p>
+        </div>
+        <div class="d-flex-column">
+          <div class="mat-display-1">{{ accessTranslation + '.emergency-contact' | translate }}</div>
+          <p class="mat-body-1">{{ getData()?.emergency_contact }}</p>
+        </div>
+        <div class="d-flex-column">
+          <div class="mat-display-1">{{ accessTranslation + '.emergency-contact-relationship' | translate }}</div>
+          <p class="mat-body-1">{{ getData()?.emergency_contact_relationship }}</p>
+        </div>
+      </div>
+    </div>
+    <div class="rest-cell">
+      <div class="mat-display-1 category-name">{{ accessTranslation + '.addresses' | translate }}</div>
+      <div class="d-grid-columns grid-2">
+        <div class="d-flex-column" *ngFor="let address of getData()?.addresses">
+          <div class="mat-display-1 address-header">
+            <div>{{ accessTranslation + '.' + address.label | translate }}</div>
+          </div>
+          <p class="mat-body-1">{{ address | addressShow }}</p>
+          <p class="phone-number mat-body-1">
+            <mat-icon>phone</mat-icon>
+            <label>{{ accessTranslation + '.land-line' | translate }}:</label>
+            {{ address.landline_number }}
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="edit-icon">
+      <button
+        mat-stroked-button
+        color="yellow"
+        (click)="checkNetwork(cardName)"
+        tooltip
+        [tooltipContent]="'buttons.edit' | translate">
+        <mat-icon svgIcon="edit_list"></mat-icon>
+      </button>
+    </div>
+  </div>
+</div>
+<epm-edit-info-section *ngIf="currentEdit === cardName"></epm-edit-info-section>

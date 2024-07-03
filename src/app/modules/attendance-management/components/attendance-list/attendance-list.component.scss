@@ -1,0 +1,29 @@
+:host {
+  height: 100%;
+}
+
+.grid-list-container {
+  .search-section {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 16px;
+    align-items: center;
+    .date-section {
+      display: flex;
+      align-items: center;
+      column-gap: 1em;
+    }
+    .filter {
+      background-color: var(--white);
+    }
+  }
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.grid-list {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}

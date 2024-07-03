@@ -1,0 +1,61 @@
+<form class="address" *ngIf="addressForm" [formGroup]="addressForm">
+  <mat-form-field appearance="outline" class="fourth" *ngIf="landlineShow">
+    <mat-label>{{ 'address' + '.landline' | translate }}</mat-label>
+    <input matInput autocomplete="off" formControlName="landline_number" />
+    <span matSuffix>
+      <mat-icon>phone</mat-icon>
+    </span>
+    <mat-error *ngIf="!!getControl('landline_number')?.errors?.maxLengthViolation">
+      <app-error-viewer [control]="getControl('landline_number')"></app-error-viewer>
+    </mat-error>
+  </mat-form-field>
+  <mat-form-field
+    appearance="outline"
+    [matTooltip]="'tooltip.enter-the-zip-code-for-employees-current-address' | translate">
+    <mat-label>{{ 'address' + '.zip-code' | translate }}</mat-label>
+    <input matInput autocomplete="off" formControlName="zip_code" />
+    <mat-error *ngIf="!!getControl('zip_code')?.errors?.maxLengthViolation">
+      <app-error-viewer [control]="getControl('zip_code')"></app-error-viewer>
+    </mat-error>
+  </mat-form-field>
+  <button
+    mat-stroked-button
+    color="primary"
+    class="search-btn"
+    (click)="search()"
+    [matTooltip]="'tooltip.search-for-zip-code' | translate"
+    [disabled]="loader || !addressForm?.value?.zip_code || this.addressForm.get('zip_code')?.invalid">
+    {{ 'sidebar.search' | translate }}
+  </button>
+  <mat-form-field appearance="outline">
+    <mat-label>{{ 'address.prefecture' | translate }}</mat-label>
+    <mat-select formControlName="prefecture">
+      <mat-option [value]="">{{ 'address.select-prefecture' | translate }}</mat-option>
+      <mat-option *ngFor="let prefecture of prefectures$; let i = index" [value]="prefecture.prefecture">
+        {{ prefecture.prefecture }}
+      </mat-option>
+    </mat-select>
+    <mat-error *ngIf="!!getControl('prefecture')?.errors?.maxLengthViolation">
+      <app-error-viewer [control]="getControl('prefecture')"></app-error-viewer>
+    </mat-error>
+  </mat-form-field>
+  <mat-form-field appearance="outline">
+    <mat-label>{{ 'address.city' | translate }}</mat-label>
+    <mat-select formControlName="city">
+      <mat-option [value]="">{{ 'address.select-city' | translate }}</mat-option>
+      <mat-option *ngFor="let city of cities$; let i = index" [value]="city.city">
+        {{ city.city }}
+      </mat-option>
+    </mat-select>
+    <mat-error *ngIf="!!getControl('city')?.errors?.maxLengthViolation">
+      <app-error-viewer [control]="getControl('city')"></app-error-viewer>
+    </mat-error>
+  </mat-form-field>
+  <mat-form-field appearance="outline" class="fourth">
+    <mat-label>{{ 'address' + '.location-name' | translate }}</mat-label>
+    <input matInput autocomplete="off" formControlName="town_building_number" />
+    <mat-error *ngIf="!!getControl('town_building_number')?.errors?.maxLengthViolation">
+      <app-error-viewer [control]="getControl('town_building_number')"></app-error-viewer>
+    </mat-error>
+  </mat-form-field>
+</form>

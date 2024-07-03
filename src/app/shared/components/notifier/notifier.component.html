@@ -1,0 +1,8 @@
+<div class="snack-container-message">
+  <span class="mat-body-1">{{ data.message }}</span>
+
+  <button class="snack-container-icon" (click)="snackBarRef.dismiss()">
+    <mat-icon svgIcon="close_black" *ngIf="warn"></mat-icon>
+    <mat-icon svgIcon="close_white" *ngIf="!warn"></mat-icon>
+  </button>
+</div>

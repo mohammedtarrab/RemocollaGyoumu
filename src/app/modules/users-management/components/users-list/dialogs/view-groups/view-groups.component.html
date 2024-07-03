@@ -1,0 +1,14 @@
+<app-custom-dialog [headerTemplate]="headerTemplate" [sectionTemplate]="[sectionTemplate]" [footerTemplate]="">
+</app-custom-dialog>
+<ng-template #headerTemplate>
+  <p>{{ userName + ' ' + (accessTranslation + '.groups' | translate) }}</p>
+</ng-template>
+<ng-template #sectionTemplate>
+  <div class="mat-typography section">
+    <mat-chip-list>
+      <mat-chip *ngFor="let group of groups" class="chips-box" [style.backgroundColor]="group.color" selected>
+        {{ group?.name }}
+      </mat-chip>
+    </mat-chip-list>
+  </div>
+</ng-template>

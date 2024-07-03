@@ -1,0 +1,100 @@
+<div class="fill-in-contract-wrapper">
+  <div class="header">
+    <h4 class="mat-subheading-1 year-selector">
+      {{ accessTranslation + '.template' | translate }}
+    </h4>
+    <h6 class="mat-body-2" style="min-width: 14.375rem" *ngIf="contractTemplateService?.contractTemplateData?.date">
+      {{
+        (contractTemplateService?.contractTemplateData?.date?.from | dateTranslate: translate.currentLang) +
+          '~' +
+          (contractTemplateService?.contractTemplateData?.date?.to | dateTranslate: translate.currentLang)
+      }}
+    </h6>
+    <h4 class="mat-subheading-1 page">
+      <span class="mat-subheading-1">
+        {{ accessTranslation + '.page' | translate }}
+      </span>
+      <button class="arrow-right-btn" style="opacity: 0; cursor: unset">
+        <mat-icon svgIcon="arrow_left"></mat-icon>
+      </button>
+      <span class="mat-subheading-1"> 1 </span>
+      <button class="arrow-right-btn" style="opacity: 0; cursor: unset">
+        <mat-icon svgIcon="arrow_right"></mat-icon>
+      </button>
+    </h4>
+  </div>
+  <form class="body">
+    <div class="card">
+      <h4 class="mat-subheading-1 br">{{ pageData?.titlePage1 }}</h4>
+      <section class="top-section">
+        <div>
+          <p class="mat-body-1 green">{{ accessTranslation + '.employee-name' | translate }} :</p>
+          <p class="mat-body-1">XXXX</p>
+        </div>
+        <div>
+          <p class="mat-body-1 green">{{ accessTranslation + '.employee-number' | translate }} :</p>
+          <p class="mat-body-1">0000000</p>
+        </div>
+      </section>
+      <section class="description-section">
+        <div class="headline">
+          <h4 class="mat-body-1 br">{{ pageData?.descriptionPage1 }}</h4>
+        </div>
+        <div class="description-form-wrapper">
+          <div>
+            <span class="mat-display-2 green">{{ accessTranslation + '.department' | translate }}</span>
+            <span class="mat-display-2"> ---------------------------------------- </span>
+          </div>
+          <div>
+            <span class="mat-display-2 green">{{ accessTranslation + '.job-title' | translate }}</span>
+            <span class="mat-display-2"> ---------------------------------------- </span>
+          </div>
+          <div>
+            <span class="mat-display-2 green">{{ accessTranslation + '.employment-type' | translate }}</span>
+            <span class="mat-display-2"> ---------------------------------------- </span>
+          </div>
+          <div>
+            <span class="mat-display-2 green">{{ accessTranslation + '.month-working-hours' | translate }}</span>
+            <span class="mat-display-2"> ---------------------------------------- </span>
+          </div>
+          <div>
+            <span class="mat-display-2 green">{{ accessTranslation + '.daily-travel-expenses' | translate }}</span>
+
+            <span class="mat-display-2"> ---------------------------------------- </span>
+          </div>
+          <div>
+            <span class="mat-display-2 green">{{ accessTranslation + '.special-overtime' | translate }}</span>
+
+            <span class="mat-display-2"> ---------------------------------------- </span>
+          </div>
+          <div>
+            <span class="mat-display-2 green">{{ accessTranslation + '.total-monthly-salary' | translate }}</span>
+            <span class="mat-display-2">----------------------------------------</span>
+          </div>
+          <div>
+            <span class="mat-display-2 green">{{ accessTranslation + '.annual-salary' | translate }}</span>
+            <span class="mat-display-2">----------------------------------------</span>
+          </div>
+        </div>
+      </section>
+      <section class="note-section">
+        <div class="headline">
+          <h4 class="mat-body-1">{{ accessTranslation + '.special-note' | translate }}</h4>
+        </div>
+        <div class="note-form-wrapper">
+          <p class="mat-body-1">
+            ------------------------------------------------------------------------------------------------------------------
+          </p>
+        </div>
+      </section>
+      <div class="logo" *ngIf="pageData.withLogo">
+        <img class="logo" [src]="contractTemplateService.contractTemplateData.logo" alt="ロゴ" />
+      </div>
+    </div>
+  </form>
+  <footer class="footer">
+    <button mat-stroked-button color="accent" class="footer-buttons" (click)="close()">
+      {{ 'buttons.close' | translate }}
+    </button>
+  </footer>
+</div>

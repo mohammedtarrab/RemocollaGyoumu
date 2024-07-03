@@ -1,0 +1,72 @@
+<mat-form-field class="search-input {{ disabled ? 'disabled' : '' }}">
+  <mat-icon svgIcon="search_green" class="mr-05" matPrefix></mat-icon>
+  <input
+    [formControl]="searchControl"
+    #searchInput
+    matInput
+    autocomplete="off"
+    class="search-input"
+    [placeholder]="accessTranslation + '.' + placeholder | translate"
+    (input)="onInput($event)" />
+  <mat-spinner [diameter]="20" class="input-spinner" matSuffix *ngIf="searchLoader"></mat-spinner>
+</mat-form-field>
+<p class="text-center" *ngIf="forms.formArrayControls.length === 0">
+  {{ accessTranslation + '.no-data-to-choose' | translate }}
+</p>
+<div
+  #itemsWrapper
+  class="items"
+  infiniteScroll
+  (scrollPosition)="onScrollEnd($event)"
+  [formGroup]="forms.formGroup"
+  *ngIf="forms.formArrayControls.length !== 0">
+  <ng-container *ngFor="let group of forms.formArrayControls; let i = index" [formArrayName]="forms.formArrayName">
+    <div class="d-flex space-between" [formGroupName]="i">
+      <mat-checkbox
+        class="checkbox-item"
+        color="primary"
+        formControlName="isSelected"
+        (change)="flipStatus($event, group, i)">
+        <div
+          *ngIf="group?.value?.employeeName"
+          [matTooltip]="group?.value?.employeeName"
+          matTooltipShowDelay="1000"
+          class="employee-wrapper">
+          <img width="25px" height="25px" [src]="group?.value?.image" style="border-radius: 50%" />
+          <span class="three-dots">{{ group?.value?.employeeName }} </span>
+        </div>
+        <span
+          *ngIf="group?.value?.title"
+          [matTooltip]="group?.value?.title"
+          matTooltipShowDelay="1000"
+          class="three-dots"
+          >{{ group?.value?.title }}
+        </span>
+      </mat-checkbox>
+      <div class="d-flex gap-1" *ngIf="group.value.isSelected">
+        <mat-form-field appearance="outline" style="max-width: 175px">
+          <mat-label>{{ accessTranslation + '.certificate-number' | translate }}</mat-label>
+          <input
+            (blur)="onChangeCertificateDetail()"
+            matInput
+            type="text"
+            formControlName="certificateNum"
+            autocomplete="off"
+            [matTooltip]="'tooltip.enter-certificate-number' | translate" />
+          <mat-error>
+            <app-error-viewer [control]="group.get('certificateNum')"> </app-error-viewer>
+          </mat-error>
+        </mat-form-field>
+        <app-date-picker
+          style="max-width: 175px"
+          [matTooltip]="'tooltip.choose-obtain-date' | translate"
+          (blur)="onChangeCertificateDetail()"
+          [name]="accessTranslation + '.obtain-date' | translate"
+          [control]="group.get('obtainDate')"></app-date-picker>
+      </div>
+    </div>
+  </ng-container>
+  <div class="spinner-loader" *ngIf="isLoading">
+    <mat-spinner diameter="30"></mat-spinner>
+  </div>
+</div>

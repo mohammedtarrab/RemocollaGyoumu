@@ -1,0 +1,10 @@
+@import '../../fill-in-contract/fill-in-contract-page2/fill-in-contract-page2.component.scss';
+@import '../../edit-contract/edit-contract-page1/edit-contract-page1.component.scss';
+.controller-buttons {
+  grid-column: 12 / 13;
+  display: flex;
+  justify-self: flex-end;
+  column-gap: 0.5rem;
+}
+.page {
+}

@@ -1,0 +1,14 @@
+<project-details [projectDetails]="projectDetails"></project-details>
+<app-team-members-list
+  [closedProject]="projectDetails?.status === 3 || projectDetails?.status == 4"
+  [teamMembers]="employees"></app-team-members-list>
+<div class="charts">
+  <section class="ch1">
+    <app-project-time-line-chart
+      [projectTimeLineChartDetails]="projectChart"
+      [chartColor]="projectDetails?.color"></app-project-time-line-chart>
+  </section>
+  <section class="ch2">
+    <app-members-spent-hours-chart [projectMembersChartDetails]="membersChart"></app-members-spent-hours-chart>
+  </section>
+</div>

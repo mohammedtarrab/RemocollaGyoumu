@@ -1,0 +1,108 @@
+<app-custom-dialog
+  [headerTemplate]="headerTemplate"
+  [messageTemplate]="section"
+  [footerTemplate]="footerTemplate"
+  [hideClose]="true"></app-custom-dialog>
+
+<ng-template #headerTemplate>
+  <p class="mat-display-1" *ngIf="data.editMode">{{data.accessTranslation + '.edit-payment' | translate}}</p>
+  <p class="mat-display-1" *ngIf="!data.editMode">{{data.accessTranslation + '.add-payment' | translate}}</p>
+</ng-template>
+<ng-template #section>
+  <div class="mat-typography grid" [formGroup]="salePaymentsOperationsFormGroup">
+    <div class="row">
+      <span>
+        <div class="field-title">{{ data.accessTranslation + '.amount' | translate }}</div>
+        <mat-form-field appearance="outline" style="display: block">
+          <mat-label> {{data.accessTranslation + '.amount' | translate}} </mat-label>
+          <input
+            type="text"
+            matInput
+            formControlName="amount"
+            autocomplete="off"
+            [matTooltip]="'tooltip.enter-amount' | translate" />
+          <span matPrefix>¥</span>
+          <mat-error>
+            <app-error-viewer [control]="salePaymentsOperationsFormGroup.get('amount')"> </app-error-viewer>
+          </mat-error>
+        </mat-form-field>
+      </span>
+      <span>
+        <div class="field-title">{{ data.accessTranslation + '.issue-date' | translate }}</div>
+        <app-date-picker
+          class="date-picker"
+          [matTooltip]="'tooltip.enter-issue-date' | translate"
+          [name]="''"
+          [control]="salePaymentsOperationsFormGroup.get('issueDate')"
+          [name]="data.accessTranslation + '.issue-date' | translate"></app-date-picker>
+      </span>
+    </div>
+    <div class="single-row">
+      <div class="w-100">
+        <div class="field-title">{{ data.accessTranslation + '.payment-date' | translate }}</div>
+        <app-datepicker
+          [dateQuery]="dateQuery"
+          [isRequired]="true"
+          [withLabels]="true"
+          [fullWidth]="true"
+          [day]="false"
+          (newDate)="updateDate($event)"
+          class="payment-date"
+          [matTooltip]="'tooltip.enter-payment-date' | translate"></app-datepicker>
+      </div>
+    </div>
+    <div class="special-row">
+      <button
+        mat-stroked-button
+        color="primary"
+        style="padding: 0 10px"
+        (click)="upload.click()"
+        [matTooltip]="'tooltip.upload-file' | translate">
+        <mat-icon matPrefix svgIcon="upload_icon"></mat-icon>
+        {{'buttons.upload-file' | translate}}
+      </button>
+      <input
+        type="file"
+        (change)="addFile($event)"
+        #upload
+        style="display: none"
+        accept="application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/pdf,image/jpeg,image/png,text/plain,text/csv" />
+      <mat-form-field appearance="outline">
+        <mat-label> {{data.accessTranslation + '.file' | translate}} </mat-label>
+        <input type="text" matInput readonly autocomplete="off" [formControl]="nameControl" />
+        <button class="reset-btn" matSuffix (click)="resetFile()" type="button">
+          <mat-icon svgIcon="cancel_search_icon"></mat-icon>
+        </button>
+        <mat-error><app-error-viewer [control]="nameControl"></app-error-viewer></mat-error>
+      </mat-form-field>
+    </div>
+    <div class="single-row">
+      <div class="field-title">{{ data.accessTranslation + '.comments' | translate }}</div>
+      <mat-form-field appearance="outline" class="textarea">
+        <mat-label> {{ data.accessTranslation + '.comments' | translate }} </mat-label>
+        <textarea
+          matInput
+          autocomplete="off"
+          formControlName="comment"
+          rows="6"
+          [matTooltip]="'tooltip.enter-comments' | translate"></textarea>
+        <mat-error
+          ><app-error-viewer [control]="salePaymentsOperationsFormGroup.get('comment')"></app-error-viewer
+        ></mat-error>
+      </mat-form-field>
+    </div>
+  </div>
+</ng-template>
+<ng-template #footerTemplate>
+  <button mat-stroked-button color="accent" class="bg-white" (click)="cancel()">
+    {{ 'buttons.cancel' | translate }}
+  </button>
+  <button
+    mat-stroked-button
+    color="primary"
+    class="bg-white"
+    (click)="save()"
+    [disabled]="salePaymentsOperationsFormGroup.invalid || nameControl.invalid">
+    {{ 'buttons.save' | translate }}
+  </button>
+</ng-template>

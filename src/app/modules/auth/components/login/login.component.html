@@ -1,0 +1,45 @@
+<mat-grid-list cols="5" rowHeight="100%" gutterSize="0">
+  <mat-grid-tile colspan="2">
+    <div class="left-side">
+      <form [formGroup]="loginForm" (ngSubmit)="login()">
+        <mat-icon svgIcon="logo" class="gyoumu-logo"></mat-icon>
+        <mat-icon svgIcon="gyoumu_cloud_logo" class="gyoumu-text"></mat-icon>
+        <mat-form-field appearance="outline" class="mb-4">
+          <mat-label>{{ accessTranslation + '.email-address' | translate }}</mat-label>
+          <input #email="matInput" matInput autocomplete="off" formControlName="email" type="email" />
+          <mat-error><app-error-viewer [control]="getControl('email')"></app-error-viewer></mat-error>
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="mb-4">
+          <mat-label>{{ accessTranslation + '.password' | translate }}</mat-label>
+          <input matInput autocomplete="off" [type]="hide ? 'password' : 'text'" formControlName="password" />
+          <mat-error><app-error-viewer [control]="getControl('password')"></app-error-viewer></mat-error>
+          <mat-icon matSuffix [svgIcon]="hide ? 'password_eye' : 'eye'" (click)="hide = !hide"></mat-icon>
+        </mat-form-field>
+        <div class="mb-4">
+          <a class="forget-link" [routerLink]="['/forgot-password']">
+            {{ accessTranslation + '.forgot-password' | translate }}
+          </a>
+        </div>
+        <mat-checkbox color="primary" class="remember-me row-center" formControlName="rememberMe">
+          <span>{{ accessTranslation + '.remember-me' | translate }}</span>
+        </mat-checkbox>
+        <button mat-raised-button color="primary" class="w-100" type="submit" [disabled]="!loginForm.valid">
+          {{ accessTranslation + '.login' | translate }}
+        </button>
+        <p class="copy-right">&copy;{{ year }} Gyoumu.cloud All Rights Reserved.</p>
+      </form>
+    </div>
+  </mat-grid-tile>
+  <mat-grid-tile colspan="3">
+    <div class="right-side">
+      <button mat-icon-button (click)="changeLang()" class="ml-3 translate-btn">
+        <mat-icon>translate</mat-icon>
+      </button>
+      <div class="lottie-logo">
+        <ng-lottie [options]="loginSvg"></ng-lottie>
+      </div>
+      <h3 class="company-description">Gyoumu.cloudで面倒な業務も一括管理。</h3>
+      <p class="font-s">様々なモジュールで、あなたに最適な働き方を提供します。</p>
+    </div>
+  </mat-grid-tile>
+</mat-grid-list>

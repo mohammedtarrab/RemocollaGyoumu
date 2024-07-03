@@ -1,0 +1,56 @@
+<div class="wrapper">
+  <div class="header">
+    <div class="left">
+      <h4 class="mat-subheading-1 br">
+        {{ sale.accessTranslation + '.new-sale' | translate }}
+      </h4>
+    </div>
+  </div>
+  <div class="body">
+    <app-sale-card
+      mode="add"
+      [name]="sale.accessTranslation + '.proposal' | translate"
+      [iFormGroup]="sale.saleFormGroup.get('saleProposal')">
+      <app-sale-proposal></app-sale-proposal>
+    </app-sale-card>
+    <mat-radio-group [formControl]="sale.status" color="primary" class="status">
+      <mat-radio-button [value]="1">{{ sale.accessTranslation + '.proposal' | translate }}</mat-radio-button>
+      <mat-radio-button [value]="2">{{ sale.accessTranslation + '.accepted' | translate }}</mat-radio-button>
+      <mat-radio-button [value]="3">{{ sale.accessTranslation + '.rejected' | translate }}</mat-radio-button>
+    </mat-radio-group>
+    <app-sale-card
+      mode="add"
+      [name]="sale.accessTranslation + '.accepted' | translate"
+      *ngIf="+sale.status.value == 2 || +sale.status.value == 4"
+      [iFormGroup]="sale.saleFormGroup.get('saleAccepted')">
+      <app-sale-accepted></app-sale-accepted>
+    </app-sale-card>
+
+    <app-sale-card
+      mode="add"
+      [name]="sale.accessTranslation + '.rejected' | translate"
+      *ngIf="+sale.status.value == 3"
+      [iFormGroup]="sale.saleFormGroup.get('saleRejected')">
+      <app-sale-rejected></app-sale-rejected>
+    </app-sale-card>
+    <!-- <mat-radio-group
+      [formControl]="sale.status"
+      color="primary"
+      class="status"
+      *ngIf="sale.status.value == 2 || sale.status.value == 4">
+      <mat-radio-button [value]="4">{{ sale.accessTranslation + '.closed' | translate }}</mat-radio-button>
+    </mat-radio-group> -->
+  </div>
+  <div class="buttons">
+    <button mat-stroked-button color="accent" class="bg-white" (click)="cancel()">
+      {{ 'buttons.cancel' | translate }}
+    </button>
+    <button
+      mat-stroked-button
+      color="primary"
+      (click)="add()"
+      [disabled]="sale.saleFormGroup.invalid || sale.salesManagementService.isConstructionNumberLoading">
+      {{ 'buttons.save' | translate }}
+    </button>
+  </div>
+</div>

@@ -1,0 +1,14 @@
+:host {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.mat-radio-group {
+    display: flex;
+    justify-content: space-between;
+}
+
+.gender-radio {
+    column-gap: 0.5em;
+    justify-content: flex-start !important;
+}

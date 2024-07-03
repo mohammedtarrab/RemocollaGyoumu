@@ -1,0 +1,8 @@
+<mat-form-field appearance="outline" class="mb-3 my-input" [formGroup]="form" *ngIf="form">
+  <mat-label>{{ 'department.title' | translate }}</mat-label>
+  <mat-select formControlName="department_id">
+    <mat-option [value]="">{{ 'filter.select' | translate }}</mat-option>
+    <mat-option *ngFor="let department of departments" [value]="department.id">{{ department.name }}</mat-option>
+  </mat-select>
+  <mat-error><app-error-viewer [control]="getControl('department_id')"></app-error-viewer></mat-error>
+</mat-form-field>

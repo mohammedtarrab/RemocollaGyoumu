@@ -1,0 +1,53 @@
+<mat-drawer-container hasBackdrop="true">
+  <mat-drawer #drawer mode="over" position="end">
+    <app-filter-table
+      [drawer]="drawer"
+      [fields]="listOfInputs"
+      [gridOptions]="gridOptions"
+      [accessTranslation]="accessTranslation"
+      (paginationConfig)="updateFilter($event)"
+      [action]=""
+      [outFilter]="true"></app-filter-table>
+  </mat-drawer>
+  <div class="grid-container">
+    <div class="grid-header-section">
+      <section>
+        <app-datepicker
+          [month]="false"
+          [day]="false"
+          (newDate)="updateDate($event)"
+          [dateQuery]="initialDate"></app-datepicker>
+        <button
+          mat-stroked-button
+          color="primary"
+          (click)="showPaymentsChart()"
+          [matTooltip]="'tooltip.view-payment-chart' | translate">
+          <mat-icon svgIcon="statistics_icon"></mat-icon>
+          {{ accessTranslation + '.payments-chart' | translate }}
+        </button>
+        <div>
+          <span>{{ startDate | dateTranslate: translateChild.currentLang:true }}</span>
+          ~
+          <span>{{ endDate | dateTranslate: translateChild.currentLang:true }}</span>
+        </div>
+      </section>
+      <button
+        mat-stroked-button
+        color="primary"
+        class="search-btn btn-icon bg-white"
+        (click)="drawer.toggle()"
+        tooltip
+        [tooltipContent]="'tooltip.select-how-to-filter-the-table' | translate"
+        tooltipPosition="left">
+        <mat-icon svgIcon="filter"></mat-icon>
+        {{ 'filter.title' | translate }}
+      </button>
+    </div>
+    <ag-grid-angular class="ag-theme-balham grid-body-list" [gridOptions]="gridOptions" (gridReady)="onReady($event)">
+    </ag-grid-angular>
+    <app-grid-paginate
+      [paginationConfig]="paginationConfig"
+      [gridOptions]="gridOptions"
+      (newData)="updatePage($event)"></app-grid-paginate>
+  </div>
+</mat-drawer-container>

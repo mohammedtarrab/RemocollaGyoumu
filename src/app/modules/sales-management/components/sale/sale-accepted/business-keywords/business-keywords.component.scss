@@ -1,0 +1,17 @@
+:host {
+  position: relative;
+  mat-form-field {
+    width: 100%;
+  }
+  ::ng-deep {
+    .mat-form-field-appearance-outline:not(.textarea) .mat-form-field-flex {
+      height: unset !important;
+      max-height: unset !important;
+    }
+  }
+}
+.error-msg {
+  color: #dc3948;
+  padding: 0 10px;
+  font-size: 0.7rem;
+}

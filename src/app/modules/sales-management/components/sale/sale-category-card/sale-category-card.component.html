@@ -1,0 +1,27 @@
+<h4>{{ accessTranslation + '.category-' + (index + 1) | translate }}</h4>
+<div class="body">
+  <div class="spinner" *ngIf="isLoading">
+    <mat-spinner diameter="50"></mat-spinner>
+  </div>
+  <ng-container *ngIf="!isLoading">
+    <div class="no-data" *ngIf="categories.length == 0">
+      <p>{{ accessTranslation + '.no-data-to-show' | translate }}</p>
+    </div>
+    <div
+      #scrollContainer
+      class="categories"
+      *ngIf="categories.length !== 0"
+      infiniteScroll
+      (scrollPosition)="onScroll($event)">
+      <div
+        *ngFor="let category of categories; let idx = index"
+        class="category {{ category?.id == selectedId ? 'active' : '' }} br"
+        (click)="selectCategory(category, index)">
+        <p class="name">{{ category.name }}</p>
+      </div>
+      <div class="spinner scroll-spinner" *ngIf="isScrolling">
+        <mat-spinner diameter="25"></mat-spinner>
+      </div>
+    </div>
+  </ng-container>
+</div>

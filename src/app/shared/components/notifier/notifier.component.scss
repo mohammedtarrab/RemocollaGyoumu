@@ -1,0 +1,42 @@
+::ng-deep {
+  .snack-container-message {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .mat-snack-bar-container {
+    min-width: 850px !important;
+  }
+
+  .snack-container-icon {
+    cursor: pointer !important;
+    background: transparent !important;
+    border: none !important;
+    padding: 0 0.5rem !important;
+    // margin-right: -0.7rem !important;
+  }
+
+  .warning-snackbar {
+    background: var(--statusYellow);
+    color: var(--accentColor);
+  }
+
+  .error-snackbar {
+    background: var(--errorColor);
+  }
+
+  .info-snackbar {
+    background: var(--accentColor);
+  }
+
+  .success-snackbar {
+    background: var(--statusGreen);
+  }
+}
+
+::ng-deep app-notifier {
+  .mat-icon {
+    width: 24px !important;
+  }
+}

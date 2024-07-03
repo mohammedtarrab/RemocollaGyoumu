@@ -1,0 +1,63 @@
+// ::ng-deep {
+  // .mat-menu-panel {
+  //   max-width: 350px !important;
+  // }
+  // .mat-menu-content {
+  //   width: 320px;
+  //   height: 85vh;
+  //   padding: 36px;
+  //   .notificationTitle {
+  //     margin-top: 16px;
+  //   }
+  //   .missedNotification {
+  //     background-color: var(--missedNotificationColor);
+  //   }
+  //   .mat-list-item {
+  //     border-radius: 8px;
+  //     height: auto !important;
+  //     padding: 8px !important;
+  //     margin-bottom: 8px;
+  //   }
+  //   .mat-list-item-content {
+  //     margin: 16px 0;
+  //   }
+  //   .notificationIcon {
+  //     font-size: 2rem;
+  //   }
+  // }
+// }
+.not-wrapper {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--white);
+  row-gap: 2.0625rem;
+  color: var(--headColor);
+  border-radius: 10px;
+  opacity: 1;
+  padding: 30px;
+  z-index: 10;
+  height: 100%;
+}
+
+.not-list {
+  display: flex;
+  flex-direction: column;
+  max-height: 600px;
+  overflow-y: auto;
+
+  .not-list-item {
+    height: fit-content;
+    display: flex;
+
+    ::ng-deep {
+      .mat-list-item-content {
+        padding: 15px 10px 15px 0 !important;
+        align-items: baseline !important;
+      }
+    }
+  }
+}
+
+.mat-body-1 {
+  line-height: 1.5 !important;
+}

@@ -1,0 +1,64 @@
+:host {
+  height: 100%;
+  .mat-tab-group {
+    border-radius: 0.5rem;
+  }
+}
+::ng-deep .charter-tabs {
+  .mat-tab-labels {
+    gap: 0.5rem;
+  }
+  .mat-tab-label {
+    background: var(--primaryColor);
+    border-radius: 0.15rem;
+    padding: 0px 1.5rem;
+    font-weight: 500;
+    height: 2rem;
+    color: var(--white);
+  }
+  .mat-tab-group.mat-primary .mat-ink-bar {
+    background-color: var(--textColor) !important;
+  }
+}
+
+::ng-deep {
+  .m23-project-tab {
+    .mat-tab-links {
+      gap: 0.5rem;
+    }
+    .mat-tab-link {
+      width: 50%;
+      border-radius: 0.5rem 0.5rem 0 0;
+      color: var(--primaryColor);
+      background-color: #e0e0e0ba;
+      font-size: 1rem;
+      font-weight: 500;
+    }
+    .active-link {
+      background: var(--primaryColor);
+      border-radius: 0.5rem 0.5rem 0 0;
+      color: white;
+      font-weight: bold;
+    }
+  }
+}
+
+.charts {
+  display: flex;
+  gap: 2rem;
+  height: 80%;
+  margin-top: 1rem;
+  section {
+    &.ch1 {
+      width: 65%;
+    }
+    &.ch2 {
+      width: 35%;
+    }
+    height: 450px;
+    background: var(--white);
+    border-radius: 0.2rem;
+    display: block;
+    padding: 1rem;
+  }
+}

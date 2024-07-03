@@ -1,0 +1,17 @@
+<div class="control-buttons">
+  <button mat-stroked-button color="primary" class="btn-icon" (click)="addDepartment()">
+    <mat-icon svgIcon="add" class="mr-05"></mat-icon>
+    {{ accessTranslation + '.new-department' | translate }}
+  </button>
+</div>
+<ag-grid-angular
+  class="ag-theme-balham list-grid"
+  [gridOptions]="gridOptions"
+  (gridReady)="gridReady($event)"
+  [overlayNoRowsTemplate]="noRowsTemplate"
+  [headerHeight]="60"
+  [suppressPaginationPanel]="true"
+  [rowHeight]="50">
+</ag-grid-angular>
+<app-grid-paginate [paginationConfig]="paginationConfig" [gridOptions]="gridOptions" (newData)="updatePage($event)">
+</app-grid-paginate>

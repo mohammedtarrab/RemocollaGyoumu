@@ -1,0 +1,44 @@
+// ==> Grid Mixin <== //
+
+@mixin grid($columns: 12, $sFC: 1, $eFC: 7, $sSC: 8, $eSC: 13, $gap: 0) {
+  display: grid !important;
+  grid-template-columns: repeat($columns, 1fr) !important;
+  gap: $gap !important;
+  // align-items: center !important;
+  .left {
+    grid-column: #{$sFC} / #{$eFC} !important;
+  }
+  .right {
+    grid-column: #{$sSC} / #{$eSC} !important;
+  }
+}
+
+// ==> Start Media Query Mixins <== //
+
+@mixin for-xs {
+  @media all and (max-width: 599px) {
+    @content;
+  }
+}
+@mixin for-sm {
+  @media all and (min-width: 600px) {
+    @content;
+  }
+}
+@mixin for-md {
+  @media all and (min-width: 900px) {
+    @content;
+  }
+}
+@mixin for-lg {
+  @media all and (min-width: 1200px) {
+    @content;
+  }
+}
+@mixin for-xl {
+  @media all and (min-width: 1800px) {
+    @content;
+  }
+}
+
+// ==> End Media Query Mixins <== //

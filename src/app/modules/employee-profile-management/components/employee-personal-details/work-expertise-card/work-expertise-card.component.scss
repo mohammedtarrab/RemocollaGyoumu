@@ -1,0 +1,38 @@
+.work-card {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: repeat(1, auto);
+  column-gap: 2em;
+  position: relative;
+  padding-bottom: 10px;
+  row-gap: 1.8em;
+
+  div {
+    font-weight: 700;
+    color: var(--m4Head);
+  }
+
+  P {
+    color: var(--headColor);
+  }
+
+  .tilde {
+    position: absolute;
+    grid-column: 2;
+    left: 16%;
+    top: 17px;
+    transform: scale(2.5);
+  }
+}
+
+.cancel-icon {
+  right: 74px;
+  bottom: 14px;
+  position: absolute;
+}
+
+.edit-icon {
+  right: 32px;
+  bottom: 14px;
+  position: absolute;
+}

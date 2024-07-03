@@ -1,0 +1,11 @@
+a<svg xmlns="http://www.w3.org/2000/svg" width="23.113" height="23.12" viewBox="0 0 23.113 23.12">
+  <g id="Group_9178" data-name="Group 9178" transform="translate(-974.656)">
+    <g id="Group_9207" data-name="Group 9207" transform="translate(974.656)">
+      <path id="Icon_metro-link" data-name="Icon metro-link" d="M11.983,8.381l4.439-4.439A5.641,5.641,0,1,1,24.4,11.92L22.37,13.949a1.2,1.2,0,0,1-1.7-1.7L22.7,10.219a3.237,3.237,0,1,0-4.577-4.577l-4.439,4.439C12.421,11.343,9.784,10.58,11.983,8.381ZM8.574,25.409a5.641,5.641,0,0,1-3.989-9.63L6.614,13.75a1.2,1.2,0,1,1,1.7,1.7L6.285,17.479a3.237,3.237,0,1,0,4.577,4.577L15.3,17.618a3.241,3.241,0,0,0,0-4.577,1.2,1.2,0,1,1,1.7-1.7,5.648,5.648,0,0,1,0,7.978l-4.439,4.439a5.6,5.6,0,0,1-3.989,1.652Z" transform="translate(-2.936 -2.29)" fill="#d73824"/>
+      <path id="Path_4638" data-name="Path 4638" d="M-44.116,1114.443l4.623-1.338" transform="translate(61.912 -1100.491)" fill="none" stroke="#d73824" stroke-linecap="round" stroke-width="1"/>
+      <path id="Path_4639" data-name="Path 4639" d="M-44.116,1114.443l4.623-1.338" transform="translate(45.235 -1105.16)" fill="none" stroke="#d73824" stroke-linecap="round" stroke-width="1"/>
+      <path id="Path_4640" data-name="Path 4640" d="M0,1.338,4.623,0" transform="translate(17.354 16.128) rotate(90)" fill="none" stroke="#d73824" stroke-linecap="round" stroke-width="1"/>
+      <path id="Path_4641" data-name="Path 4641" d="M0,1.338,4.623,0" transform="translate(6.526 0.867) rotate(90)" fill="none" stroke="#d73824" stroke-linecap="round" stroke-width="1"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,106 @@
+<div class="card" *ngIf="!editMode">
+  <div class="headline">
+    <h5 class="mat-subheading-1">
+      {{ accessTranslation + '.title' | translate }}
+    </h5>
+    <button mat-stroked-button color="yellow" (click)="openEditMode()">
+      <mat-icon svgIcon="edit_list"></mat-icon>
+    </button>
+  </div>
+  <div class="body-wrapper">
+    <div class="save-status">
+      <div class="left">
+        <div class="single-item">
+          <p class="green">{{ accessTranslation + '.company-name' | translate }}:</p>
+          <p class="single-item-value">{{ companyDetails?.name }}</p>
+        </div>
+        <div class="single-item">
+          <p class="green">{{ accessTranslation + '.company-name-katakana' | translate }}:</p>
+          <p class="single-item-value">
+            {{ companyDetails?.name_katakana }}
+          </p>
+        </div>
+        <div class="single-item">
+          <p class="green">{{ accessTranslation + '.hp' | translate }}:</p>
+          <p class="single-item-value link" [title]="companyDetails?.hp">
+            <a [href]="companyDetails?.hp" target="_blank">{{ companyDetails?.hp }}</a>
+          </p>
+        </div>
+        <div class="single-item">
+          <p class="green">{{ accessTranslation + '.headquarters' | translate }}:</p>
+          <div class="d-c-flex" style="padding: 0; border: none">
+            <p class="single-item-value">
+              {{ companyDetails?.address | addressShow }}
+            </p>
+            <p class="phone-number mat-body-1">
+              <mat-icon>phone</mat-icon>
+              <label>{{ 'address.landline' | translate }}:</label>
+              {{ companyDetails?.address?.landline_number }}
+            </p>
+          </div>
+        </div>
+        <div class="single-item">
+          <p class="green">{{ accessTranslation + '.employee-count' | translate }}:</p>
+          <p class="single-item-value">
+            {{ companyDetails?.employee_count }}
+          </p>
+        </div>
+        <div class="single-item">
+          <p class="green">{{ accessTranslation + '.company-birthday' | translate }}:</p>
+          <p class="single-item-value">
+            {{ companyDetails?.companyBirthday | dateTranslate: translate.currentLang }}
+          </p>
+        </div>
+      </div>
+      <div class="right">
+        <div class="d-c-flex" style="border: none">
+          <div class="d-c-flex">
+            <p class="green header-attr">{{ accessTranslation + '.representative-name' | translate }}:</p>
+            <div class="grid-column">
+              <p class="mat-display-1">{{ 'shared.name-japan.name' | translate }}:</p>
+              <p *ngIf="companyDetails?.family_name">
+                {{ companyDetails?.family_name + ' ' + companyDetails?.first_name }}
+              </p>
+            </div>
+            <div class="grid-column">
+              <p class="mat-display-1">{{ 'shared.name-japan.name-katakana' | translate }}:</p>
+              <p class="single-item-value" *ngIf="companyDetails?.family_name_katakana">
+                {{
+                  companyDetails ? companyDetails?.family_name_katakana + ' ' + companyDetails?.first_name_katakana : ''
+                }}
+              </p>
+            </div>
+            <div class="grid-column">
+              <p class="mat-display-1">{{ accessTranslation + '.job-title' | translate }}:</p>
+              <p class="single-item-value" *ngIf="companyDetails?.job_title">
+                {{ companyDetails?.job_title }}
+              </p>
+            </div>
+          </div>
+
+          <p class="green header-attr">{{ accessTranslation + '.time-settings' | translate }}:</p>
+          <div class="grid-column right-side" style="grid-template-columns: 26% 40% !important">
+            <p class="mat-display-1">{{ accessTranslation + '.month-ends-day' | translate }}:</p>
+            <p>{{ companyDetails?.time_setting?.month_end_day }} {{ 'symbols.day' | translate }}</p>
+          </div>
+
+          <div class="grid-column right-side" style="grid-template-columns: 26% 40% !important">
+            <p class="mat-display-1">{{ accessTranslation + '.year-ends-month' | translate }}:</p>
+            <p>{{ companyDetails?.time_setting?.year_end_month }} {{ 'symbols.month' | translate }}</p>
+          </div>
+
+          <div>
+            <img
+              class="single-item-value"
+              [src]="companyDetails?.logo"
+              alt="ロゴ"
+              loading="lazy"
+              *ngIf="companyDetails" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<app-company-details-card-edit *ngIf="editMode"></app-company-details-card-edit>

@@ -1,0 +1,12 @@
+.blood-cont {
+    color: var(--headColor) !important;
+    display: flex;
+    position: relative;
+
+    .sign {
+        position: relative;
+        top: -8px;
+        font-size: 20px;
+
+    }
+}

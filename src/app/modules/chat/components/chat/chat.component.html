@@ -1,0 +1,19 @@
+<div class="conversation-container">
+  <div class="history-container">
+    <div class="history-details" (click)="getDiscussions()" *ngFor="let chat of chatList$ | async">
+      <div class="history-image-section">
+        <img src="" alt="" class="image" />
+      </div>
+      <div class="history-col">
+        <div class="history-header">
+          <h4 class="mat-display-1">Sami</h4>
+          <h5 class="mat-body-2">14:00</h5>
+        </div>
+        <p class="history-last-message mat-body-2">Mr Son is asking you about the prototype</p>
+      </div>
+    </div>
+  </div>
+  <div class="discussions-container">
+    <router-outlet></router-outlet>
+  </div>
+</div>

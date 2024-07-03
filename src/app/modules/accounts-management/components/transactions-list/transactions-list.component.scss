@@ -1,0 +1,14 @@
+@import '../../../employee-profile-management/shared/styles/lists.styles.scss';
+
+:host {
+  height: 100%;
+}
+.grid-list {
+  display: flex;
+  flex-direction: column;
+  height: 95%;
+}
+.list-grid {
+  width: 100%;
+  height: 500px !important;
+}

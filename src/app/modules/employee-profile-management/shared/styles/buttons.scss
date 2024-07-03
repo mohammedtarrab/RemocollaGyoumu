@@ -1,0 +1,28 @@
+/** Share buttons styles used in M2 cards by importing this file in the cards components. */
+.employed-btn {
+  width: 100px !important;
+  background-color: #d2efd6;
+  color: #6bcb77;
+  border: none;
+}
+.employed-btn-selected {
+  border: 3px solid #6bcb77;
+}
+.resigned-btn {
+  width: 100px !important;
+  background-color: #ffd2d2;
+  color: #ff6b6b;
+  border: none;
+}
+.resigned-btn-selected {
+  border: 3px solid #ff6b6b;
+}
+.leave-btn {
+  width: 100px !important;
+  background-color: #badced;
+  color: #1d8bc2;
+  border: none;
+}
+.leave-btn-selected {
+  border: 3px solid #1d8bc2;
+}

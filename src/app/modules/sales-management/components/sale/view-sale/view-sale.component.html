@@ -1,0 +1,99 @@
+<div class="wrapper">
+  <div class="header">
+    <div class="left">
+      <mat-icon svgIcon="back" class="back-btn" (click)="sale.back()"> </mat-icon>
+      <h4 class="mat-subheading-1 br">
+        {{ sale.accessTranslation + '.sale-details' | translate }}
+      </h4>
+    </div>
+    <div class="right">
+      <div class="status-wrapper">
+        <div class="status" class="{{ sale.checkStatus() }}">
+          {{ sale.accessTranslation + '.' + sale.checkStatus() | translate }}
+        </div>
+      </div>
+      <button mat-stroked-button color="red" (click)="delete()" [matTooltip]="'buttons.delete' | translate">
+        <mat-icon svgIcon="delete_bin" class="delete"></mat-icon>
+      </button>
+    </div>
+  </div>
+  <div class="body">
+    <app-sale-card
+      [name]="sale.accessTranslation + '.proposal' | translate"
+      [is_proposal]="true"
+      [iFormGroup]="sale.saleFormGroup.get('saleProposal')">
+      <app-sale-proposal></app-sale-proposal>
+    </app-sale-card>
+
+    <mat-radio-group (change)="onChangeStatus($event)" [formControl]="sale.status" color="primary" class="status">
+      <mat-radio-button
+        [value]="1"
+        [disabled]="sale?.data?.linkedWithProject > 0"
+        [matTooltip]="
+          sale?.data?.linkedWithProject ? (sale.accessTranslation + '.linked-with-project' | translate) : ''
+        ">
+        {{ sale.accessTranslation + '.proposal' | translate }}
+      </mat-radio-button>
+      <mat-radio-button [value]="2">
+        {{ sale.accessTranslation + '.accepted' | translate }}
+      </mat-radio-button>
+      <mat-radio-button
+        *ngIf="sale.saleFormGroup.get('status')?.value !== 4"
+        [value]="3"
+        [disabled]="sale?.data?.linkedWithProject > 0"
+        [matTooltip]="
+          sale?.data?.linkedWithProject ? (sale.accessTranslation + '.linked-with-project' | translate) : ''
+        ">
+        {{ sale.accessTranslation + '.rejected' | translate }}
+      </mat-radio-button>
+      <mat-radio-button
+        *ngIf="sale.saleFormGroup.get('status')?.value !== 3 && sale.saleFormGroup.get('status')?.value !== 1"
+        [value]="4">
+        {{ sale.accessTranslation + '.closed' | translate }}
+      </mat-radio-button>
+    </mat-radio-group>
+
+    <!-- accepted -->
+    <app-sale-card
+      mode="select"
+      *ngIf="
+        (+sale.status.value == 2 || +sale.status.value == 4) &&
+        +sale.saleFormGroup.value?.status != 2 &&
+        +sale.saleFormGroup.value?.status != 4
+      "
+      [name]="sale.accessTranslation + '.accepted' | translate"
+      [iFormGroup]="sale.saleFormGroup.get('saleAccepted')"
+      [acceptedStatus]="true">
+      <app-sale-accepted mode="select"></app-sale-accepted>
+    </app-sale-card>
+<!-- rejected -->
+    <app-sale-card
+      mode="select"
+      [name]="sale.accessTranslation + '.rejected' | translate"
+      *ngIf="+sale.status.value == 3 && +sale.saleFormGroup.value?.status != 3"
+      [iFormGroup]="sale.saleFormGroup.get('saleRejected')">
+      <app-sale-rejected></app-sale-rejected>
+    </app-sale-card>
+
+    <app-sale-card
+      [name]="sale.accessTranslation + '.accepted' | translate"
+      *ngIf="+sale.saleFormGroup.get('status')?.value == 2 || +sale.saleFormGroup.get('status')?.value == 4"
+      [iFormGroup]="sale.saleFormGroup.get('saleAccepted')"
+      [acceptedStatus]="true">
+      <app-sale-accepted mode="edit"></app-sale-accepted>
+    </app-sale-card>
+
+    <app-sale-card
+      [name]="sale.accessTranslation + '.rejected' | translate"
+      *ngIf="+sale.saleFormGroup.get('status')?.value == 3"
+      [iFormGroup]="sale.saleFormGroup.get('saleRejected')">
+      <app-sale-rejected></app-sale-rejected>
+    </app-sale-card>
+    <!-- <mat-radio-group
+      [formControl]="sale.status"
+      color="primary"
+      class="status"
+      *ngIf="sale.saleFormGroup.get('status')?.value !== 3">
+    </mat-radio-group> -->
+  </div>
+</div>

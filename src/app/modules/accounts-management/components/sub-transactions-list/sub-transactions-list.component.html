@@ -1,0 +1,39 @@
+<div class="list-wrapper">
+  <div class="control-buttons">
+    <button mat-stroked-button color="back" (click)="location.back()">
+      <mat-icon svgIcon="back"></mat-icon>
+    </button>
+    <button
+      mat-stroked-button
+      color="primary"
+      class="btn-icon bg-white"
+      matTooltipPosition="above"
+      [matTooltip]="!accountsService.isAccountManager() ? ('permission-needed' | translate) : null"
+      [ngClass]="{ 'custom-disabled-button': !accountsService.isAccountManager() }"
+      (click)="addSubTransaction()">
+      <mat-icon svgIcon="add"></mat-icon>
+      {{ accessTranslation + '.add-sub-transaction' | translate }}
+    </button>
+  </div>
+  <ag-grid-angular
+    class="ag-theme-balham list-grid"
+    [gridOptions]="gridOptions"
+    (gridReady)="gridReady($event)"
+    [headerHeight]="60"
+    [suppressPaginationPanel]="true"
+    [rowHeight]="50">
+  </ag-grid-angular>
+  <app-grid-paginate [paginationConfig]="paginationConfig" [gridOptions]="gridOptions" (newData)="updatePage($event)">
+    <div class="info">
+      <span>
+        {{
+          (accessTranslation + '.total' | translate) +
+            ': ' +
+            (accountsService.amount ? +accountsService.amount : 0) +
+            '/' +
+            (accountsService.currentBalance ? +accountsService.currentBalance : 0)
+        }}</span
+      >
+    </div>
+  </app-grid-paginate>
+</div>

@@ -1,0 +1,125 @@
+.action-cell {
+  display: flex;
+  width: 100%;
+}
+
+.description-group {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  column-gap: 2.5em;
+  line-height: 2em;
+
+  .key {
+    margin-top: 5px;
+  }
+
+  .value {
+    max-width: 70%;
+
+    border-bottom: 1px solid var(--primaryColor);
+    height: max-content;
+  }
+}
+
+.group-roles {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-auto-flow: column;
+  justify-content: flex-start;
+
+  .role {
+    margin: 0px !important;
+  }
+
+  .first {
+    grid-column: 1 / span 2;
+    display: flex;
+    justify-content: flex-start;
+    padding-top: 5px;
+  }
+
+  .second {
+    grid-column: 3 / span 6;
+    display: flex;
+    flex-wrap: wrap;
+    .role-border {
+      border-bottom: 1px solid var(--primaryColor);
+      // margin-bottom: 8px;
+    }
+  }
+
+  .add-role {
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+  }
+}
+
+.header-table-list {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  column-gap: 1em;
+  margin: 0px !important;
+  border-bottom: 3px solid var(--primaryColor);
+  .header-icon {
+    display: flex;
+    column-gap: 1em;
+    align-items: center;
+  }
+}
+
+.list-cell {
+  display: flex;
+  width: 100%;
+  height: 3rem;
+  padding: 5px 0px;
+  transition: all 0.3s ease;
+  border-radius: 5px;
+
+  .profile-icon {
+    opacity: 0;
+  }
+
+  &:hover {
+    cursor: pointer;
+    border: 1px solid var(--primaryColor);
+
+    .profile-icon {
+      opacity: 1;
+    }
+  }
+}
+
+.profile-icon {
+  opacity: 0;
+}
+
+.mat-users-list {
+  padding-top: 5px;
+  overflow: scroll;
+  max-height: 300px;
+  overflow-x: hidden;
+  min-height: 70px;
+}
+.footer-btn {
+  color: var(--goldInfo);
+  border-color: var(--goldInfo) !important;
+  background-color: white;
+}
+
+.color {
+  position: relative;
+  display: block;
+  width: 30px;
+  height: 30px;
+  background-color: var(--color);
+  border-radius: 50%;
+}
+.mat-display-1 {
+  display: flex;
+  align-items: center;
+  column-gap: 0.5rem;
+}

@@ -1,0 +1,51 @@
+<div class="header">
+  <h5 class="br">{{ category?.category }}</h5>
+  <div class="actions-buttons">
+    <button mat-stroked-button color="yellow" (click)="editCategory()" [matTooltip]="'buttons.edit' | translate">
+      <mat-icon svgIcon="edit_list"></mat-icon>
+    </button>
+    <button
+      mat-stroked-button
+      color="red"
+      (click)="deleteFn(index, category)"
+      [matTooltip]="'buttons.delete' | translate">
+      <mat-icon svgIcon="delete_bin"></mat-icon>
+    </button>
+  </div>
+</div>
+<div class="body">
+  <div class="sub-category" *ngFor="let subCategory of category.subCategories; let i = index">
+    <div class="text">
+      <span>{{ i + 1 }}.</span>
+      <span class="br">{{ subCategory?.title }}</span>
+    </div>
+    <div class="actions-buttons">
+      <button
+        mat-stroked-button
+        color="yellow"
+        (click)="editSubCategory(subCategory)"
+        [matTooltip]="'buttons.edit' | translate">
+        <mat-icon svgIcon="edit_list"></mat-icon>
+      </button>
+
+      <button
+        mat-stroked-button
+        color="red"
+        (click)="deleteSubCategory(i, subCategory)"
+        [matTooltip]="'buttons.delete' | translate">
+        <mat-icon svgIcon="delete_bin"></mat-icon>
+      </button>
+    </div>
+  </div>
+</div>
+<div class="footer">
+  <button
+    mat-stroked-button
+    color="add"
+    type="button"
+    class="save-btn"
+    (click)="addSubCategory()"
+    [matTooltip]="'buttons.add' | translate">
+    <mat-icon svgIcon="add"></mat-icon>
+  </button>
+</div>

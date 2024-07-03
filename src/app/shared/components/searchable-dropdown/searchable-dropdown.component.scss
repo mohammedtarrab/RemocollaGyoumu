@@ -1,0 +1,69 @@
+:host {
+  width: 100%;
+  mat-form-field {
+    width: 100%;
+  }
+}
+
+.search-wrapper {
+  position: sticky;
+  top: 0;
+  background: var(--white);
+  width: 100%;
+  height: fit-content !important;
+  z-index: 100;
+  ::ng-deep .mat-option-text {
+    position: relative;
+  }
+}
+.search-loader {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  translate: 0 -50%;
+}
+.options {
+  max-height: 300px !important;
+  overflow: auto !important;
+}
+.item-container {
+  display: flex;
+  column-gap: 0.6rem;
+  align-items: center;
+  img {
+    height: 33px;
+    width: 33px;
+    border-radius: 100%;
+  }
+}
+.scroll-loader ::ng-deep .mat-option-text {
+  display: flex !important;
+  justify-content: center !important;
+}
+::ng-deep lib-mat-select-search {
+  .flex-container {
+    height: 45px !important;
+  }
+}
+::ng-deep {
+  .searchable-select-panel {
+    max-height: unset !important;
+    width: max-content;
+  }
+  .searchable-filter-panel {
+    max-width: 250px;
+  }
+}
+.error-msg {
+  height: max-content !important;
+  min-height: 40px;
+  ::ng-deep .mat-option-text {
+    display: flex;
+    max-width: 280px;
+    line-height: 1.4;
+    word-break: break-word;
+    width: 100%;
+    height: 100%;
+    white-space: break-spaces !important;
+  }
+}

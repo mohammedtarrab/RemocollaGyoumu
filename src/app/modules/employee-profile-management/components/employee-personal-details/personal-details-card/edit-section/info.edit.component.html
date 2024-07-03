@@ -1,0 +1,255 @@
+<div class="personal-card">
+  <div class="personal-info">
+    <app-image-picker
+      [imageControl]="getControl('image')"
+      tooltip
+      [matTooltip]="'tooltip.select-an-image' | translate"></app-image-picker>
+    <app-name-japan [data]="getDetails()"></app-name-japan>
+    <button
+      mat-stroked-button
+      class="employed-btn"
+      [ngClass]="{ 'employed-btn-selected': getState() === 1 }"
+      tooltip
+      [matTooltip]="'tooltip.select-this-status' | translate"
+      (click)="employed()">
+      {{ 'buttons-status.employed' | translate }}
+    </button>
+    <button
+      mat-stroked-button
+      [ngClass]="{ 'resigned-btn-selected': getState() === 3 }"
+      tooltip
+      [matTooltip]="'tooltip.select-this-status' | translate"
+      class="resigned-btn"
+      (click)="resign()">
+      {{ 'buttons-status.resigned' | translate }}
+    </button>
+    <button
+      mat-stroked-button
+      class="leave-btn"
+      tooltip
+      [matTooltip]="'tooltip.select-this-status' | translate"
+      [ngClass]="{ 'leave-btn-selected': getState() === 2 }"
+      (click)="leave()">
+      {{ 'buttons-status.on-leave' | translate }}
+    </button>
+  </div>
+  <form class="personal-info-rest" *ngIf="infoForm" [formGroup]="infoForm">
+    <div class="rest-cell border-bottom">
+      <div class="mat-display-1 category-name">{{ accessTranslation + '.employment-information' | translate }}</div>
+      <div class="d-grid-columns">
+        <div class="d-flex-column">
+          <div class="mat-display-1">{{ accessTranslation + '.department' | translate }}</div>
+          <p class="mat-body-1">{{ employeeDetails?.data?.department?.name }}</p>
+        </div>
+        <div class="d-flex-column">
+          <div class="mat-display-1">{{ accessTranslation + '.job-title' | translate }}</div>
+          <p class="mat-body-1">{{ employeeDetails?.data?.job_title?.name }}</p>
+        </div>
+        <div class="d-flex-column">
+          <div class="mat-display-1">{{ accessTranslation + '.employment-type' | translate }}</div>
+          <p class="mat-body-1">{{ getEmploymentType() | translate }}</p>
+        </div>
+        <div class="d-flex-column">
+          <div class="mat-display-1">{{ accessTranslation + '.employee-number' | translate }}</div>
+
+          <p>{{ employeeDetails?.data?.employeeNumber }}</p>
+        </div>
+        <div class="d-flex-column">
+          <div class="mat-display-1">{{ accessTranslation + '.years-service' | translate }}</div>
+          <p class="mat-body-1">
+            {{ getYearsService() }}
+          </p>
+        </div>
+        <div class="d-flex-column grid-2">
+          <div class="mat-display-1">{{ accessTranslation + '.joining-date' | translate }}</div>
+          <app-date-handler [reverse]="true" [dayOn]="true" [dateForm]="getDateControl('joining_date')" class="grid-2">
+          </app-date-handler>
+        </div>
+        <div class="d-flex-column">
+          <div class="mat-display-1">{{ accessTranslation + '.office' | translate }}</div>
+          <mat-form-field
+            appearance="outline"
+            class="my-input"
+            tooltip
+            [matTooltip]="'tooltip.enter-the-employees-current-working-office' | translate">
+            <mat-label>{{ accessTranslation + '.office' | translate }}</mat-label>
+            <input matInput autocomplete="off" formControlName="office" />
+            <mat-error><app-error-viewer [control]="getControl('office')"></app-error-viewer></mat-error>
+          </mat-form-field>
+        </div>
+      </div>
+    </div>
+    <div class="rest-cell border-bottom">
+      <div class="mat-display-1 category-name">{{ accessTranslation + '.personal-information' | translate }}</div>
+      <div class="d-grid-columns">
+        <div class="d-flex-column">
+          <div class="mat-display-1">{{ accessTranslation + '.current-age' | translate }}</div>
+          <p class="mat-body-1">{{ getData()?.current_age }}</p>
+        </div>
+
+        <div class="d-flex-column">
+          <div class="mat-display-1">{{ accessTranslation + '.company-day-based-age' | translate }}</div>
+          <p class="mat-body-1">{{ getData()?.company_day_based_age }}</p>
+        </div>
+
+        <div class="d-flex-column grid-2">
+          <div class="mat-display-1">{{ accessTranslation + '.date-birth' | translate }}</div>
+          <div>
+            <app-date-handler
+              [reverse]="true"
+              [dayOn]="true"
+              [dateForm]="getDateControl('date_of_birth')"></app-date-handler>
+          </div>
+        </div>
+        <div class="d-flex-column">
+          <div class="mat-display-1">{{ accessTranslation + '.gender' | translate }}</div>
+          <app-gender [genderForm]="infoForm"></app-gender>
+        </div>
+        <div class="d-flex-column">
+          <div class="mat-display-1">{{ accessTranslation + '.blood-group' | translate }}</div>
+          <div class="d-flex">
+            <mat-form-field appearance="outline" class="w-75" tooltip [matTooltip]="'tooltip.blood-group' | translate">
+              <mat-label>{{ accessTranslation + '.blood-group' | translate }}</mat-label>
+              <mat-select formControlName="blood_group" md-container-class="mySelect" panelClass="dropDown-overlay">
+                <mat-option
+                  *ngFor="let bloodGroup of employeeProfileChild.bloodGroups | keyvalue"
+                  [value]="bloodGroup.key"
+                  >{{ bloodGroup.value }}</mat-option
+                >
+              </mat-select>
+            </mat-form-field>
+            <mat-form-field appearance="outline" class="w-25" tooltip [matTooltip]="'tooltip.blood-type' | translate">
+              <!-- <mat-label>{{ accessTranslation + '.blood-type' | translate }}</mat-label> -->
+              <mat-select formControlName="rh_factor" md-container-class="mySelect" panelClass="dropDown-overlay">
+                <mat-option
+                  *ngFor="let bloodGroup of employeeProfileChild.rhesusFactor | keyvalue"
+                  [value]="bloodGroup.key"
+                  >{{ bloodGroup.value }}</mat-option
+                >
+              </mat-select>
+            </mat-form-field>
+          </div>
+        </div>
+        <div class="d-flex-column">
+          <div class="mat-display-1">{{ accessTranslation + '.my-number' | translate }}</div>
+          <mat-form-field appearance="outline" tooltip [matTooltip]="'tooltip.enter-employees-my-number' | translate">
+            <mat-label>{{ accessTranslation + '.my-number' | translate }}</mat-label>
+            <input matInput autocomplete="off" formControlName="my_number" />
+            <mat-error><app-error-viewer [control]="getControl('my_number')"></app-error-viewer></mat-error>
+          </mat-form-field>
+        </div>
+      </div>
+    </div>
+    <div class="rest-cell border-bottom">
+      <div class="mat-display-1 category-name">{{ accessTranslation + '.contact-details' | translate }}</div>
+      <div class="d-grid-columns">
+        <div class="d-flex-column">
+          <div class="mat-display-1">{{ accessTranslation + '.company-email-address' | translate }}</div>
+          <p>{{ getData()?.company_email_address }}</p>
+        </div>
+        <div class="d-flex-column">
+          <div class="mat-display-1">{{ accessTranslation + '.company-phone-number' | translate }}</div>
+          <mat-form-field appearance="outline" tooltip [matTooltip]="'tooltip.company-phone-number' | translate">
+            <mat-label>{{ accessTranslation + '.company-phone-number' | translate }}</mat-label>
+            <input matInput autocomplete="off" formControlName="company_phone_number" />
+            <span matSuffix>
+              <mat-icon>phone</mat-icon>
+            </span>
+            <mat-error><app-error-viewer [control]="getControl('company_phone_number')"></app-error-viewer></mat-error>
+          </mat-form-field>
+        </div>
+        <div class="d-flex-column">
+          <div class="mat-display-1">{{ accessTranslation + '.personal-email-address' | translate }}</div>
+          <mat-form-field appearance="outline" tooltip [matTooltip]="'tooltip.personal-email-address' | translate">
+            <mat-label>{{ accessTranslation + '.personal-email-address' | translate }}</mat-label>
+            <input matInput autocomplete="off" formControlName="personal_email_address" />
+            <mat-error
+              ><app-error-viewer [control]="getControl('personal_email_address')"></app-error-viewer
+            ></mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="d-flex-column">
+          <div class="mat-display-1">{{ accessTranslation + '.personal-phone-number' | translate }}</div>
+          <mat-form-field appearance="outline" tooltip [matTooltip]="'tooltip.personal-phone-number' | translate">
+            <mat-label>{{ accessTranslation + '.personal-phone-number' | translate }}</mat-label>
+            <input matInput autocomplete="off" formControlName="personal_phone_number" />
+            <span matSuffix>
+              <mat-icon>phone</mat-icon>
+            </span>
+            <mat-error><app-error-viewer [control]="getControl('personal_phone_number')"></app-error-viewer></mat-error>
+          </mat-form-field>
+        </div>
+        <div class="d-flex-column">
+          <div class="mat-display-1">{{ accessTranslation + '.emergency-contact' | translate }}</div>
+          <mat-form-field appearance="outline" tooltip [matTooltip]="'tooltip.emergency-contact' | translate">
+            <mat-label>{{ accessTranslation + '.emergency-contact' | translate }}</mat-label>
+            <input matInput autocomplete="off" formControlName="emergency_contact" />
+            <mat-error><app-error-viewer [control]="getControl('emergency_contact')"></app-error-viewer></mat-error>
+          </mat-form-field>
+        </div>
+        <div class="d-flex-column">
+          <div class="mat-display-1">{{ accessTranslation + '.emergency-contact-relationship' | translate }}</div>
+          <mat-form-field
+            appearance="outline"
+            tooltip
+            [matTooltip]="'tooltip.emergency-contact-relationship' | translate">
+            <mat-label>{{ accessTranslation + '.emergency-contact-relationship' | translate }}</mat-label>
+            <input matInput autocomplete="off" formControlName="emergency_contact_relationship" />
+            <mat-error
+              ><app-error-viewer [control]="getControl('emergency_contact_relationship')"></app-error-viewer
+            ></mat-error>
+          </mat-form-field>
+        </div>
+      </div>
+    </div>
+    <div class="rest-cell">
+      <div class="mat-display-1 category-name">{{ accessTranslation + '.addresses' | translate }}</div>
+      <div class="d-grid-columns grid-3" formArrayName="addresses">
+        <div class="d-flex-column" *ngFor="let address of getAddressesControls(); let i = index" [formGroupName]="i">
+          <div class="mat-display-1 address-header">
+            <div>{{ accessTranslation + '.' + getAddressesLabel(address) | translate }}</div>
+            <mat-form-field
+              appearance="outline"
+              tooltip
+              [matTooltip]="'tooltip.landline' | translate"
+              style="width: 50% !important">
+              <span matSuffix>
+                <mat-icon>phone</mat-icon>
+              </span>
+              <mat-label>{{ accessTranslation + '.land-line' | translate }}</mat-label>
+              <input matInput autocomplete="off" formControlName="landline_number" />
+            </mat-form-field>
+          </div>
+
+          <app-address [prefectures]="personalService.prefectures" [addressForm]="address"></app-address>
+        </div>
+      </div>
+    </div>
+
+    <div class="edit-icon">
+      <button
+        mat-stroked-button
+        color="yellow"
+        class="save-btn"
+        type="button"
+        tooltip
+        [matTooltip]="'buttons.save' | translate"
+        (click)="applyEdit()">
+        <mat-icon svgIcon="save"></mat-icon>
+      </button>
+    </div>
+    <div class="cancel-icon">
+      <button
+        mat-stroked-button
+        color="yellow"
+        style="border: 1px solid var(--gray)"
+        type="button"
+        (click)="closeEditMode()"
+        tooltip
+        [matTooltip]="'buttons.cancel' | translate">
+        <mat-icon svgIcon="close"></mat-icon>
+      </button>
+    </div>
+  </form>
+</div>

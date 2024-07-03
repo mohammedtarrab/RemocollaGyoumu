@@ -1,0 +1,161 @@
+<div class="card">
+  <div class="headline">
+    <h5 class="mat-subheading-1">
+      {{ accessTranslation + '.title' | translate }}
+    </h5>
+    <div class="edit-buttons">
+      <button mat-stroked-button color="gray" (click)="closeEditMode()">
+        <mat-icon svgIcon="close"></mat-icon>
+      </button>
+      <button
+        mat-stroked-button
+        color="save"
+        (click)="save()"
+        [disabled]="companyDetailsForm.invalid || companyDetailsForm.pending || !readyToSave">
+        <mat-icon svgIcon="save"></mat-icon>
+      </button>
+    </div>
+  </div>
+  <div class="body-wrapper">
+    <div class="editMode">
+      <form [formGroup]="companyDetailsForm">
+        <div class="left">
+          <div class="matForm">
+            <span class="green">{{ accessTranslation + '.company-name' | translate }}:</span>
+            <mat-form-field appearance="outline">
+              <mat-label>
+                {{ accessTranslation + '.company-name' | translate }}
+              </mat-label>
+              <input type="text" matInput autocomplete="off" type="text" formControlName="name" />
+              <mat-error><app-error-viewer [control]="companyDetailsForm.get('name')"></app-error-viewer></mat-error>
+            </mat-form-field>
+          </div>
+          <div class="matForm">
+            <span class="green">{{ accessTranslation + '.company-name-katakana' | translate }}:</span>
+            <mat-form-field appearance="outline">
+              <mat-label>
+                {{ accessTranslation + '.company-name-katakana' | translate }}
+              </mat-label>
+              <input type="text" matInput autocomplete="off" type="text" formControlName="name_katakana" />
+              <mat-error
+                ><app-error-viewer [control]="companyDetailsForm.get('name_katakana')"></app-error-viewer
+              ></mat-error>
+            </mat-form-field>
+          </div>
+          <div class="matForm">
+            <span class="green">{{ accessTranslation + '.hp' | translate }}:</span>
+            <mat-form-field appearance="outline">
+              <mat-label>
+                {{ accessTranslation + '.hp' | translate }}
+              </mat-label>
+              <input type="text" matInput autocomplete="off" type="text" formControlName="hp" (input)="onInputUrl()" />
+              <mat-error><app-error-viewer [control]="companyDetailsForm.get('hp')"></app-error-viewer></mat-error>
+            </mat-form-field>
+          </div>
+
+          <div class="matForm headquarters">
+            <p class="green">{{ accessTranslation + '.headquarters' | translate }}:</p>
+            <div [formGroup]="getFormGroup('address')">
+              <app-address
+                [prefectures]="windowService.prefectures"
+                [addressForm]="companyDetailsForm.get('address')"
+                [landlineShow]="true"></app-address>
+            </div>
+          </div>
+
+          <div class="matForm">
+            <p class="green">{{ accessTranslation + '.employee-count' | translate }}:</p>
+            <p>{{ companyDetailsForm.get('employee_count').value }}</p>
+          </div>
+
+          <div class="matForm">
+            <p class="green">{{ accessTranslation + '.company-birthday' | translate }}:</p>
+            <span class="br">
+              <app-date-picker
+                [matTooltip]="'tooltip.set-company-birthday-date' | translate"
+                [control]="companyDetailsForm.get('companyBirthday')"
+                [name]="accessTranslation + '.company-birthday' | translate"></app-date-picker>
+            </span>
+          </div>
+        </div>
+        <div class="right">
+          <div class="matForm logo">
+            <div class="d-c-flex">
+              <p class="green header-attr">{{ accessTranslation + '.representative-name' | translate }}:</p>
+              <app-fill-name [form]="companyDetailsForm"></app-fill-name>
+              <div class="grid-column" style="grid-template-columns: 22% 75% !important">
+                <p class="mat-display-1">{{ accessTranslation + '.job-title' | translate }}:</p>
+
+                <mat-form-field appearance="outline">
+                  <mat-label>
+                    {{ accessTranslation + '.job-title' | translate }}
+                  </mat-label>
+                  <input type="text" matInput autocomplete="off" type="text" formControlName="job_title" />
+                  <mat-error
+                    ><app-error-viewer [control]="companyDetailsForm.get('job_title')"></app-error-viewer
+                  ></mat-error>
+                </mat-form-field>
+              </div>
+            </div>
+
+            <div class="d-c-flex" style="padding: 0 0rem 1.5rem !important" [formGroup]="getFormGroup('time_setting')">
+              <p class="green header-attr">{{ accessTranslation + '.time-settings' | translate }}:</p>
+              <div class="grid-column right-side" style="grid-template-columns: 25% 25% !important">
+                <p class="mat-display-1">{{ accessTranslation + '.month-ends-day' | translate }}:</p>
+                <mat-form-field appearance="outline">
+                  <mat-select formControlName="month_end_day">
+                    <mat-option *ngFor="let day of days" [value]="day">
+                      {{ day + ' ' + ('date-picker.day-in-select' | translate) }}
+                    </mat-option>
+                  </mat-select>
+                  <mat-error
+                    ><app-error-viewer
+                      [control]="companyDetailsForm.get('time_setting')?.get('month_ends_day')"></app-error-viewer
+                  ></mat-error>
+                </mat-form-field>
+              </div>
+
+              <div class="grid-column right-side" style="grid-template-columns: 25% 25% !important">
+                <p class="mat-display-1">{{ accessTranslation + '.year-ends-month' | translate }}:</p>
+                <mat-form-field appearance="outline">
+                  <mat-select formControlName="year_end_month">
+                    <mat-option *ngFor="let month of months" [value]="month">
+                      {{ month + +' ' + ('date-picker.month-in-select' | translate) }}
+                    </mat-option>
+                  </mat-select>
+                  <mat-error
+                    ><app-error-viewer
+                      [control]="companyDetailsForm.get('time_setting')?.get('year_end_month')"></app-error-viewer
+                  ></mat-error>
+                </mat-form-field>
+              </div>
+            </div>
+            <div class="logo">
+              <div style="position: relative">
+                <img [src]="url ? url : companyDetailsForm.get('logo').value" alt="ロゴ" />
+                <button
+                  (click)="s.click()"
+                  mat-stroked-button
+                  color="yellow"
+                  class="replace-btn"
+                  *ngIf="companyDetailsForm.get('logo').value">
+                  <mat-icon svgIcon="replace"> </mat-icon>
+                </button>
+              </div>
+
+              <input type="file" (change)="onSelectImg($event)" accept=".jpg, .jpeg, .png" style="display: none" #s />
+            </div>
+            <!-- <button
+              mat-stroked-button
+              color="primary"
+              (click)="s.click()"
+              style="font-size: 12px !important"
+              *ngIf="!companyDetailsForm.get('logo').value">
+              {{ accessTranslation + '.select-logo' | translate }}
+            </button> -->
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

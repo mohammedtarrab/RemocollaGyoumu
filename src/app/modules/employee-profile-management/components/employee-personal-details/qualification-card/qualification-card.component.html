@@ -1,0 +1,20 @@
+<div class="epm-parent-container" *ngIf="cardName !== currentEdit">
+  <div class="epm-qualification sticky-position">
+    <div *ngFor="let col of columns">
+      {{ accessTranslation + '.' + col | translate }}
+    </div>
+  </div>
+
+  <div class="epm-qualification" *ngFor="let qualification of getData()">
+    <p>{{ qualification.title }}</p>
+    <p>{{ qualification.acquisition_date | dateTranslate: translateService.currentLang }}</p>
+    <p>{{ qualification.qualification_number }}</p>
+    <p>{{ qualification.renewal_date | dateTranslate: translateService.currentLang }}</p>
+  </div>
+  <div class="edit-icon" *ngIf="cardName !== currentEdit">
+    <button mat-stroked-button color="yellow" (click)="openEdit()" [matTooltip]="'buttons.edit' | translate">
+      <mat-icon svgIcon="edit_list"></mat-icon>
+    </button>
+  </div>
+</div>
+<epm-edit-qualification-section *ngIf="cardName === currentEdit"></epm-edit-qualification-section>

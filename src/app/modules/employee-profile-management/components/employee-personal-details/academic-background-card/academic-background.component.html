@@ -1,0 +1,28 @@
+<div class="epm-parent-container" *ngIf="cardName !== currentEdit">
+  <div class="academic-back sticky-position">
+    <div>
+      {{ accessTranslation + '.degree' | translate }}
+    </div>
+    <div>
+      {{ accessTranslation + '.graduation-date' | translate }}
+    </div>
+    <div>
+      {{ accessTranslation + '.school-name' | translate }}
+    </div>
+    <div>
+      {{ accessTranslation + '.faculty-name' | translate }}
+    </div>
+  </div>
+  <div class="academic-back" *ngFor="let academic of getData()">
+    <p>{{ academic.degree }}</p>
+    <p>{{ academic.graduation_date | dateTranslate: translateService.currentLang }}</p>
+    <p>{{ academic.school_name }}</p>
+    <p>{{ academic.faculty_name }}</p>
+  </div>
+</div>
+<div class="edit-icon" *ngIf="cardName !== currentEdit">
+  <button mat-stroked-button color="yellow" (click)="openEdit()" [matTooltip]="'buttons.edit' | translate">
+    <mat-icon svgIcon="edit_list"></mat-icon>
+  </button>
+</div>
+<epm-edit-academic-section *ngIf="cardName === currentEdit"></epm-edit-academic-section>

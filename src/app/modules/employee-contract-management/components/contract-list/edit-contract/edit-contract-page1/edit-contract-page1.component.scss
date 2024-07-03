@@ -1,0 +1,49 @@
+@import '../../view-contract/view-contract-page1/view-contract-page1.component.scss';
+
+.controller-buttons {
+  grid-column: 12 / 13;
+  display: flex;
+  justify-self: flex-end;
+  column-gap: 0.5rem;
+}
+// .arrow-right-btn {
+//   all: initial;
+//   margin-top: 0.6rem;
+//   cursor: pointer;
+// }
+
+// .header {
+//   h4:first-child {
+//     display: flex;
+//     align-items: center;
+//   }
+//   .edit-btn {
+//     grid-column: 10 / span 1;
+//     justify-self: flex-end;
+//     margin-right: 1rem;
+//   }
+//   .status {
+//     grid-column: 11 / 13;
+//     display: flex;
+//     align-items: center;
+//     column-gap: 1rem;
+//     mat-form-field {
+//       max-width: 11rem;
+//     }
+//   }
+// }
+// .page {
+//   grid-column: 6 / 8;
+//   display: flex;
+//   align-items: center;
+//   justify-content: center;
+//   column-gap: 1rem;
+// }
+// .note-form-wrapper {
+//   p.mat-body-1 {
+//     border-bottom: none !important;
+//     max-width: 900px;
+//     color: var(--headColor) !important;
+//     line-height: 1.7;
+//   }
+// }

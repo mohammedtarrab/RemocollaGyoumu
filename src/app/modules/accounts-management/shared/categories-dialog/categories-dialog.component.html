@@ -1,0 +1,15 @@
+<app-custom-dialog [headerTemplate]="headerTemplate" [sectionTemplate]="[body]" [footerTemplate]="footerTemplate">
+  <ng-template #headerTemplate>
+    <p>{{ accessTranslation + '.transaction-categories' | translate }}</p>
+  </ng-template>
+  <ng-template #body>
+    <div>
+      <mat-chip-list cdkDropList cdkDropListOrientation="horizontal">
+        <mat-chip *ngFor="let category of data" class="chips-box" selected [style.backgroundColor]="category.color">
+          {{ category.name }}
+        </mat-chip>
+      </mat-chip-list>
+    </div>
+  </ng-template>
+  <ng-template #footerTemplate> </ng-template>
+</app-custom-dialog>
