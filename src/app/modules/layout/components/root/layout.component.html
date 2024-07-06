@@ -1,0 +1,10 @@
+<div class="inside-padding">
+  <app-sidebar (getSidebarDrawer)="change($event)">
+    <div class="fixedBlock">
+      <app-navbar (toggleLanguage)="toggleLanguage()" [drawer]="drawer"></app-navbar>
+    </div>
+    <div class="main" id="main">
+      <router-outlet></router-outlet>
+    </div>
+  </app-sidebar>
+</div>

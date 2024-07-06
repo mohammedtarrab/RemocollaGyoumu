@@ -1,0 +1,116 @@
+<app-custom-dialog
+  [headerTemplate]="headerTemplate"
+  [messageTemplate]="section"
+  [footerTemplate]="footerTemplate"
+  [hideClose]="true"></app-custom-dialog>
+
+<ng-template #headerTemplate>
+  <p class="mat-display-1" *ngIf="data.editMode">{{data.accessTranslation + '.edit-agent' | translate}}</p>
+  <p class="mat-display-1" *ngIf="!data.editMode">{{data.accessTranslation + '.add-agent' | translate}}</p>
+</ng-template>
+<ng-template #section>
+  <div class="mat-typography grid" [formGroup]="saleAgentsOperationsFormGroup">
+    <h5 class="name-field green">{{ data.accessTranslation + '.name' | translate }}</h5>
+    <div class="row">
+      <mat-form-field appearance="outline">
+        <mat-label> {{'shared.name-japan.family-name' | translate}} </mat-label>
+        <input type="text" matInput formControlName="familyNameKanji" autocomplete="off" />
+        <mat-error>
+          <app-error-viewer [control]="saleAgentsOperationsFormGroup.get('familyNameKanji')"> </app-error-viewer>
+        </mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label> {{'shared.name-japan.first-name' | translate}} </mat-label>
+        <input type="text" matInput formControlName="nameKanji" autocomplete="off" />
+        <mat-error>
+          <app-error-viewer [control]="saleAgentsOperationsFormGroup.get('nameKanji')"> </app-error-viewer>
+        </mat-error>
+      </mat-form-field>
+    </div>
+    <h5 class="name-field green">{{ data.accessTranslation + '.name-katakana' | translate }}</h5>
+    <div class="row mb-1">
+      <mat-form-field appearance="outline">
+        <mat-label> {{'shared.name-japan.family-name-katakana' | translate}} </mat-label>
+        <input type="text" matInput formControlName="familyNameKatakana" autocomplete="off" />
+        <mat-error>
+          <app-error-viewer [control]="saleAgentsOperationsFormGroup.get('familyNameKatakana')"> </app-error-viewer>
+        </mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label> {{'shared.name-japan.first-name-katakana' | translate}} </mat-label>
+        <input type="text" matInput formControlName="nameKatakana" autocomplete="off" />
+        <mat-error>
+          <app-error-viewer [control]="saleAgentsOperationsFormGroup.get('nameKatakana')"> </app-error-viewer>
+        </mat-error>
+      </mat-form-field>
+    </div>
+    <div class="row">
+      <mat-form-field appearance="outline">
+        <mat-label> {{data.accessTranslation + '.role' | translate}} </mat-label>
+        <input
+          type="text"
+          matInput
+          formControlName="role"
+          autocomplete="off"
+          [matTooltip]=" 'tooltip.enter-role' |translate" />
+        <mat-error>
+          <app-error-viewer [control]="saleAgentsOperationsFormGroup.get('role')"> </app-error-viewer>
+        </mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label> {{data.accessTranslation + '.phone-number' | translate}} </mat-label>
+        <input
+          type="text"
+          matInput
+          formControlName="phoneNumber"
+          autocomplete="off"
+          [matTooltip]=" 'tooltip.enter-phone-number1' |translate" />
+        <mat-icon svgIcon="phone_icon" matSuffix color></mat-icon>
+        <mat-error>
+          <app-error-viewer [control]="saleAgentsOperationsFormGroup.get('phoneNumber')"> </app-error-viewer>
+        </mat-error>
+      </mat-form-field>
+    </div>
+    <div class="row">
+      <mat-form-field appearance="outline">
+        <mat-label> {{data.accessTranslation + '.email' | translate}} </mat-label>
+        <input
+          type="text"
+          matInput
+          formControlName="email"
+          autocomplete="off"
+          [matTooltip]=" 'tooltip.enter-email-address1' |translate" />
+        <mat-error>
+          <app-error-viewer [control]="saleAgentsOperationsFormGroup.get('email')"> </app-error-viewer>
+        </mat-error>
+      </mat-form-field>
+    </div>
+    <div class="single-row">
+      <mat-form-field appearance="outline" class="textarea">
+        <mat-label> {{ data.accessTranslation + '.comments' | translate }} </mat-label>
+        <textarea
+          matInput
+          autocomplete="off"
+          formControlName="comment"
+          rows="11"
+          [matTooltip]=" 'tooltip.enter-comments' |translate"></textarea>
+        <mat-error>
+          <app-error-viewer [control]="saleAgentsOperationsFormGroup.get('comment')"></app-error-viewer>
+        </mat-error>
+      </mat-form-field>
+    </div>
+  </div>
+</ng-template>
+<ng-template #footerTemplate>
+  <button mat-stroked-button color="accent" class="bg-white" (click)="cancel()">
+    {{ 'buttons.cancel' | translate }}
+  </button>
+  <button
+    [disabled]="isEmpty|| saleAgentsOperationsFormGroup.invalid"
+    mat-stroked-button
+    color="primary"
+    class="bg-white"
+    (click)="save()">
+    {{ 'buttons.save' | translate }}
+  </button>
+</ng-template>

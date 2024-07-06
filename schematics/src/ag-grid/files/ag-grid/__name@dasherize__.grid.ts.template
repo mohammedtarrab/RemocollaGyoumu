@@ -1,0 +1,40 @@
+import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
+import { TranslateService } from '@ngx-translate/core';
+import { ColDef, ColGroupDef } from 'ag-grid-community';
+import { availableRoutes } from 'src/app/core/constants/routes';
+import { AgGridComponent } from 'src/app/shared/components/ag-grid/ag-grid.component';
+
+@Component({
+  template: '',
+})
+export class <%= classify(name) %>Grid extends AgGridComponent implements OnInit {
+  accessTranslation = availableRoutes ;
+  noRowsTemplate: any;
+  public listOfInputs = {
+  };
+  private columnDefs: (ColDef | ColGroupDef)[] = [];
+  constructor(
+    public transChild: TranslateService,
+    private router: Router,
+    private route: ActivatedRoute,
+  ) {
+    super(transChild);
+    this.noRowsTemplate;
+    this.gridOptions = {
+      rowSelection: 'single',
+      ...this.defaultGridOptions,
+      defaultColDef: {
+        ...this.defaultOption,
+        headerValueGetter: this.localizeHeader.bind(this),
+      },
+      onRowClicked: e => {
+      },
+      columnDefs: this.columnDefs,
+      context: { translate: this.accessTranslation, componentParent: this },
+    };
+  }
+  updateFilter(e) {}
+  gridReady(e) {}
+  updatePage(e) {}
+}

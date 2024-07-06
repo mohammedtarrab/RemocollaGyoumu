@@ -1,0 +1,29 @@
+<mat-form-field
+  appearance="outline"
+  class="m4-mb-15 input"
+  (click)="clear()"
+  [ngStyle]="{
+    'max-width': fullWidth ? '100%' : '',
+    'pointer-events': disabled ? 'none' : 'auto',
+    opacity: disabled ? '0.5' : '1'
+  }">
+  <mat-label>{{ fieldName | translate }}</mat-label>
+  <input
+    type="text"
+    matInput
+    [formControl]="myControl"
+    [matAutocomplete]="auto"
+    autocomplete="off"
+    (blur)="handle($event)"
+    [readonly]="disabled" />
+  <mat-error><app-error-viewer [control]="myControl"></app-error-viewer></mat-error>
+  <mat-autocomplete #auto="matAutocomplete" [displayWith]="displayFn" (optionSelected)="selectOption($event)">
+    <mat-option
+      (mousedown)="$event.preventDefault()"
+      *ngFor="let option of filteredOptions | async"
+      [value]="option"
+      [ngClass]="{ 'mat-selected': check(option) }">
+      <p class="mat-body-2">{{ option.show }}</p>
+    </mat-option>
+  </mat-autocomplete>
+</mat-form-field>

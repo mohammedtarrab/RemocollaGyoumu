@@ -1,0 +1,11 @@
+import { NgModule } from '@angular/core';
+import { SharedModule } from 'src/app/shared/shared.module';
+import { <%= classify(name)%>RoutingModule } from './<%= dasherize(name)%>-routing.module';
+import { <%= classify(name)%>Component } from './components/<%= dasherize(name)%>.component';
+
+@NgModule({
+  declarations: [<%= classify(name)%>Component],
+  imports: [ SharedModule,  <%= classify(name)%>RoutingModule],
+  exports: [],
+})
+export class <%= classify(name)%>Module {}

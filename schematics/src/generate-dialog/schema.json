@@ -1,0 +1,41 @@
+{
+  "$schema": "http://json-schema.org/schema",
+  "$id": "Create-dialog",
+  "title": "Create new dialog",
+  "description": "Create new dialog based on template",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "The name to the new dialog",
+      "default": "Sami",
+      "x-prompt": "What's the name of the dialog?"
+    },
+    "module": {
+      "type": "string",
+      "description": "Module Name",
+      "enum": [
+        "Accounting Material",
+        "Accounts Management",
+        "Attendance Management",
+        "Calendar",
+        "Chat",
+        "Company Details Management",
+        "Dynamic Module Builder",
+        "Employee Contract Management",
+        "Employee Profile Management",
+        "Employee Work management",
+        "Overtime Management",
+        "Project Management",
+        "Salary Management",
+        "Users Management",
+        "Sales Management",
+        "Certificates Management",
+        "Customers Management",
+        "Vehicles Management"
+      ],
+      "x-prompt": "Choose Module:"
+    }
+  },
+  "required": []
+}

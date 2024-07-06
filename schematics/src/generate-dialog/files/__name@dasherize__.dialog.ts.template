@@ -1,0 +1,35 @@
+import { Component, Inject, OnInit } from '@angular/core';
+import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { FormBuilder, FormGroup } from '@angular/forms';
+
+@Component({
+  selector: '<%= dasherize(name)%>-dialog-user',
+  templateUrl: './<%= dasherize(name)%>.dialog.html',
+  styleUrls: ['./<%= dasherize(name)%>.dialog.scss'],
+})
+export class <%= classify(name)%>Dialog implements OnInit {
+  <%= camelize(name)%>FormGroup : FormGroup;
+  constructor(
+    @Inject(MAT_DIALOG_DATA) public data: any,
+    private dialogRef: MatDialogRef<<%= classify(name)%>Dialog>,
+    private fb : FormBuilder,
+  ) {}
+  ngOnInit(): void {
+    this.initFormGroup()
+    this.updateFormGroup()
+  }
+  private initFormGroup() {
+    this.<%= camelize(name)%>FormGroup = this.fb.group({
+
+    })
+  }
+  private updateFormGroup() {
+    this.<%= camelize(name)%>FormGroup.patchValue({...this.data})
+  }
+  cancel() {
+    this.dialogRef.close();
+  }
+  save(){
+    this.dialogRef.close(this.<%= camelize(name)%>FormGroup.value);
+  }
+}

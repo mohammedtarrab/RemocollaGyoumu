@@ -1,0 +1,110 @@
+<mat-card class="card-wrapper mb-1">
+  <button
+    mat-stroked-button
+    color="save"
+    class="card-heading-icon"
+    (click)="updateDetails()"
+    [disabled]="accountForm.invalid">
+    <mat-icon svgIcon="save"></mat-icon>
+  </button>
+  <button mat-stroked-button color="gray" class="card-heading-icon offset" (click)="editMode.emit(false)">
+    <mat-icon svgIcon="close"></mat-icon>
+  </button>
+  <mat-card-content *ngIf="account as d">
+    <div class="details-container" [formGroup]="accountForm">
+      <div class="column">
+        <div class="row-data">
+          <div class="key">{{ accessTranslation + '.bank-name' | translate }}</div>
+          <mat-form-field appearance="outline" class="w-50 value">
+            <mat-label> {{ accessTranslation + '.bank-name' | translate }} </mat-label>
+            <input matInput autocomplete="off" formControlName="bankName" />
+            <mat-error><app-error-viewer [control]="accountForm?.get('bankName')"></app-error-viewer></mat-error>
+          </mat-form-field>
+        </div>
+        <div class="row-data">
+          <div class="key">{{ accessTranslation + '.branch-name' | translate }}</div>
+          <mat-form-field appearance="outline" class="w-50 value">
+            <mat-label> {{ accessTranslation + '.branch-name' | translate }} </mat-label>
+            <input matInput autocomplete="off" formControlName="branchName" />
+            <mat-error><app-error-viewer [control]="accountForm?.get('branchName')"></app-error-viewer></mat-error>
+          </mat-form-field>
+        </div>
+        <div class="row-data">
+          <div class="key">{{ accessTranslation + '.person-in-charge' | translate }}</div>
+          <mat-form-field appearance="outline" class="w-50 value">
+            <mat-label>{{ accessTranslation + '.person-in-charge' | translate }}</mat-label>
+            <mat-select matNativeControl formControlName="personInCharge" panelClass="dropDown-overlay">
+              <mat-option *ngFor="let person of accountDetails.employees" [value]="person.id">
+                {{ person | nameJapan }}
+              </mat-option>
+            </mat-select>
+            <mat-error><app-error-viewer [control]="accountForm?.get('personInCharge')"></app-error-viewer></mat-error>
+          </mat-form-field>
+        </div>
+        <div class="row-data">
+          <div class="key">{{ accessTranslation + '.categories' | translate }}</div>
+          <mat-form-field appearance="outline" class="w-50 value">
+            <mat-label>{{ accessTranslation + '.categories' | translate }}</mat-label>
+            <mat-select matNativeControl formControlName="categories" panelClass="dropDown-overlay" multiple>
+              <mat-option
+                #matOption
+                *ngFor="let category of accountDetails.categories"
+                [disabled]="category.isUsed"
+                [title]="accessTranslation + '.used-in-transactions' | translate"
+                [value]="category.id">
+                {{ category.name }}
+              </mat-option>
+            </mat-select>
+            <mat-error><app-error-viewer [control]="accountForm?.get('categories')"></app-error-viewer></mat-error>
+          </mat-form-field>
+        </div>
+        <div class="row-data">
+          <div class="key">{{ accessTranslation + '.summary' | translate }}</div>
+          <mat-form-field appearance="outline" class="w-50 value">
+            <mat-label> {{ accessTranslation + '.summary' | translate }} </mat-label>
+            <input matInput autocomplete="off" formControlName="summary" />
+            <mat-error><app-error-viewer [control]="accountForm?.get('summary')"></app-error-viewer></mat-error>
+          </mat-form-field>
+        </div>
+      </div>
+      <div class="column">
+        <div class="row-data">
+          <div class="key">{{ accessTranslation + '.account-name' | translate }}</div>
+          <mat-form-field appearance="outline" class="w-50 value">
+            <mat-label> {{ accessTranslation + '.account-name' | translate }} </mat-label>
+            <input matInput autocomplete="off" formControlName="accountName" />
+            <mat-error><app-error-viewer [control]="accountForm?.get('accountName')"></app-error-viewer></mat-error>
+          </mat-form-field>
+        </div>
+        <div class="row-data">
+          <div class="key">{{ accessTranslation + '.account-type' | translate }}</div>
+          <mat-form-field appearance="outline" class="w-50 value">
+            <mat-label>{{ accessTranslation + '.account-type' | translate }}</mat-label>
+            <mat-select matNativeControl formControlName="accountType" panelClass="dropDown-overlay">
+              <mat-option *ngFor="let t of accountDetails.accountTypes" [value]="t.id">
+                {{ t.type }}
+              </mat-option>
+            </mat-select>
+            <mat-error><app-error-viewer [control]="accountForm?.get('accountType')"></app-error-viewer></mat-error>
+          </mat-form-field>
+        </div>
+        <div class="row-data">
+          <div class="key">{{ accessTranslation + '.account-number' | translate }}</div>
+          <mat-form-field appearance="outline" class="w-50 value">
+            <mat-label> {{ accessTranslation + '.account-number' | translate }} </mat-label>
+            <input matInput autocomplete="off" formControlName="accountNumber" />
+            <mat-error><app-error-viewer [control]="accountForm?.get('accountNumber')"></app-error-viewer></mat-error>
+          </mat-form-field>
+        </div>
+        <div class="row-data">
+          <div class="key">{{ accessTranslation + '.use' | translate }}</div>
+          <mat-form-field appearance="outline" class="w-50 value">
+            <mat-label> {{ accessTranslation + '.use' | translate }} </mat-label>
+            <input matInput autocomplete="off" formControlName="use" />
+            <mat-error><app-error-viewer [control]="accountForm?.get('use')"></app-error-viewer></mat-error>
+          </mat-form-field>
+        </div>
+      </div>
+    </div>
+  </mat-card-content>
+</mat-card>

@@ -1,0 +1,132 @@
+@import '../../fill-in-contract/fill-in-contract-page2/fill-in-contract-page2.component.scss';
+
+.arrow-right-btn {
+  all: initial;
+  margin-top: 0.6rem;
+  cursor: pointer;
+}
+.right-side-page{
+  display: flex;
+  flex-direction: column;
+  grid-column: 11;
+ // row-gap: 0.5rem;
+}
+.header {
+  h4:first-child {
+    display: flex;
+    align-items: center;
+    column-gap: 0.5rem;
+  }
+
+  .buttons {
+    grid-column: 10 / span 1;
+    justify-self: flex-end;
+    margin-right: 1rem;
+    grid-row: 1 / span 1;
+  }
+
+  .status {
+    grid-column: 11 / 13;
+    display: flex;
+    align-items: center;
+    column-gap: 1rem;
+
+    mat-form-field {
+      max-width: 9rem;
+    }
+  }
+}
+
+.page {
+  grid-column: 6 / 8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  column-gap: 1rem;
+}
+
+.note-form-wrapper {
+  p.mat-body-1 {
+    border-bottom: none !important;
+    max-width: 900px;
+    color: var(--headColor) !important;
+    line-height: 1.7;
+  }
+}
+
+.mat-display-1 {
+  font-size: 16px !important;
+  color: var(--headColor) !important;
+}
+
+@media print {
+  ::ng-deep {
+    mat-drawer {
+      visibility: hidden !important;
+      display: none !important;
+    }
+    .mat-body-1 {
+      font-size: 1rem !important;
+    }
+    .mat-display-1 {
+      font-size: 0.875rem !important;
+    }
+    body {
+      visibility: hidden;
+    }
+
+    .print {
+      visibility: visible;
+      display: block !important;
+
+      // page-break-after: always;
+      .grid-body {
+        padding: 0 !important;
+        &:last-child {
+          page-break-after: avoid !important;
+        }
+      }
+
+      position: absolute;
+      // flex-direction: column;
+      // height: max-content;
+      // position: relative;
+      // width: 100%;
+      // overflow: visible !important;
+
+      .grid-header {
+        position: absolute;
+      }
+      .grid-last-level {
+        .mat-display-1 {
+          margin-left: 50px !important;
+        }
+      }
+
+      .grid-second-level {
+        > .mat-display-1 {
+          margin-left: 53px !important;
+        }
+      }
+
+      .grid-body {
+        margin: 50px 0 0 20px;
+      }
+    }
+  }
+
+  .arrow-right-btn {
+    display: none !important;
+  }
+}
+.active {
+  color: #1d8bc2;
+}
+
+.draft {
+  color: #c5a644;
+}
+
+.rescinded {
+  color: #ff6b6b;
+}

@@ -1,0 +1,19 @@
+.mat-display-1 {
+  font-size: 18px;
+  color: var(--text-color);
+  line-height: 3;
+}
+.mat-typography {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  line-height: 2;
+  overflow: hidden;
+  p {
+    text-align: center;
+    color: var(--text-color);
+    margin: 0 !important;
+  }
+}

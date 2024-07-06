@@ -1,0 +1,72 @@
+<app-custom-dialog
+  [headerTemplate]="headerTemplate"
+  [messageTemplate]="messageTemplate"
+  [footerTemplate]="footerTemplate"
+  [hideClose]="data?.keepShowing"
+  [hideCloseIcon]="data?.keepShowing"></app-custom-dialog>
+<ng-template #headerTemplate>
+  <div class="mat-typography d-flex" style="padding: 16px 0">
+    <h5 class="mat-display-1">
+      {{ data.name ? (accessTranslation + '.' + data.name | translate) : (accessTranslation + '.title' | translate) }}
+    </h5>
+    <span style="color: initial" class="ml-1" *ngIf="data.weekRange?.start">
+      {{ (data.weekRange?.start | dateTranslate) + ' ~ ' + (data.weekRange?.end | dateTranslate) }}
+    </span>
+  </div>
+</ng-template>
+<ng-template #messageTemplate>
+  <div class="table-container">
+    <p class="text-center">
+      {{ data?.keepShowing ? (accessTranslation + '.import-instruction' | translate) : message }}
+    </p>
+    <table *ngIf="excelErrors">
+      <thead>
+        <th>{{ accessTranslation + '.row' | translate }}</th>
+        <th>{{ accessTranslation + '.attribute' | translate }}</th>
+        <th>{{ accessTranslation + '.errors' | translate }}</th>
+      </thead>
+      <tbody>
+        <tr *ngFor="let excelError of excelErrors">
+          <td>{{ +excelError.row }}</td>
+          <td>{{ excelError.attribute }}</td>
+          <td>
+            <ul *ngFor="let error of excelError.errors">
+              <li>{{ error }}</li>
+            </ul>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <table *ngIf="m4InstructionErrors">
+      <thead>
+        <th>{{ accessTranslation + '.employee_name' | translate }}</th>
+        <th>{{ accessTranslation + '.department' | translate }}</th>
+      </thead>
+      <tbody>
+        <tr *ngFor="let error of m4InstructionErrors">
+          <td>
+            <div class="d-flex align-center">
+              <img [src]="error?.image" width="35" height="35" class="br-50 mr-1" /><span>{{ error | nameJapan }}</span>
+            </div>
+          </td>
+          <td>{{ error.dueDepartment?.name || '-' }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</ng-template>
+<ng-template #footerTemplate>
+  <div class="w-100" *ngIf="data?.keepShowing">
+    <span class="warning-assign-mgs">
+      {{ accessTranslation + '.hide-dialog' | translate }}
+    </span>
+    <div class="footer-dialog-errors">
+      <button mat-stroked-button color="accent" (click)="closeDialog()">
+        {{ 'close' | translate }}
+      </button>
+      <button mat-stroked-button color="primary" class="bg-white" (click)="clearDialogContent()">
+        {{ 'buttons.clear' | translate }}
+      </button>
+    </div>
+  </div>
+</ng-template>

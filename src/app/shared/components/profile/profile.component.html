@@ -1,0 +1,33 @@
+<div class="profile-user">
+  <button mat-icon-button (click)="openProfile()">
+    <mat-icon *ngIf="!profile?.image" svgIcon="admin_icon" class="profile-icon-sm"></mat-icon>
+    <img *ngIf="profile?.image" class="user-img small" [src]="profile?.image" />
+  </button>
+  <ng-template #profileDialog>
+    <div class="profile-container">
+      <mat-icon *ngIf="!profile?.image" svgIcon="admin_icon" class="profile-icon"></mat-icon>
+      <img *ngIf="profile?.image" class="user-img" [src]="profile?.image" />
+      <h4 class="kanji text-center">{{ profile | nameJapan }}</h4>
+      <p class="katakana text-center">{{ profile?.nameFamilyKatakana + ' ' + profile?.nameKatakana }}</p>
+      <div class="mat-body-2">{{ profile?.email }}</div>
+      <mat-form-field appearance="outline">
+        <mat-label> {{ 'language' | translate }}</mat-label>
+        <mat-select #language (selectionChange)="changeLanguage(language.value)" [(value)]="selectedLang">
+          <mat-option value="en"> English</mat-option>
+          <mat-option value="jp"> 日本語 </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <!-- We comment that here to make the change of password just from one place. -->
+
+      <a class="mat-body-2" style="text-decoration: underline; cursor: pointer" (click)="openChangePassword()">
+        {{ 'changePassword' | translate }}
+      </a>
+      <footer class="userFooter">
+        <button mat-icon-button (click)="logout()" *ngIf="showLogout">
+          <mat-icon svgIcon="logout"></mat-icon>
+        </button>
+      </footer>
+    </div>
+  </ng-template>
+</div>

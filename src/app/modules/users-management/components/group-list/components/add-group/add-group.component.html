@@ -1,0 +1,48 @@
+<mat-stepper [linear]="true" class="stepper" #stepper>
+  <mat-step [stepControl]="formGroup">
+    <form class="stepper-form-cont">
+      <ng-template matStepLabel>{{ accessTranslation + '.add-details' | translate }}</ng-template>
+      <app-first-group-stepper [firstFormGroup]="formGroup"></app-first-group-stepper>
+      <div class="stepper-actions">
+        <button mat-stroked-button color="accent" matStepperPrevious (click)="cancel()" type="button">
+          {{ accessTranslation + '.cancel' | translate }}
+        </button>
+        <button
+          mat-stroked-button
+          matStepperNext
+          type="button"
+          [style.cursor]="formGroup.invalid ? 'not-allowed' : 'pointer'"
+          [color]="formGroup.invalid ? 'accent' : 'primary'"
+          [disabled]="formGroup.invalid">
+          {{ 'buttons.next' | translate }}
+        </button>
+      </div>
+    </form>
+  </mat-step>
+  <mat-step>
+    <form class="stepper-form-cont">
+      <ng-template matStepLabel>{{ accessTranslation + '.add-users' | translate }}</ng-template>
+      <app-second-group-stepper [secondFormGroup]="formGroup"></app-second-group-stepper>
+      <div class="stepper-actions">
+        <button mat-stroked-button color="accent" matStepperPrevious type="button" (click)="onBack()">
+          {{ accessTranslation + '.back' | translate }}
+        </button>
+        <button mat-stroked-button color="primary" matStepperNext type="button">
+          {{ accessTranslation + '.next' | translate }}
+        </button>
+      </div>
+    </form>
+  </mat-step>
+  <mat-step>
+    <ng-template matStepLabel>{{ accessTranslation + '.overview' | translate }}</ng-template>
+    <app-third-group-stepper [thirdFormGroup]="formGroup"></app-third-group-stepper>
+    <div class="stepper-actions">
+      <button mat-stroked-button color="accent" matStepperPrevious >
+        {{ accessTranslation + '.back' | translate }}
+      </button>
+      <button mat-stroked-button color="primary" (click)="onSave()">
+        {{ accessTranslation + '.save' | translate }}
+      </button>
+    </div>
+  </mat-step>
+</mat-stepper>

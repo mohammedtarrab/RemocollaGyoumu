@@ -1,0 +1,22 @@
+<mat-form-field class="example-chip-list" appearance="outline">
+  <mat-label>{{ accessTranslation + '.business-keywords' | translate }}</mat-label>
+  <mat-chip-list #chipList [formControl]="formC">
+    <mat-chip *ngFor="let businessKeyword of getFormArrayControls(); let i = index">
+      {{ businessKeyword.value.name }}
+      <button matChipRemove (click)="deleteKeyword(i, businessKeyword.value.id)">
+        <mat-icon>cancel</mat-icon>
+      </button>
+    </mat-chip>
+    <input
+      autocomplete="off"
+      [matTooltip]="'tooltip.enter-business-keywords' | translate"
+      [formControl]="bDControl"
+      [placeholder]="accessTranslation + '.new-business-keyword' | translate"
+      [matChipInputFor]="chipList"
+      [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
+      (matChipInputTokenEnd)="add($event)" />
+  </mat-chip-list>
+</mat-form-field>
+<span *ngIf="bDControl.invalid" class="error-msg">
+  {{ 'input-validation.password-max-invalid' | translate: { maxLength: 50 } }}
+</span>

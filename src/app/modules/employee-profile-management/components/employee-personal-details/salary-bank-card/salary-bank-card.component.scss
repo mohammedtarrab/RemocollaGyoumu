@@ -1,0 +1,47 @@
+.salary-container {
+
+  display: flex;
+  position: relative;
+  min-height: 120px;
+  max-height: 200px;
+  flex-direction: column;
+  row-gap: 2em;
+  overflow: auto;
+}
+
+.salary-bank ::ng-deep {
+  .mat-form-field-infix {
+    width: auto !important;
+  }
+}
+
+.salary-bank {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  column-gap: 2em;
+  position: relative;
+
+  div {
+    font-weight: 700;
+    color: var(--m4Head);
+    display: flex;
+    height: max-content;
+
+  }
+
+  P {
+    color: var(--headColor);
+  }
+}
+
+.cancel-icon {
+  right: 74px;
+  bottom: 14px;
+  position: absolute;
+}
+
+.edit-icon {
+  right: 12px;
+  bottom: 0px;
+  position: absolute;
+}

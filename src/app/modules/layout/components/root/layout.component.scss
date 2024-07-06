@@ -1,0 +1,31 @@
+.inside-padding {
+  padding: 0.25rem 0.5rem;
+  display: flex;
+  flex-direction: column;
+
+  .fixedBlock {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    z-index: 10;
+  }
+
+  .main {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background-color: #f2f3f2;
+    border-radius: 8px 8px 0 0;
+    box-sizing: border-box;
+    padding: 10px;
+    width: 100%;
+    overflow: auto;
+  }
+}
+
+.inside-padding ::ng-deep {
+  .mat-drawer-content {
+    display: flex !important;
+    flex-direction: column;
+  }
+}

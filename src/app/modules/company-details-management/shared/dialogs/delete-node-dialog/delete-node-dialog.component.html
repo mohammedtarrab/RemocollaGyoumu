@@ -1,0 +1,23 @@
+<app-custom-dialog
+  [headerTemplate]="headerTemplate"
+  [messageTemplate]="messageTemplate"
+  [footerTemplate]="footerTemplate"
+  [hideClose]="true"></app-custom-dialog>
+
+<div class="mat-typography">
+  <ng-template #headerTemplate>
+    <div>
+      <h4>{{ accessTranslation + '.delete' | translate }} {{ data?.name }}</h4>
+    </div>
+  </ng-template>
+
+  <ng-template #messageTemplate>
+    <div>
+      <p>{{ accessTranslation + '.message' | translate }} ?</p>
+    </div>
+  </ng-template>
+  <ng-template #footerTemplate>
+    <button mat-stroked-button color="accent" (click)="closeDialog()">{{ 'buttons.cancel' | translate }}</button>
+    <button mat-stroked-button color="delete" (click)="onDelete()">{{ 'buttons.delete' | translate }}</button>
+  </ng-template>
+</div>

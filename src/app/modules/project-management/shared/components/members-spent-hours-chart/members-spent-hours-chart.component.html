@@ -1,0 +1,30 @@
+<div class="title" style="display: flex; justify-content: space-between; align-items: center">
+  <span>
+    {{ accessTranslation + '.members-spent-hours' | translate }}
+  </span>
+  <span style="display: flex; align-items: center; column-gap: 0.45rem">
+    <span style="font-weight: 500">
+      {{ accessTranslation + '.total-hours' | translate }}
+    </span>
+    <span style="color: #81dfce; font-weight: 500"> {{ totalHours + ('shared.hour-sign' | translate) }} </span>
+  </span>
+</div>
+<div style="position: relative">
+  <span class="total-members" *ngIf="!allHaveZeroSpentHours">
+    <span>{{ this.projectMembersChartDetails?.length }}</span>
+    <br />
+    <span>{{ accessTranslation + '.members' | translate }}</span>
+  </span>
+  <canvas *ngIf="!allHaveZeroSpentHours" class="members" #membersChartElement></canvas>
+</div>
+<div class="wt-table" *ngIf="!allHaveZeroSpentHours">
+  <div class="wt-row" *ngFor="let label of labels">
+    <span class="label-color" [style.--color]="label.color"></span>
+    <span class="label-text br" style="max-width: 60%">
+      {{ label?.title }}
+    </span>
+  </div>
+</div>
+<div class="members" *ngIf="allHaveZeroSpentHours">
+  {{ accessTranslation + '.no-entries-yet' | translate }}
+</div>

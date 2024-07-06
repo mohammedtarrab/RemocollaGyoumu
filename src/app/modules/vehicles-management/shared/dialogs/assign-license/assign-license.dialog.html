@@ -1,0 +1,67 @@
+<app-custom-dialog
+  [headerTemplate]="headerTemplate"
+  [messageTemplate]="section"
+  [footerTemplate]="footerTemplate"
+  [hideClose]="true"></app-custom-dialog>
+
+<ng-template #headerTemplate>
+  <p class="mat-display-1" *ngIf="!data.editMode">{{data.accessTranslation + '.assign-license' | translate}}</p>
+  <p class="mat-display-1" *ngIf="data.editMode">{{data.accessTranslation + '.edit-assigned-license' | translate}}</p>
+</ng-template>
+<ng-template #section>
+  <div class="mat-typography" [formGroup]="assignLicenseFormGroup">
+    <mat-form-field appearance="outline" *ngIf="!data.editMode">
+      <mat-label> {{ data.accessTranslation + '.driver' | translate }} </mat-label>
+      <input
+        type="text"
+        matInput
+        autocomplete="off"
+        type="text"
+        formControlName="driver"
+        [matTooltip]=" ('tooltip.enter-driver-name' |translate) " />
+      <mat-error><app-error-viewer [control]="assignLicenseFormGroup.get('driver')"></app-error-viewer></mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label> {{ data.accessTranslation + '.license-number' | translate }} </mat-label>
+      <input
+        type="text"
+        matInput
+        autocomplete="off"
+        type="text"
+        formControlName="licenseNumber"
+        [matTooltip]="'tooltip.enter-license-number' | translate" />
+      <mat-error
+        ><app-error-viewer [control]="assignLicenseFormGroup.get('licenseNumber')"></app-error-viewer
+      ></mat-error>
+    </mat-form-field>
+    <app-date-picker
+      [matTooltip]="'tooltip.set-expiration-date' | translate"
+      [name]="data.accessTranslation + '.drivers-license' | translate"
+      [control]="assignLicenseFormGroup.get('driversLicense')"></app-date-picker>
+    <mat-form-field appearance="outline">
+      <mat-label> {{ data.accessTranslation + '.license-class' | translate }} </mat-label>
+      <mat-select formControlName="licenseClass" [matTooltip]="'tooltip.choose-license-class'|translate">
+        <mat-option *ngFor="let licenseClass  of licenseClassValues" [value]="licenseClass.value">
+          {{licenseClass.key}}
+        </mat-option>
+      </mat-select>
+      <mat-error
+        ><app-error-viewer [control]="assignLicenseFormGroup.get('licenseClass')"></app-error-viewer
+      ></mat-error>
+    </mat-form-field>
+  </div>
+</ng-template>
+<ng-template #footerTemplate>
+  <button mat-stroked-button color="accent" class="bg-white" (click)="cancel()">
+    {{ 'buttons.cancel' | translate }}
+  </button>
+  <button
+    mat-stroked-button
+    color="primary"
+    class="bg-white"
+    (click)="save()"
+    [disabled]="assignLicenseFormGroup.invalid">
+    {{ 'buttons.save' | translate }}
+  </button>
+</ng-template>

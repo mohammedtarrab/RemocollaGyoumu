@@ -1,0 +1,66 @@
+<app-custom-dialog
+  [headerTemplate]="headerTemplate"
+  [messageTemplate]="section"
+  [footerTemplate]="footerTemplate"
+  [hideClose]="true"></app-custom-dialog>
+
+<ng-template #headerTemplate>
+  <p class="mat-display-1">{{accessTranslation + '.event-details' | translate}}</p>
+</ng-template>
+<ng-template #section>
+  <div class="mat-typography">
+    <div class="wr">
+      <div class="vr-wrapper">
+        <div class="hr-wrapper">
+          <h6>{{accessTranslation + '.event-title' | translate}}</h6>
+          <span class="values br">{{data.title}}</span>
+        </div>
+
+        <div class="hr-wrapper">
+          <h6>{{accessTranslation + '.event-date' | translate}}</h6>
+          <span class="values br">
+            <span> {{ getDate(data.startDate)| dateTranslate:translate.currentLang }} </span>
+            <span *ngIf="data.allDay ? data.startDate <  data.endDate : false">-</span>
+            <span *ngIf="!data.allDay">:</span>
+            <span *ngIf="data.startDate <  data.endDate">
+              {{ getDate(data.endDate)| dateTranslate:translate.currentLang }}
+            </span>
+            <span *ngIf="!data.allDay">
+              {{data.startDate.getHours().toString().padStart(2, '0') + ':' +
+              data.startDate.getMinutes().toString().padStart(2, '0')}} ~
+              {{data.endDate.getHours().toString().padStart(2, '0') + ':' +
+              data.endDate.getMinutes().toString().padStart(2, '0')}}
+            </span>
+          </span>
+        </div>
+        <div class="hr-wrapper">
+          <h6>{{accessTranslation + '.repeat' | translate}}</h6>
+          <span class="values br">{{accessTranslation + repeatType | translate}}</span>
+        </div>
+        <div class="hr-wrapper">
+          <h6>{{accessTranslation + '.title' | translate}}</h6>
+          <span class="values br image-wr">
+            <img [src]="data?.calendar?.image" class="image" />
+            {{data.calendar.summary}}</span
+          >
+        </div>
+        <div class="hr-wrapper" *ngIf="!data.access">
+          <p class="error-msg">{{accessTranslation + '.unable-to-edit-or-delete-others-events' |translate}}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</ng-template>
+<ng-template #footerTemplate>
+  <button
+    mat-stroked-button
+    [color]="!data.access ? 'accent':'delete'"
+    class="bg-white"
+    (click)="delete()"
+    [disabled]="!data.access">
+    {{ 'buttons.delete' | translate }}
+  </button>
+  <button mat-stroked-button class="edit-btn" (click)="edit()" [disabled]="!data.access">
+    {{ 'buttons.edit' | translate }}
+  </button>
+</ng-template>

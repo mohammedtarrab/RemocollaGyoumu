@@ -1,0 +1,41 @@
+{
+  "$schema": "http://json-schema.org/schema",
+  "$id": "create-ag-grid-header-cell",
+  "title": "Create new ag grid header cell",
+  "description": "Creates Ag Grid header cell",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "The name of the header cell",
+      "default": "headerCell",
+      "x-prompt": "What's the name of the header cell?"
+    },
+    "module": {
+      "type": "string",
+      "description": "Module Name",
+      "enum": [
+        "Accounting Material",
+        "Accounts Management",
+        "Attendance Management",
+        "Calendar",
+        "Chat",
+        "Company Details Management",
+        "Dynamic Module Builder",
+        "Employee Contract Management",
+        "Employee Profile Management",
+        "Employee Work management",
+        "Overtime Management",
+        "Project Management",
+        "Salary Management",
+        "Users Management",
+        "Customers Management",
+        "Sales Management",
+        "Certificates Management",
+        "Vehicles Management"
+      ],
+      "x-prompt": "Choose Module:"
+    }
+  },
+  "required": []
+}

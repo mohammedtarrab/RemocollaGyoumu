@@ -1,0 +1,41 @@
+<div class="date-handle">
+  <div *ngIf="dateForm" [formGroup]="dateForm" style="text-align: justify">
+    <mat-form-field appearance="outline" class="first-form" [ngStyle]="{ width: !dayOn ? '60%' : '45%' }">
+      <mat-label>{{ 'date-picker.year' | translate }}</mat-label>
+      <mat-select formControlName="year" md-container-class="mySelect" panelClass="dropDown-overlay">
+        <!-- <mat-option [value]="">{{ 'date-picker.none' | translate }}</mat-option> -->
+        <mat-option *ngFor="let year of years" [value]="year">{{ year }} {{ 'years.' + year | translate }}</mat-option>
+      </mat-select>
+      <mat-error *ngIf="!monthOn"><app-error-viewer [control]="getControl('year')"></app-error-viewer></mat-error>
+    </mat-form-field>
+    <mat-form-field
+      appearance="outline"
+      [ngStyle]="{ width: !dayOn ? '35%' : '25%' }"
+      class="second-form"
+      *ngIf="monthOn">
+      <mat-label>{{ 'date-picker.month' | translate }}</mat-label>
+      <mat-select formControlName="month" md-container-class="mySelect" panelClass="dropDown-overlay">
+        <!-- <mat-option [value]="">{{ 'date-picker.none' | translate }}</mat-option> -->
+        <mat-option *ngFor="let month of months" [value]="month"
+          >{{ month }} {{ 'date-picker.month-in-select' | translate }}</mat-option
+        >
+      </mat-select>
+      <!-- <mat-error><app-error-viewer [control]="getControl('month')"></app-error-viewer></mat-error> -->
+    </mat-form-field>
+    <mat-form-field appearance="outline" style="width: 25%" *ngIf="dayOn" class="third-form">
+      <mat-label>{{ 'date-picker.day' | translate }}</mat-label>
+      <mat-select formControlName="day" md-container-class="mySelect" panelClass="dropDown-overlay">
+        <!-- <mat-option [value]="">{{ 'date-picker.none' | translate }}</mat-option> -->
+        <mat-option *ngFor="let day of days" [value]="day"
+          >{{ day }} {{ 'date-picker.day-in-select' | translate }}</mat-option
+        >
+      </mat-select>
+    </mat-form-field>
+  </div>
+  <mat-error class="error-message" *ngIf="dateForm.touched && dateForm.invalid && !checkRequired() && monthOn"
+    ><app-error-viewer [control]="dateForm"></app-error-viewer
+  ></mat-error>
+  <mat-error class="error-message" *ngIf="dateForm.touched && checkRequired() && getFirstRequired()?.touched && monthOn"
+    ><app-error-viewer [control]="getFirstRequired()"></app-error-viewer
+  ></mat-error>
+</div>

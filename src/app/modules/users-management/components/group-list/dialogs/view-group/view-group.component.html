@@ -1,0 +1,55 @@
+<app-custom-dialog
+  [headerTemplate]="headerTemplate"
+  [sectionTemplate]="[user_details, groupList, group_details]"
+  [footerTemplate]="footerTemplate">
+</app-custom-dialog>
+
+<ng-template #headerTemplate>
+  <div class="mat-typography" style="padding: 16px 0">
+    <h5 class="mat-display-1">
+      <div class="color" [style.--color]="dialogData?.color"></div>
+      {{ dialogData?.name }}
+    </h5>
+  </div>
+</ng-template>
+
+<ng-template #group_details>
+  <div class="description-group">
+    <div class="mat-display-1 key">{{ accessTranslation + '.description' | translate }}</div>
+    <div class="value body-1 br">
+      {{ dialogData?.description }}
+    </div>
+  </div>
+</ng-template>
+<ng-template #user_details>
+  <div class="header-table-list mat-display-1">
+    <div class="header-icon">
+      <mat-icon svgIcon="users_list"></mat-icon>{{ accessTranslation + '.add-group-three.users' | translate }}
+    </div>
+    <p>{{ dialogData?.activeUsers }}</p>
+  </div>
+  <um-users-table [data]="dialogData?.users" [skipInactive]="true"></um-users-table>
+</ng-template>
+
+<ng-template #groupList>
+  <div class="group-roles">
+    <div class="mat-display-1 role first">{{ accessTranslation + '.group-roles' | translate }}</div>
+    <div class="second">
+      <div *ngFor="let role of dialogData?.roles; let i = index" class="body-1 role-border">
+        {{ i == dialogData?.roles?.length - 1 ? role.title : role.title + '-' }}
+      </div>
+    </div>
+  </div>
+</ng-template>
+
+<ng-template #footerTemplate>
+  <button
+    class="footer-btn"
+    mat-stroked-button
+    color="accent"
+    [style.opacity]="dialogData?.frozen ? '0.5' : '1'"
+    (click)="onEditGroup()"
+    [matTooltip]="dialogData?.frozen ? (accessTranslation + '.edit-inactive-group-msg' | translate) : ''">
+    {{ accessTranslation + '.edit' | translate }}
+  </button>
+</ng-template>

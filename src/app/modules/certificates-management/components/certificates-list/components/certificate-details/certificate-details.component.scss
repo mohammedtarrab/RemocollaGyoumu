@@ -1,0 +1,127 @@
+.flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.header,
+.headline,
+.actions {
+  @extend .flex;
+}
+.headline {
+  column-gap: 0.5rem;
+  h4 {
+    font-size: 24px;
+    color: var(--accentColor);
+    letter-spacing: 2.4px;
+  }
+}
+
+:host {
+  .bg-white {
+    border-radius: var(--borderRadius);
+  }
+  display: flex;
+  flex-direction: column;
+  row-gap: 1.5rem;
+  * {
+    margin: 0;
+    padding: 0;
+  }
+  background-color: transparent;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+}
+.grid-wrapper {
+  display: flex;
+  flex-direction: column;
+  row-gap: 0.5rem;
+  .grid-keys,
+  .grid-values {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+  }
+  .grid-keys span {
+    color: var(--m4Head);
+    font-size: 1.25rem;
+    letter-spacing: 2px;
+    font-weight: 600;
+  }
+  .grid-values span {
+    color: var(--accentColor);
+    font-size: 1rem;
+    letter-spacing: 0;
+    font-weight: 500;
+  }
+}
+.body {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  // row-gap: 1rem;
+  padding: 0 2rem;
+}
+
+.notes {
+  display: flex;
+  align-items: flex-start;
+  column-gap: 1.5rem;
+  > div {
+    span:first-child {
+      color: var(--m4Head);
+      font-size: 1.25rem;
+      letter-spacing: 2px;
+      font-weight: 600;
+      min-width: 60px;
+    }
+    span:last-child {
+      color: var(--accentColor);
+      font-size: 1rem;
+      letter-spacing: 0;
+      font-weight: 500;
+    }
+  }
+}
+.body {
+  > * {
+    border-bottom: solid #23c0a318 2px;
+    padding: 1.5rem 0;
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+}
+
+.assign-btn {
+  padding: 0 0.4rem;
+}
+.btn-wr {
+  border-bottom: none !important;
+  padding-bottom: 0 !important;
+  padding-top: 0 !important;
+}
+.list-grid {
+  padding: 0 !important;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+}
+
+.notes > div {
+  display: flex;
+  align-items: flex-start;
+  column-gap: 2rem;
+  > span:first-child {
+    line-height: 1;
+  }
+}
+.notes > mat-form-field {
+  width: 100%;
+}
+.btn-wr {
+  display: flex;
+  justify-content: flex-start;
+}

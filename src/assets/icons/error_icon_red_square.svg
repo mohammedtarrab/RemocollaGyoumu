@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 46 46">
+  <defs>
+    <style>
+      .up-2, .eow-2 {
+        fill: #fff;
+      }
+
+      .up-2, .ure-3 {
+        stroke: #ee5947;
+        stroke-linejoin: round;
+      }
+
+      .tre-4, .ure-3 {
+        fill: #fde6e2;
+      }
+
+      .gfd-5 {
+        fill: #ee5947;
+      }
+    </style>
+  </defs>
+  <g id="Group_10182" data-name="Group 10182">
+    <g id="Button">
+      <rect class="eow-2" width="46" height="46" rx="8" ry="8"/>
+      <rect class="up-2" x=".5" y=".5" width="45" height="45" rx="7.5" ry="7.5"/>
+    </g>
+    <g id="Button-2">
+      <rect class="tre-4" width="46" height="46" rx="8" ry="8"/>
+      <rect class="ure-3" x=".5" y=".5" width="45" height="45" rx="7.5" ry="7.5"/>
+    </g>
+    <path id="Icon_material-error-outline" data-name="Icon material-error-outline" class="gfd-5" d="m21.5,27.5h3v3h-3v-3Zm0-12h3v9h-3v-9Zm1.49-7.5c-8.28,0-14.99,6.73-14.98,15.01,0,8.28,6.73,14.99,15.01,14.98,8.28,0,14.98-6.72,14.99-15,0-8.28-6.71-15-14.99-15,0,0-.02,0-.03,0Zm.01,27c-6.63,0-12-5.37-12-12s5.37-12,12-12,12,5.37,12,12-5.37,12-12,12Z"/>
+  </g>
+</svg>

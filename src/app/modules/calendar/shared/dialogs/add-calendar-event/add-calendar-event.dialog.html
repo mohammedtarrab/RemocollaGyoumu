@@ -1,0 +1,106 @@
+<app-custom-dialog
+  [headerTemplate]="headerTemplate"
+  [messageTemplate]="section"
+  [footerTemplate]="footerTemplate"
+  [hideClose]="true"></app-custom-dialog>
+
+<ng-template #headerTemplate>
+  <p class="mat-display-1">{{accessTranslation + '.add-event' | translate}}</p>
+</ng-template>
+<ng-template #section>
+  <div class="mat-typography wrapper" [formGroup]="addCalendarEventFormGroup">
+    <div>
+      <mat-form-field appearance="outline">
+        <mat-label> {{accessTranslation + '.event-title' | translate}} </mat-label>
+        <input type="text" matInput formControlName="summary" autocomplete="off" />
+        <mat-error>
+          <app-error-viewer [control]="getControl('summary')"> </app-error-viewer>
+        </mat-error>
+      </mat-form-field>
+    </div>
+    <div>
+      <div class="date-selector">
+        <app-date-picker
+          [control]="getControl('startDate')"
+          name="{{accessTranslation+ '.start-date' | translate}}"></app-date-picker>
+      </div>
+      <div class="time-selector" *ngIf="!addCalendarEventFormGroup?.get('allDay').value">
+        <app-time-picker-drop
+          class="time-picker"
+          [min]="0"
+          [max]="23.5"
+          [slot]="0.25"
+          [fieldName]="accessTranslation + '.start-time'"
+          [valueControl]="getControl('startTime')"></app-time-picker-drop>
+        <app-time-picker-drop
+          class="time-picker"
+          [min]="0"
+          [max]="23.75"
+          [slot]="0.25"
+          [fieldName]="accessTranslation + '.end-time'"
+          [valueControl]="getControl('endTime')"></app-time-picker-drop>
+      </div>
+      <div class="date-selector" *ngIf="addCalendarEventFormGroup?.get('allDay').value">
+        <app-date-picker
+          [control]="getControl('endDate')"
+          name="{{accessTranslation+ '.end-date' | translate}}"></app-date-picker>
+      </div>
+    </div>
+
+    <p
+      class="error-msg"
+      *ngIf="getControl('allDay').value ? getControl('startDate').value > getControl('endDate').value  : (isNull(getControl('startTime')) || isNull(getControl('endTime').value)) ? false: getControl('startTime').value >= getControl('endTime').value">
+      {{accessTranslation + '.event-must-end-after-it-starts' | translate}}
+    </p>
+    <div>
+      <mat-form-field appearance="outline">
+        <mat-label> {{accessTranslation + '.repeat' | translate}} </mat-label>
+        <mat-select formControlName="recurrencePatternType">
+          <mat-option [value]="1"> {{accessTranslation+ '.does-not-repeat' | translate}} </mat-option>
+          <mat-option [value]="2"> {{accessTranslation+ '.daily' | translate}} </mat-option>
+          <mat-option [value]="3"> {{accessTranslation+ '.weekly' | translate}} </mat-option>
+          <mat-option [value]="4"> {{accessTranslation+ '.monthly-on-the-same-date' | translate}} </mat-option>
+          <mat-option [value]="5" *ngIf="checkWeek== 'first'">
+            {{accessTranslation+ '.monthly-on-the-first-week' | translate}}
+          </mat-option>
+          <mat-option [value]="6" *ngIf="checkWeek== 'second'">
+            {{accessTranslation+ '.monthly-on-the-second-week' | translate}}
+          </mat-option>
+          <mat-option [value]="7" *ngIf="checkWeek== 'third'">
+            {{accessTranslation+ '.monthly-on-the-third-week' | translate}}
+          </mat-option>
+          <mat-option [value]="8" *ngIf="checkWeek== 'fourth' ||checkWeek== 'both'">
+            {{accessTranslation+ '.monthly-on-the-fourth-week' | translate}}
+          </mat-option>
+          <mat-option [value]="9" *ngIf="checkWeek== 'last' ||checkWeek== 'both'">
+            {{accessTranslation+ '.monthly-on-the-last-week' | translate}}
+          </mat-option>
+          <mat-option [value]="10"> {{accessTranslation+ '.yearly' | translate}} </mat-option>
+        </mat-select>
+      </mat-form-field>
+      <mat-checkbox class="all-day" formControlName="allDay" (change)="allDayClick($event)" color="primary">
+        {{accessTranslation + '.all-day' | translate}}
+      </mat-checkbox>
+    </div>
+    <div class="calendar-name">
+      <mat-icon svgIcon="pm_calendar_icon" style="scale:1.1"></mat-icon>
+      <span class="image-wr">
+        <img [src]="data?.calendar?.image" class="image" />
+        {{getControl('calendar')?.value?.summary}}
+      </span>
+    </div>
+  </div>
+</ng-template>
+<ng-template #footerTemplate>
+  <button mat-stroked-button color="accent" class="bg-white" (click)="cancel()">
+    {{ 'buttons.cancel' | translate }}
+  </button>
+  <button
+    mat-stroked-button
+    color="primary"
+    class="bg-white"
+    (click)="save()"
+    [disabled]="(addCalendarEventFormGroup.invalid) || (getControl('allDay').value ? getControl('startDate').value > getControl('endDate').value ? true : false : getControl('startTime').value >= getControl('endTime').value ? true : false  ? true : false)">
+    {{ 'buttons.save' | translate }}
+  </button>
+</ng-template>

@@ -1,0 +1,10 @@
+<ng-container [formGroup]="genderForm" *ngIf="genderForm">
+  <mat-radio-group formControlName="gender" class="gender-radio">
+    <mat-radio-button color="primary" [value]="1">
+      <span class="accent">{{ 'gender.female' | translate }}</span>
+    </mat-radio-button>
+    <mat-radio-button color="primary" [value]="2">
+      <span class="accent">{{ 'gender.male' | translate }}</span>
+    </mat-radio-button>
+  </mat-radio-group>
+</ng-container>

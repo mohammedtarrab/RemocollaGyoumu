@@ -1,0 +1,31 @@
+.name-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+    .name-form-field-wrapper {
+        display: flex;
+        gap: 20px;
+
+        .name-form-field {
+            width: 100%;
+        }
+    }
+
+    .grid-column {
+        width: 100%;
+        display: grid !important;
+        grid-template-columns: 23.5% 75%;
+
+        h5 {
+            display: flex;
+            align-items: center;
+        }
+    }
+}
+
+.name-container ::ng-deep {
+    .mat-form-field-infix {
+        width: auto !important;
+    }
+}

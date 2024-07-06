@@ -1,0 +1,56 @@
+.mat-display-1 {
+  line-height: 3;
+}
+.wr {
+  display: flex;
+  justify-content: space-between;
+  padding: 1rem 0 0;
+}
+.mat-typography {
+  width: 100%;
+}
+.vr-wrapper {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  row-gap: 1rem;
+  .hr-wrapper {
+    display: flex;
+    justify-content: space-between;
+    h6 {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--m4Head);
+    }
+    .values {
+      font-size: 14px;
+      line-height: 1.5;
+    }
+  }
+}
+.edit-btn {
+  color: var(--goldInfo);
+  border-color: var(--goldInfo) !important;
+  background-color: var(--white);
+}
+.edit-btn:disabled {
+  border-color: #bfc0c1 !important;
+}
+
+.error-msg {
+  color: var(--errorColor);
+  font-size: 13px;
+  line-height: 0;
+  margin-right: auto;
+  padding: 0;
+}
+.image {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  margin: 0 6px;
+}
+.image-wr {
+  display: flex;
+  align-items: center;
+}

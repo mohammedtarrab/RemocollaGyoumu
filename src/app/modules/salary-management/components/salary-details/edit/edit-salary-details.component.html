@@ -1,0 +1,202 @@
+<div class="header">
+  <div class="headline">
+    <button mat-icon-button (click)="salaryDetails.back()">
+      <mat-icon svgIcon="circle_back"></mat-icon>
+    </button>
+    <h4 class="mat-subheading-1 br" *ngIf="salaryDetails.salaryReportDetails?.employee">
+      {{ salaryDetails.salaryReportDetails?.employee | nameJapan }}
+      {{
+        (salaryDetails.salaryReportDetails?.date | dateTranslate: salaryDetails.translate.currentLang) +
+          ' ~ ' +
+          (salaryDetails.salaryReportDetails?.endDate | dateTranslate: salaryDetails.translate.currentLang)
+      }}
+    </h4>
+  </div>
+  <div class="buttons">
+    <button class="view-month-report-btn" (click)="salaryDetails.viewMonthReport()">
+      {{ salaryDetails.accessTranslation + '.view-month-report' | translate }}
+    </button>
+  </div>
+</div>
+<div class="body">
+  <div class="f-grid">
+    <div class="item">
+      <p>{{ salaryDetails.accessTranslation + '.employee-number' | translate }}</p>
+      <span class="br">{{ salaryDetails.salaryReportDetails?.employee?.employeeNumber }}</span>
+    </div>
+    <div class="vertical-break"></div>
+    <div class="item">
+      <p>{{ salaryDetails.accessTranslation + '.employee-name' | translate }}</p>
+      <span class="br">{{ salaryDetails.salaryReportDetails?.employee | nameJapan }}</span>
+    </div>
+    <div class="vertical-break"></div>
+    <div class="item">
+      <p>{{ salaryDetails.accessTranslation + '.job-title' | translate }}</p>
+      <span class="br">{{ salaryDetails.salaryReportDetails?.jobTitle?.name }}</span>
+    </div>
+    <div class="vertical-break"></div>
+    <div class="item">
+      <p>{{ salaryDetails.accessTranslation + '.department' | translate }}</p>
+      <span class="br">{{ salaryDetails.salaryReportDetails?.department?.name }}</span>
+    </div>
+  </div>
+  <div class="card" [style.--columns]="4">
+    <div class="card-headline">
+      {{ salaryDetails.accessTranslationDetails + '.work' | translate }}
+    </div>
+    <div class="card-body">
+      <div class="card-grid">
+        <div class="grid-wrapper" [style.--col]="4">
+          <div class="grid-headers">
+            <!-- <p>{{ salaryDetails.accessTranslationDetails + '.absence-days-count' | translate }}</p> -->
+
+            <p>{{ salaryDetails.accessTranslationDetails + '.day-overtime' | translate }}</p>
+            <p>{{ salaryDetails.accessTranslationDetails + '.night-overtime' | translate }}</p>
+            <p>{{ salaryDetails.accessTranslationDetails + '.total-working-hours' | translate }}</p>
+            <!-- <p>{{ salaryDetails.accessTranslationDetails + '.late-early-leave' | translate }}</p> -->
+          </div>
+          <div class="grid-values">
+            <!-- <span class="br">{{ salaryDetails.salaryReportDetails?.work?.absenceDaysCount }}</span> -->
+
+            <span class="br">{{ salaryDetails.salaryReportDetails?.work?.dayOvertime | floatToTime }}</span>
+            <span class="br">{{ salaryDetails.salaryReportDetails?.work?.nightOvertime | floatToTime }}</span>
+            <span class="br">{{ salaryDetails.salaryReportDetails?.work?.totalWorkingHours | floatToTime }}</span>
+            <!-- <span class="br">{{ salaryDetails.salaryReportDetails?.work?.lateEarlyLeave | floatToTime }}</span> -->
+          </div>
+        </div>
+      </div>
+      <div class="total grid-wrapper" [style.--col]="1">
+        <div class="grid-headers">
+          <p>{{ salaryDetails.accessTranslationDetails + '.total-working-monthly-salary' | translate }}</p>
+        </div>
+        <div class="grid-values">
+          <span class="br">{{ salaryDetails.salaryReportDetails?.total?.totalWorkingMonthlySalary | yin }} </span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card" [style.--columns]="1">
+    <div class="card-headline">
+      {{ salaryDetails.accessTranslationDetails + '.payments' | translate }}
+    </div>
+    <div class="card-body">
+      <div class="card-grid" style="display: grid; grid-template-columns: repeat(3, 1fr)">
+        <div class="item">
+          <p>{{ salaryDetails.accessTranslationDetails + '.daily-travel-expenses' | translate }}</p>
+          <span class="br">{{ salaryDetails.salaryReportDetails?.employee?.dailyTravelExpenses | yin }} </span>
+        </div>
+        <div class="item">
+          <p>{{ salaryDetails.accessTranslationDetails + '.total-allowance' | translate }}</p>
+          <span class="br">{{ salaryDetails.salaryReportDetails?.total?.totalAllowance | yin }} </span>
+        </div>
+      </div>
+      <div class="total item">
+        <p>{{ salaryDetails.accessTranslationDetails + '.total-payments' | translate }}</p>
+
+        <span class="br">{{ salaryDetails.salaryReportDetails?.total?.totalPayment | yin }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" [style.--columns]="3">
+    <div class="card-headline">
+      {{ salaryDetails.accessTranslationDetails + '.deductions' | translate }}
+    </div>
+    <div class="card-body" [formGroup]="salaryDetails.salaryForm">
+      <div class="card-grid">
+        <div class="grid-wrapper" [style.--col]="3">
+          <div class="grid-headers">
+            <p>{{ salaryDetails.accessTranslationDetails + '.total-social-insurance' | translate }}</p>
+            <p>{{ salaryDetails.accessTranslationDetails + '.income-tax' | translate }}</p>
+            <p>{{ salaryDetails.accessTranslationDetails + '.resident-tax' | translate }}</p>
+          </div>
+          <div class="grid-values">
+            <span class="br">
+              <mat-form-field appearance="outline" class="my-input" floatLabel="always">
+                <mat-label>{{
+                  salaryDetails.accessTranslationDetails + '.total-social-insurance' | translate
+                }}</mat-label>
+                <span matPrefix>¥</span>
+                <input matInput autocomplete="off" formControlName="socialInsurance" />
+                <mat-error
+                  ><app-error-viewer [control]="salaryDetails.getControl('socialInsurance')"></app-error-viewer
+                ></mat-error>
+              </mat-form-field>
+            </span>
+            <span class="br">
+              <mat-form-field appearance="outline" class="my-input" floatLabel="always">
+                <mat-label>{{ salaryDetails.accessTranslationDetails + '.income-tax' | translate }}</mat-label>
+                <span matPrefix>¥</span>
+                <input matInput autocomplete="off" formControlName="incomeTax" />
+                <mat-error
+                  ><app-error-viewer [control]="salaryDetails.getControl('incomeTax')"></app-error-viewer
+                ></mat-error> </mat-form-field
+            ></span>
+            <span class="br">
+              <mat-form-field appearance="outline" class="my-input" floatLabel="always">
+                <mat-label>{{ salaryDetails.accessTranslationDetails + '.resident-tax' | translate }}</mat-label>
+                <span matPrefix>¥</span>
+                <input matInput autocomplete="off" formControlName="residentTax" />
+                <mat-error
+                  ><app-error-viewer [control]="salaryDetails.getControl('residentTax')"></app-error-viewer
+                ></mat-error>
+              </mat-form-field>
+            </span>
+          </div>
+          <div class="item" style="padding: 0px !important">
+            <p>{{ salaryDetails.accessTranslationDetails + '.total-work-deduction' | translate }}</p>
+            <span class="br">{{ salaryDetails.salaryReportDetails?.total?.totalWorkDeduction | yin }}</span>
+          </div>
+        </div>
+      </div>
+      <div class="total grid-wrapper" [style.--col]="1">
+        <div class="grid-headers">
+          <p>{{ salaryDetails.accessTranslationDetails + '.total-deductions' | translate }}</p>
+        </div>
+        <div class="grid-values">
+          <span class="br">{{ salaryDetails.salaryReportDetails?.total?.totalDeduction | yin }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="total-card bg-color">
+    <div class="left">{{ salaryDetails.accessTranslationDetails + '.total-salary' | translate }}</div>
+    <div class="right">
+      {{ salaryDetails.salaryReportDetails?.total?.totalSalary | yin }}
+    </div>
+  </div>
+  <!-- <div class="card" [style.--columns]="3">
+    <div class="card-headline">
+      {{ salaryDetails.accessTranslationDetails + '.total' | translate }}
+    </div>
+    <div class="card-body">
+      <div class="card-grid">
+        <div class="grid-wrapper" [style.--col]="2">
+          <div class="grid-headers">
+            <p>{{ salaryDetails.accessTranslationDetails + '.total-deductions' | translate }}</p>
+          </div>
+          <div class="grid-values">
+            <span class="br">{{ salaryDetails.salaryReportDetails?.total?.totalDeduction }}<span
+                class="yin">¥</span></span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div> -->
+</div>
+<footer class="footer">
+  <div class="buttons">
+    <button mat-stroked-button (click)="salaryDetails.cancel()" [color]="'accent'">
+      {{ 'buttons.cancel' | translate }}
+    </button>
+    <button
+      mat-stroked-button
+      [color]="'primary'"
+      [disabled]="salaryDetails.salaryForm.invalid"
+      (click)="salaryDetails.save()">
+      {{ 'buttons.save' | translate }}
+    </button>
+  </div>
+</footer>

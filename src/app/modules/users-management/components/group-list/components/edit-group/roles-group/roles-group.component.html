@@ -1,0 +1,23 @@
+<div [formGroup]="editGroup" class="group-roles">
+  <div class="chip">
+    <mat-chip-list formControlName="role_id" class="chip-wrapper">
+      <mat-chip
+        *ngFor="let role of getSelectedRoles()"
+        [removable]="true"
+        (removed)="onToppingRemoved(role.id)"
+        [style.backgroundColor]="role.color"
+        class="single-chip">
+        {{ role.title }}
+        <mat-icon matChipRemove>cancel</mat-icon>
+      </mat-chip>
+    </mat-chip-list>
+    <hr class="hr" />
+    <div class="group-item">
+      <div *ngFor="let role of getAllRoles()" class="group-role-row">
+        <mat-checkbox color="primary" (change)="flipRole($event, role)" [checked]="role.selected ? true : false">
+          <span class="d-flex mat-display-2 accent">{{ role.title }}</span>
+        </mat-checkbox>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,26 @@
+.mat-display-1 {
+  padding: 1rem 0;
+}
+.section-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  row-gap: 1rem;
+}
+app-date-handler {
+  display: flex;
+  width: 100%;
+  padding: 0;
+}
+.mat-display-2 {
+  color: var(--accentColor);
+  letter-spacing: 2px;
+  text-align: center;
+  line-height: 1.5;
+}
+.handler ::ng-deep :is(.date-handle) > * {
+  display: flex;
+  justify-content: space-between;
+  max-width: unset !important;
+}

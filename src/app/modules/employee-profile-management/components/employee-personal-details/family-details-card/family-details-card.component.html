@@ -1,0 +1,41 @@
+<div class="epm-parent-container" *ngIf="cardName !== currentEdit">
+  <!-- <span class="primary-line" style="top: 30px"></span> -->
+  <div class="family-details sticky-position">
+    <div class="mat-display-1">
+      {{ accessTranslation + '.relation' | translate }}
+    </div>
+    <div class="mat-display-1">
+      {{ accessTranslation + '.name-kanji' | translate }}
+    </div>
+    <div class="mat-display-1">
+      {{ accessTranslation + '.name-katakana' | translate }}
+    </div>
+    <div class="mat-display-1">
+      {{ accessTranslation + '.grad-school' | translate }}
+    </div>
+    <div class="mat-display-1 grid-2">
+      {{ accessTranslation + '.date-birth' | translate }}
+    </div>
+    <div class="mat-display-1">
+      {{ accessTranslation + '.gender' | translate }}
+    </div>
+    <div class="mat-display-1">
+      {{ accessTranslation + '.social-insurance' | translate }}
+    </div>
+  </div>
+  <div class="family-details" *ngFor="let member of getData()">
+    <p>{{ member.relationship }}</p>
+    <p>{{ member.name_kanji }}</p>
+    <p>{{ member.name_katakana }}</p>
+    <p>{{ member.grade_in_school }}</p>
+    <p class="grid-2">{{ member.date_of_birth | dateTranslate: translateService.currentLang }}</p>
+    <p>{{ member.gender === 2 ? ('gender.male' | translate) : ('gender.female' | translate) }}</p>
+    <p>{{ member.is_social_insurance ? ('yes' | translate) : ('no' | translate) }}</p>
+  </div>
+</div>
+<div class="edit-icon" *ngIf="cardName !== currentEdit">
+  <button mat-stroked-button color="yellow" (click)="openEdit()" [matTooltip]="'buttons.edit' | translate">
+    <mat-icon svgIcon="edit_list"></mat-icon>
+  </button>
+</div>
+<epm-edit-family-section *ngIf="cardName === currentEdit"></epm-edit-family-section>

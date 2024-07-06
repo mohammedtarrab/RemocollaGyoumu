@@ -1,0 +1,31 @@
+<app-custom-dialog
+  [headerTemplate]="headerTemplate"
+  [messageTemplate]="section"
+  [footerTemplate]="footerTemplate"
+  [hideClose]="true"></app-custom-dialog>
+
+<ng-template #headerTemplate>
+  <p class="mat-display-1">{{data.accessTranslation + '.' + 'edit-customer-category' | translate}}</p>
+</ng-template>
+<ng-template #section>
+  <div class="mat-typography" [formGroup]="editCustomerCategoryFormGroup">
+    <mat-form-field appearance="outline" [matTooltip]="'tooltip.edit-category-name' | translate">
+      <mat-label> {{ data.accessTranslation + '.category-name' | translate }} </mat-label>
+      <input matInput autocomplete="off" type="text" formControlName="name" />
+      <mat-error><app-error-viewer [control]="editCustomerCategoryFormGroup.get('name')"></app-error-viewer></mat-error>
+    </mat-form-field>
+  </div>
+</ng-template>
+<ng-template #footerTemplate>
+  <button mat-stroked-button color="accent" class="bg-white" (click)="cancel()">
+    {{ 'buttons.cancel' | translate }}
+  </button>
+  <button
+    mat-stroked-button
+    color="primary"
+    class="bg-white"
+    (click)="save()"
+    [disabled]="!editCustomerCategoryFormGroup.valid">
+    {{ 'buttons.save' | translate }}
+  </button>
+</ng-template>

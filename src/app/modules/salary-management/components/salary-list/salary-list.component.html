@@ -1,0 +1,36 @@
+<mat-drawer-container hasBackdrop="true">
+  <mat-drawer #drawer mode="over" position="end">
+    <app-filter-table
+      [drawer]="drawer"
+      [fields]="listOfInputs"
+      [gridOptions]="gridOptions"
+      [accessTranslation]="accessTranslation"
+      (paginationConfig)="updateFilter($event)"
+      [action]=""
+      [outFilter]="true"
+      [search]="false"></app-filter-table>
+  </mat-drawer>
+  <div class="salary-list-container">
+    <div class="search-section">
+      <div class="date-section">
+        <app-datepicker
+          [month]="true"
+          [day]="false"
+          (newDate)="updateDate($event)"
+          [dateQuery]="initialDate"></app-datepicker>
+        <div *ngIf="salaryReport?.length > 0">{{ currentDate | rangeDate: translate.currentLang }}</div>
+      </div>
+
+      <button mat-stroked-button color="primary" class="search-btn btn-icon" (click)="drawer.toggle()">
+        <mat-icon svgIcon="filter" class="mr-05"></mat-icon>
+        {{ 'filter.title' | translate }}
+      </button>
+    </div>
+    <ag-grid-angular class="ag-theme-balham grid-list" [gridOptions]="gridOptions" (gridReady)="OnReady($event)">
+    </ag-grid-angular>
+    <app-grid-paginate
+      [paginationConfig]="paginationConfig"
+      [gridOptions]="gridOptions"
+      (newData)="updatePage($event)"></app-grid-paginate>
+  </div>
+</mat-drawer-container>

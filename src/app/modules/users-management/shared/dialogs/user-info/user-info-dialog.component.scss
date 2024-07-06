@@ -1,0 +1,97 @@
+.impersonate-icon {
+  width: 22px !important;
+  height: 22px !important;
+}
+.admin-icon {
+  scale: 2;
+}
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 0;
+
+  .mat-display-1 {
+    padding: 0 10px;
+  }
+
+  button {
+    background-color: #fad6d3;
+    display: flex;
+    justify-content: space-between;
+    border-radius: 10px;
+    scale: 0.9;
+  }
+}
+
+.section-wrapper {
+  & > .section:not(:last-child) {
+    margin-bottom: 35px;
+  }
+}
+
+.section {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.section .section-child {
+  width: 50%;
+  border-bottom: solid 2px var(--primaryColor);
+  padding: 0 0 6px;
+
+  .mat-body-2 {
+    //  padding: 0 15px;
+
+    & > span:not(:last-child) {
+      margin-right: 20px;
+    }
+  }
+}
+
+.section.roles .section-child,
+.section.groups .section-child {
+  border-bottom: unset !important;
+  padding: 0;
+
+  .mat-body-2 {
+    display: grid;
+    & > span {
+      border-bottom: solid 2px var(--primaryColor);
+      padding: 10px 0;
+      display: block;
+    }
+  }
+}
+
+.section.groups,
+.section.roles {
+  align-items: flex-start !important;
+}
+
+::ng-deep {
+  .section-container {
+    flex-grow: 2rem;
+  }
+}
+
+.section {
+  margin-bottom: 10px;
+}
+
+.infoDialog ::ng-deep {
+  .section-container {
+    row-gap: 1rem;
+  }
+}
+.user-icon {
+  scale: 1.2 !important;
+  margin-right: 15px !important;
+  min-width: 30px !important;
+  width: 30px !important;
+  height: 30px !important;
+  max-width: 30px !important;
+  border-radius: 50% !important;
+}

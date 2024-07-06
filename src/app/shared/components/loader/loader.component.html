@@ -1,0 +1,5 @@
+<button mat-stroked-button [color]="color" (click)="onClick()" class="btn" [disabled]="isLoading">
+  <mat-spinner diameter="20" color="primary" *ngIf="isLoading"></mat-spinner>
+  <mat-icon [svgIcon]="svgIcon" *ngIf="!isLoading && svgIcon"></mat-icon>
+  <span><ng-content> </ng-content><span *ngIf="isLoading && color !== 'save'">...</span></span>
+</button>

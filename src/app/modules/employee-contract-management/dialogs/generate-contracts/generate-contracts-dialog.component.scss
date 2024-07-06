@@ -1,0 +1,21 @@
+h4 {
+  letter-spacing: 2px;
+}
+
+.mat-display-2 {
+  color: var(--headColor);
+  font-weight: 700;
+}
+.section-container {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  row-gap: 1rem;
+  .warning {
+    color: #ee5847;
+  }
+
+}
+:host ::ng-deep .message-container {
+  justify-content:center !important ;
+}

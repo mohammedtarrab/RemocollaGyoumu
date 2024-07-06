@@ -1,0 +1,33 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background-color: var(--white);
+  padding: 1rem;
+  row-gap: 1.875rem;
+}
+::ng-deep {
+  .search-categories-list {
+    .mat-option-text {
+      font-size: 14px !important;
+      display: flex !important;
+    }
+    .mat-icon {
+      margin-right: 5px !important;
+      scale: 0.6 !important;
+    }
+  }
+}
+.categories-wrapper {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  column-gap: 1rem;
+}
+.search mat-form-field {
+  width: 100%;
+}
+.cancel-btn {
+  all: initial;
+  cursor: pointer;
+}

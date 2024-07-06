@@ -1,0 +1,65 @@
+<div class="table">
+  <div class="table-header">
+    <span>
+      {{ accessTranslation + '.number' | translate }}
+    </span>
+    <span>
+      {{ accessTranslation + '.id' | translate }}
+    </span>
+    <span>
+      {{ accessTranslation + '.team-member' | translate }}
+    </span>
+    <span>
+      {{ accessTranslation + '.role' | translate }}
+    </span>
+    <span>
+      {{ accessTranslation + '.tecris' | translate }}
+    </span>
+    <span>
+      {{ accessTranslation + '.department' | translate }}
+    </span>
+    <span style="padding-left: 15px;">
+      {{ accessTranslation + '.hours-spent' | translate }}
+    </span>
+    <span>
+      {{ accessTranslation + '.status' | translate }}
+    </span>
+    <span>
+      {{ accessTranslation + '.responsibilities' | translate }}
+    </span>
+  </div>
+  <div class="table-body">
+    <div class="no-data" *ngIf="data?.length == 0">
+      {{ accessTranslation + '.no-data-to-show' | translate }}
+    </div>
+    <div class="row" *ngFor="let row of data; let i = index; let first = first">
+      <span class="br">
+        {{ row?.number || '' }}
+      </span>
+      <span class="br">
+        {{ row?.id || '' }}
+      </span>
+      <span class="br team-member">
+        <img [src]="row.image" />
+        <span style="display: flex; align-items: center">
+          {{ row | nameJapan }}
+          <mat-icon
+            *ngIf="row.isManager"
+            style="scale: 1"
+            svgIcon="project_manager_shield_icon"
+            [matTooltip]="'tooltip.project-manger' | translate"></mat-icon>
+        </span>
+      </span>
+      <span class="br">{{ row.role || '-' }}</span>
+      <span class="br" style="padding-left: 14px">
+        <mat-slide-toggle [checked]="row.tecris === true" color="primary" [disabled]="true"></mat-slide-toggle>
+      </span>
+      <span class="br">{{ row?.department?.name || '-' }}</span>
+      <span class="br" style="padding-left: 22px;">{{ row.spentHours + ('shared.hour-sign' | translate) }}</span>
+      <span class="br" style="padding-left: 14px">
+        <mat-slide-toggle [checked]="row.status === 1" color="primary" [disabled]="true"></mat-slide-toggle>
+      </span>
+      <span class="br ellipse-text" [title]="row.responsibilities">{{ row.responsibilities || '-' }}</span>
+    </div>
+  </div>
+</div>

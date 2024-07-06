@@ -1,0 +1,91 @@
+<div class="table-details-container">
+  <div class="table-header">
+    <div class="table-prop">
+      <p>Table Name</p>
+      <span>customer</span>
+    </div>
+    <div class="table-prop">
+      <p>Table Label</p>
+      <span>Customer</span>
+    </div>
+    <button mat-stroked-button color="dynamic-39" class="custom-btn" (click)="editTable()">
+      {{ 'buttons.save' | translate }}
+    </button>
+  </div>
+
+  <div class="table-fields" [formGroup]="columnsForm">
+    <div class="table-fields-header">
+      <p>Fields</p>
+      <button mat-stroked-button color="dynamic-39" class="custom-btn" (click)="addColumn()">
+        {{ 'buttons.add' | translate }}
+      </button>
+    </div>
+
+    <div class="grid-row-header table-fields-grid">
+      <p>Name</p>
+      <p>Label</p>
+      <p>Type</p>
+      <p>Validations</p>
+      <p>Default Value</p>
+      <p>Display</p>
+    </div>
+    <div class="table-fields-grid" formArrayName="columns">
+      <ng-container *ngFor="let col of getColumns()?.controls; let i = index" [formGroupName]="i">
+        <mat-form-field appearance="outline">
+          <mat-label> {{ accessTranslation + '.name' | translate }} </mat-label>
+          <input matInput autocomplete="off" formControlName="name" />
+          <!-- <mat-error><app-error-viewer [control]="accountForm?.get('branchName')"></app-error-viewer></mat-error> -->
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label> {{ accessTranslation + '.label' | translate }} </mat-label>
+          <input matInput autocomplete="off" formControlName="label" />
+          <!-- <mat-error><app-error-viewer [control]="accountForm?.get('branchName')"></app-error-viewer></mat-error> -->
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>{{ accessTranslation + '.type' | translate }}</mat-label>
+          <mat-select md-container-class="mySelect" panelClass="dropDown-overlay" formControlName="type">
+            <mat-option *ngFor="let type of types" [value]="type.id" (click)="checkType(col)">{{
+              type.name
+            }}</mat-option>
+          </mat-select>
+          <!-- <mat-error><app-error-viewer [control]="getControl('year')"></app-error-viewer></mat-error> -->
+        </mat-form-field>
+        <mat-chip-list
+          cdkDropList
+          cdkDropListOrientation="horizontal"
+          class="only-read-chips"
+          (click)="openValidationDialog(col)">
+          <mat-chip
+            *ngFor="let valid of getValidations(col); let i = index"
+            class="chips-box"
+            [style.backgroundColor]="'var(--primaryColor)'"
+            selected>
+            {{ getValid(valid) }}
+          </mat-chip>
+          <mat-chip
+            *ngIf="getProp('required', col)"
+            class="chips-box"
+            [style.backgroundColor]="'var(--primaryColor)'"
+            selected>
+            Required
+          </mat-chip>
+          <mat-chip
+            *ngIf="getProp('unique', col)"
+            class="chips-box"
+            [style.backgroundColor]="'var(--primaryColor)'"
+            selected>
+            Unique
+          </mat-chip>
+
+          <!-- <mat-icon *ngIf="roles.length > 0" svgIcon="eye" (click)="openRolesDialog()"></mat-icon> -->
+        </mat-chip-list>
+        <mat-form-field appearance="outline">
+          <mat-label> {{ accessTranslation + '.default-value' | translate }} </mat-label>
+          <input matInput autocomplete="off" formControlName="default_value" />
+          <!-- <mat-error><app-error-viewer [control]="accountForm?.get('branchName')"></app-error-viewer></mat-error> -->
+        </mat-form-field>
+        <mat-slide-toggle [checked]="true" color="primary" formControlName="display"></mat-slide-toggle>
+      </ng-container>
+    </div>
+  </div>
+</div>

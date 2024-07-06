@@ -1,0 +1,51 @@
+.social-insurance {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding-bottom: 8px;
+    column-gap: 1em;
+    row-gap: 1.5em;
+    position: relative;
+    padding-bottom: 17px;
+
+    div {
+        color: var(--m4Head);
+        font-weight: 700;
+    }
+
+    P {
+        color: var(--headColor);
+    }
+}
+
+
+
+.cancel-icon {
+    right: 65px;
+    bottom: 14px;
+    position: absolute;
+}
+
+.edit-icon {
+    right: 24px;
+    bottom: 14px;
+    position: absolute;
+}
+
+// @media only screen and(max-width:1750px) {
+//     .my-input {
+//         width: 150px !important;
+//     }
+
+//     .social-insurance {
+//         column-gap: 1em !important;
+//     }
+
+// }
+
+// @media only screen and(max-width:1600px) {
+//     .my-input {
+//         width: 120px !important;
+//     }
+
+
+// }

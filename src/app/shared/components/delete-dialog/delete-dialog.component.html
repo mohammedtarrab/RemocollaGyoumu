@@ -1,0 +1,24 @@
+<app-custom-dialog
+  [headerTemplate]="headerTemplate"
+  [messageTemplate]="section"
+  [footerTemplate]="footerTemplate"
+  [hideClose]="true"></app-custom-dialog>
+
+<ng-template #headerTemplate>
+  <p class="mat-display-1">{{ 'buttons.delete' | translate | SwapValues: ('dialog.' + data.title | translate) }}</p>
+</ng-template>
+<ng-template #section>
+  <div class="mat-typography">
+    <p *ngIf="!data?.nameToDelete">{{ 'dialog.' + data.msg | translate }} ?</p>
+    <p *ngIf="data?.nameToDelete && currentLang === 'en'">
+      {{ ('dialog.' + data.msg | translate) + ' ' + data?.nameToDelete }}?
+    </p>
+    <p *ngIf="data?.nameToDelete && currentLang === 'jp'">
+      {{ data?.nameToDelete + ' ' + ('dialog.' + data.msg | translate) }}?
+    </p>
+  </div>
+</ng-template>
+<ng-template #footerTemplate>
+  <button mat-stroked-button color="accent" (click)="dialogRef.close()">{{ 'buttons.cancel' | translate }}</button>
+  <button mat-stroked-button color="delete" (click)="onDelete()">{{ 'buttons.delete' | translate }}</button>
+</ng-template>

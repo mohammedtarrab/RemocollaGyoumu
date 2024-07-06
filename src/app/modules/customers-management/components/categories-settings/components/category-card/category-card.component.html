@@ -1,0 +1,60 @@
+<h4>{{ accessTranslation + '.category-' + (index + 1) | translate }}</h4>
+<div class="body">
+  <div class="spinner" *ngIf="isLoading">
+    <mat-spinner diameter="50"></mat-spinner>
+  </div>
+  <ng-container *ngIf="!isLoading">
+    <div class="no-data" *ngIf="categories.length == 0">
+      <p>{{ accessTranslation + '.no-data-to-show' | translate }}</p>
+    </div>
+    <div
+      #scrollContainer
+      class="categories"
+      *ngIf="categories.length !== 0"
+      infiniteScroll
+      (scrollPosition)="onScroll($event)">
+      <div
+        *ngFor="let category of categories; let idx = index"
+        class="category {{ category?.id == selectedId ? 'active' : '' }} br"
+        (click)="selectCategory(category, index)">
+        <p class="name" style="line-height: 1.6">{{ category.name }}</p>
+        <div class="buttons">
+          <button mat-stroked-button color="yellow" (click)="editCategory(category, $event)">
+            <mat-icon svgIcon="edit_list"></mat-icon>
+          </button>
+          <button mat-stroked-button color="red" (click)="deleteCategory(category, idx, $event)">
+            <mat-icon svgIcon="delete_bin"></mat-icon>
+          </button>
+        </div>
+      </div>
+      <div class="spinner scroll-spinner" *ngIf="isScrolling">
+        <mat-spinner diameter="25"></mat-spinner>
+      </div>
+    </div>
+    <form class="add-category" (submit)="addCategory()">
+      <mat-form-field appearance="outline" [matTooltip]="'tooltip.enter-category-name' | translate">
+        <mat-label>{{ accessTranslation + '.add-category-' + (index + 1) | translate }}</mat-label>
+        <input type="text" [formControl]="categoryControl" matInput autocomplete="off" />
+        <mat-error>
+          <app-error-viewer [control]="categoryControl"></app-error-viewer>
+        </mat-error>
+      </mat-form-field>
+      <button
+        [matTooltip]="
+          index !== 0 && !parentId
+            ? (accessTranslation + '.select-category-' + index | translate)
+            : ('tooltip.add-category' | translate)
+        "
+        mat-stroked-button
+        color="add"
+        type="submit"
+        [class]="
+          isEmpty(categoryControl.value) || (index !== 0 ? !parentId : false) || categoryControl.invalid
+            ? 'disabled'
+            : ''
+        ">
+        <mat-icon svgIcon="add"></mat-icon>
+      </button>
+    </form>
+  </ng-container>
+</div>

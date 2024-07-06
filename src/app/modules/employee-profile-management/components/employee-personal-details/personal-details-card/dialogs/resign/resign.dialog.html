@@ -1,0 +1,32 @@
+<app-custom-dialog
+  [headerTemplate]="headerTemplate"
+  [messageTemplate]="messageTemplate"
+  [footerTemplate]="footerTemplate"
+  [hideClose]="true"
+  [centralize]="true"></app-custom-dialog>
+<ng-template #headerTemplate>
+  <div class="mat-typography" style="padding: 16px 0">
+    <h5 class="mat-display-1">{{ (accessTranslation+'.resign-date' |translate) }}</h5>
+  </div>
+</ng-template>
+<ng-template #messageTemplate>
+  <h5 class="mat-display-1">{{accessTranslation+'.resign-message' |translate}}</h5>
+  <div class="row-flex">
+    <app-date-handler [dayOn]="true" [dateForm]="formDate"></app-date-handler>
+  </div>
+</ng-template>
+<ng-template #footerTemplate>
+  <div class="mat-typography footer">
+    <button mat-stroked-button color="accent" (click)="cancel()">
+      {{ accessTranslation + '.cancel' | translate }}
+    </button>
+    <button
+      mat-stroked-button
+      color="primary"
+      style="background: white"
+      (click)="applyResign()"
+      [disabled]="formDate.invalid">
+      {{ accessTranslation + '.confirm' | translate }}
+    </button>
+  </div>
+</ng-template>

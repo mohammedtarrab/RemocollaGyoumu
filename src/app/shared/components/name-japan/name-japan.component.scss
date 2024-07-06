@@ -1,0 +1,18 @@
+.grid-container-name {
+  width: 168px;
+  display: grid;
+  grid-template-columns: repeat(2, 48%);
+  word-wrap: break-word;
+  .f-end {
+    display: flex;
+    word-break: break-all;
+  }
+  .furigana {
+    font-size: 10px;
+    word-break: break-all;
+    align-items: flex-end;
+  }
+  :not(.furigana) {
+    color: var(--accentColor);
+  }
+}

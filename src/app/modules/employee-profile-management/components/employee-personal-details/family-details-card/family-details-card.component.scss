@@ -1,0 +1,42 @@
+.family-details {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+
+  position: relative;
+  column-gap: 1.5em;
+  row-gap: 1.5em;
+
+  div {
+    color: var(--m4Head);
+  }
+
+  P {
+    color: var(--headColor);
+  }
+
+  .grid-2 {
+    grid-column: span 2;
+  }
+}
+
+.family-details ::ng-deep {
+  .mat-form-field-infix {
+    width: auto !important;
+  }
+
+  .mat-checkbox {
+    margin-bottom: 0px !important;
+  }
+}
+
+.cancel-icon {
+  right: 74px;
+  bottom: 14px;
+  position: absolute;
+}
+
+.edit-icon {
+  right: 24px;
+  bottom: 14px;
+  position: absolute;
+}

@@ -1,0 +1,168 @@
+<div class="fill-in-contract-wrapper">
+  <div class="header">
+    <h6 class="mat-body-2" style="min-width: 14.375rem" *ngIf="contractTemplateService?.contractTemplateData?.date">
+      {{
+        (contractTemplateService?.contractTemplateData?.date?.from | dateTranslate: translate.currentLang) +
+          '~' +
+          (contractTemplateService?.contractTemplateData?.date?.to | dateTranslate: translate.currentLang)
+      }}
+    </h6>
+    <h4 class="mat-subheading-1 page">
+      <span class="mat-subheading-1">
+        {{ accessTranslation + '.page' | translate }}
+      </span>
+      <button class="arrow-right-btn" style="opacity: 0; cursor: unset">
+        <mat-icon svgIcon="arrow_left"></mat-icon>
+      </button>
+      <span class="mat-subheading-1"> 1 </span>
+      <button class="arrow-right-btn" style="opacity: 0; cursor: unset">
+        <mat-icon svgIcon="arrow_right"></mat-icon>
+      </button>
+    </h4>
+
+    <!-- <button
+      mat-stroked-button
+      (click)="restore()"
+      [color]="!isEqual ? 'warn' : 'accent'"
+      class="edit-btn"
+      [disabled]="isEqual">
+      {{ accessTranslation + '.restore-previous-template' | translate }}
+    </button> -->
+  </div>
+  <form class="body" [formGroup]="editContractTemplateFormGroup">
+    <div class="card">
+      <section class="top-section">
+        <div class="edited-section">
+          <h4 class="mat-body-1" style="align-items: center">
+            {{ accessTranslation + '.contract-template' | translate }} <span class="number">1</span>
+          </h4>
+          <mat-form-field appearance="outline" class="page-title-form">
+            <mat-label>{{ accessTranslation + '.page-1-title' | translate }}</mat-label>
+            <input type="text" matInput formControlName="titlePage1" autocomplete="off" />
+            <mat-error
+              ><app-error-viewer
+                [control]="editContractTemplateFormGroup.get('titlePage1')"
+                [maxLength]="100"></app-error-viewer
+            ></mat-error>
+          </mat-form-field>
+        </div>
+        <div>
+          <p class="mat-body-1 green">{{ accessTranslation + '.employee-name' | translate }} :</p>
+          <p class="mat-body-1">XXXX</p>
+        </div>
+        <div>
+          <p class="mat-body-1 green">{{ accessTranslation + '.employee-number' | translate }} :</p>
+          <p class="mat-body-1">0000000</p>
+        </div>
+        <!-- TODO: ADD DYNAMIC NAME FROM BACKEND -->
+        <!-- <p class="mat-body-1">{{ accessTranslation + '.creato-corporation' | translate }}</p>
+        <div>
+          <p class="mat-body-1 green">{{ accessTranslation + '.representative-director' | translate }}</p>
+          <p class="mat-body-1">XXXX</p>
+        </div> -->
+      </section>
+      <section class="description-section">
+        <div class="headline">
+          <mat-form-field appearance="outline" class="description-form">
+            <mat-label>{{ accessTranslation + '.description' | translate }}</mat-label>
+            <input type="text" matInput formControlName="descriptionPage1" autocomplete="off" />
+            <mat-error
+              ><app-error-viewer
+                [control]="editContractTemplateFormGroup.get('descriptionPage1')"
+                [maxLength]="100"></app-error-viewer
+            ></mat-error>
+          </mat-form-field>
+        </div>
+        <div class="description-form-wrapper">
+          <div>
+            <span class="mat-display-2 green">{{ accessTranslation + '.department' | translate }}</span>
+
+            <span class="mat-display-2"> ---------------------------------------- </span>
+          </div>
+          <div>
+            <span class="mat-display-2 green">{{ accessTranslation + '.job-title' | translate }}</span>
+
+            <span class="mat-display-2"> ---------------------------------------- </span>
+          </div>
+          <div>
+            <span class="mat-display-2 green">{{ accessTranslation + '.employment-type' | translate }}</span>
+
+            <span class="mat-display-2"> ---------------------------------------- </span>
+          </div>
+          <div>
+            <span class="mat-display-2 green">{{ accessTranslation + '.month-working-hours' | translate }}</span>
+
+            <span class="mat-display-2"> ---------------------------------------- </span>
+          </div>
+          <div>
+            <span class="mat-display-2 green">{{ accessTranslation + '.daily-travel-expenses' | translate }}</span>
+
+            <span class="mat-display-2"> ---------------------------------------- </span>
+          </div>
+          <div>
+            <span class="mat-display-2 green">{{ accessTranslation + '.special-overtime' | translate }}</span>
+
+            <span class="mat-display-2"> ---------------------------------------- </span>
+          </div>
+          <div>
+            <span class="mat-display-2 green">{{ accessTranslation + '.total-monthly-salary' | translate }}</span>
+
+            <span class="mat-display-2">----------------------------------------</span>
+          </div>
+          <div>
+            <span class="mat-display-2 green">{{ accessTranslation + '.annual-salary' | translate }}</span>
+
+            <span class="mat-display-2">----------------------------------------</span>
+          </div>
+        </div>
+      </section>
+      <section class="note-section">
+        <div class="headline">
+          <h4 class="mat-body-1">{{ accessTranslation + '.special-note' | translate }}</h4>
+        </div>
+      </section>
+      <div class="logo">
+        <h4 class="mat-body-1 green">{{ accessTranslation + '.logo' | translate }}</h4>
+        <mat-radio-group color="primary" class="radio-form" formControlName="withLogo">
+          <mat-radio-button [value]="1" class="mat-body-2">{{
+            accessTranslation + '.display' | translate
+          }}</mat-radio-button>
+          <mat-radio-button [value]="0" class="mat-body-2">{{
+            accessTranslation + '.hide' | translate
+          }}</mat-radio-button>
+        </mat-radio-group>
+      </div>
+    </div>
+  </form>
+  <footer class="footer" [formGroup]="editContractTemplateFormGroup">
+    <button mat-stroked-button color="accent" class="footer-buttons" (click)="cancel()">
+      {{ 'buttons.cancel' | translate }}
+    </button>
+    <button
+      mat-stroked-button
+      [color]="editContractTemplateFormGroup.invalid ? 'accent' : 'primary'"
+      class="footer-buttons"
+      (click)="next()"
+      [matTooltip]="
+        editContractTemplateFormGroup.invalid
+          ? (accessTranslation + '.validation.some-fields-are-empty' | translate)
+          : ''
+      "
+      [disabled]="editContractTemplateFormGroup.invalid">
+      {{ 'buttons.next' | translate }}
+    </button>
+    <button
+      mat-stroked-button
+      [color]="editContractTemplateFormGroup.invalid ? 'accent' : 'warn'"
+      class="footer-buttons"
+      (click)="preview()"
+      [matTooltip]="
+        editContractTemplateFormGroup.invalid
+          ? (accessTranslation + '.validation.some-fields-are-empty' | translate)
+          : ''
+      "
+      [disabled]="editContractTemplateFormGroup.invalid">
+      {{ 'buttons.preview' | translate }}
+    </button>
+  </footer>
+</div>

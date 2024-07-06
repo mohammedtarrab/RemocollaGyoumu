@@ -1,0 +1,16 @@
+<div class="wrapper">
+  <ng-container *ngFor="let item of data">
+    <div class="item" *ngIf="!item.frozen">
+      <span class="emp-number accent" [title]="item.employee_number">{{ item.employee_number }}</span>
+      <span class="row-center">
+        <mat-icon class="user-icon mr-2" svgIcon="admin_icon" *ngIf="!item?.image"></mat-icon>
+        <img class="user-icon mr-2" *ngIf="item?.image" [src]="item?.image" />
+        <span class="accent">{{ item | nameJapan }}</span>
+      </span>
+      <span class="mr-1 accent">{{ item.email }}</span>
+      <span class="icon" (click)="openUserInfo(item.id)">
+        <mat-icon class="profile-icon" svgIcon="user_profile"></mat-icon>
+      </span>
+    </div>
+  </ng-container>
+</div>

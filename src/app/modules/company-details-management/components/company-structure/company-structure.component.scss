@@ -1,0 +1,81 @@
+:host {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.company-structure {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+::ng-deep {
+  foreignObject {
+    overflow: visible !important;
+  }
+
+  .cardContainer {
+    position: relative;
+    min-height: 60 !important;
+    width: 300;
+    display: flex;
+    justify-content: center;
+    background-color: #ebebeb;
+    padding: 10px 0px;
+    border-radius: 10px;
+    border: 3px solid var(--border-color);
+
+    .name {
+      font-size: 20px;
+      color: #35423f;
+      display: inline-block;
+      max-width: calc(100% - 150px);
+      white-space: nowrap;
+      overflow: hidden !important;
+      text-overflow: ellipsis;
+    }
+  }
+}
+
+.control-btn {
+  position: absolute;
+  right: 1rem;
+  top: 1rem;
+}
+.control-buttons {
+  position: absolute;
+  right: 2px;
+  top: 15px;
+  display: flex;
+  align-items: center;
+}
+
+.add,
+.remove {
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  width: fit-content;
+  height: fit-content;
+  // padding: 2px;
+  border-radius: 100%;
+}
+::ng-deep {
+  .cardContainer {
+    .remove,
+    .remove svg,
+    .remove svg path {
+      transition: all 0.3s ease;
+    }
+    .remove:hover {
+      svg {
+        background-color: #ff6b6b !important;
+        border-radius: 100%;
+        path:first-child {
+          fill: var(--white) !important;
+        }
+      }
+    }
+  }
+}

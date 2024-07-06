@@ -1,0 +1,39 @@
+<app-custom-dialog
+  [headerTemplate]="headerTemplate"
+  [sectionTemplate]="[section]"
+  [footerTemplate]="footerTemplate"
+  [hideClose]="true"></app-custom-dialog>
+
+<ng-template #headerTemplate>
+  <p *ngIf="!existRow">
+    {{ accessTranslation + '.add-account-type' | translate }}
+  </p>
+
+  <p *ngIf="existRow">
+    {{ accessTranslation + '.edit-account-type' | translate }}
+  </p>
+</ng-template>
+
+<ng-template #section>
+  <div class="mat-typography">
+    <form [formGroup]="form">
+      <div class="row-center">
+        <label for="name">{{ accessTranslation + '.account-type' | translate }}</label>
+        <mat-form-field appearance="outline" class="margin-field">
+          <mat-label>{{ accessTranslation + '.account-type' | translate }}</mat-label>
+          <input matInput autocomplete="off" formControlName="type" type="text" id="type" />
+          <mat-error><app-error-viewer [control]="form.get('type')"></app-error-viewer></mat-error>
+        </mat-form-field>
+      </div>
+    </form>
+  </div>
+</ng-template>
+
+<ng-template #footerTemplate>
+  <button mat-stroked-button color="accent" class="bg-white" (click)="cancel()">
+    {{ 'buttons.cancel' | translate }}
+  </button>
+  <button mat-stroked-button color="primary" [disabled]="form.invalid" (click)="onSubmit()">
+    {{ 'buttons.save' | translate }}
+  </button>
+</ng-template>

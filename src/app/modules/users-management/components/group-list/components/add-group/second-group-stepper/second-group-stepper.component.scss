@@ -1,0 +1,16 @@
+.add-group-filed {
+  width: 25%;
+}
+
+:host {
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.second-child-form {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}

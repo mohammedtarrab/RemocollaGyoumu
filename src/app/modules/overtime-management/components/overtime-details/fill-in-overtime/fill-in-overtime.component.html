@@ -1,0 +1,250 @@
+<div class="header">
+  <div class="headline">
+    <button mat-icon-button (click)="parent.back()">
+      <mat-icon svgIcon="circle_back"></mat-icon>
+    </button>
+    <h4 class="mat-subheading-1 br" *ngIf="parent.data?.employeeName">
+      {{
+        parent.data?.employeeName +
+          ' ' +
+          (parent.data?.date | dateTranslate: parent.translate.currentLang) +
+          ' ~ ' +
+          (parent.data?.endDate | dateTranslate: parent.translate.currentLang)
+      }}
+    </h4>
+  </div>
+  <div class="buttons">
+    <button class="view-month-report-btn" (click)="parent.viewMonthReport()">
+      {{ parent.accessTranslation + '.view-month-report' | translate }}
+    </button>
+  </div>
+</div>
+<div class="body" [formGroup]="parent.overtimeFormGroup">
+  <div class="f-grid">
+    <div class="item">
+      <p>{{ parent.accessTranslation + '.department' | translate }}</p>
+      <span class="br">{{ parent.data?.department }}</span>
+    </div>
+    <div class="vertical-break"></div>
+    <div class="item">
+      <p>{{ parent.accessTranslation + '.job-title' | translate }}</p>
+      <span class="br">{{ parent.data?.jobTitle }}</span>
+    </div>
+    <div class="vertical-break"></div>
+    <div class="item">
+      <p>{{ parent.accessTranslation + '.base-hourly-wage' | translate }}</p>
+      <span class="br">{{ parent.data?.baseHourlyWage | currency: 'JPY' : 'symbol' : '1.0-0' }}</span>
+    </div>
+    <div class="vertical-break"></div>
+    <div class="special-overtime">
+      <p>{{ parent.accessTranslation + '.special-overtime' | translate }}</p>
+      <span class="br">{{ parent.data?.specialOvertime + ('shared.hour-sign' | translate) }}</span>
+    </div>
+  </div>
+  <div class="chart-card">
+    <div class="card-headline">
+      {{ parent.accessTranslation + '.actual-overtime-hours' | translate }}
+    </div>
+    <div class="card-body">
+      <div class="left">
+        <div class="item">
+          <p>{{ parent.accessTranslation + '.special-overtime-allowance' | translate }}</p>
+          <span class="br">{{ parent.data?.specialOvertimeAllowance | currency: 'JPY' : 'symbol' : '1.0-0' }}</span>
+        </div>
+        <div class="hr-break"></div>
+        <div class="item">
+          <p>{{ parent.accessTranslation + '.extra-overtime-allowance' | translate }}</p>
+          <span class="br">{{ parent.data?.extraOvertimeAllowance | currency: 'JPY' : 'symbol' : '1.0-0' }}</span>
+        </div>
+      </div>
+      <div class="vertical-break"></div>
+      <div class="chart-wrapper">
+        <div class="chart">
+          <div class="flex-column align-center">
+            <div style="font-size: 14px; font-weight: 700; margin-bottom: 0.5rem">
+              {{ accessTranslation + '.total-overtime-hours' | translate }}
+            </div>
+            <span style="font-size: 12px" *ngIf="isZero">
+              {{ 'overlay.message' | translate }}
+            </span>
+            <div style="height: 250px; width: 300px; justify-content: center" class="d-flex align-center">
+              <canvas #chart></canvas>
+            </div>
+          </div>
+          <!-- <div class="wt-table">
+            <div class="wt-row" *ngFor="let label of workTimeTypes">
+              <span class="label-color" [style.--color]="label?.work_time_type?.color"></span>
+              <span class="label-text br">
+                {{ label?.work_time_type?.title }}
+              </span>
+              <span class="label-text br">
+                {{ '%' + label?.work_time_type?.extra_percentage }}
+              </span>
+              <span class="label-text br">
+                {{ label?.hours + ('shared.hour-sign' | translate) }}
+              </span>
+            </div>
+          </div> -->
+          <ag-grid-angular
+            class="ag-theme-balham list-grid m11-wtt-table"
+            style="height: 300px; width: 100%"
+            [gridOptions]="gridOptions"
+            (gridReady)="gridReady($event)"
+            [headerHeight]="60"
+            [suppressPaginationPanel]="true"
+            [rowData]="parent?.data?.dynamic"
+            [rowHeight]="50">
+          </ag-grid-angular>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card" [style.--columns]="3">
+    <div class="card-headline">
+      {{ parent.accessTranslation + '.absence' | translate }}
+    </div>
+    <div class="card-body">
+      <div class="card-grid">
+        <div class="grid-wrapper" [style.--col]="3">
+          <div class="grid-headers">
+            <p>{{ parent.accessTranslation + '.number-of-days' | translate }}</p>
+            <p>{{ parent.accessTranslation + '.attendance-allowance-deduction' | translate }}</p>
+            <p>{{ parent.accessTranslation + '.not-working-deduction' | translate }}</p>
+          </div>
+          <div class="grid-values">
+            <span class="br">{{ parent.data?.numberOfDays }}</span>
+            <span class="br">
+              <mat-form-field appearance="outline">
+                <span matPrefix>¥</span>
+                <input matInput formControlName="attendanceAllowanceDeduction" autocomplete="off" />
+                <mat-error>
+                  <app-error-viewer
+                    [minLength]="0"
+                    [control]="parent.overtimeFormGroup.get('attendanceAllowanceDeduction')"></app-error-viewer>
+                </mat-error>
+              </mat-form-field>
+            </span>
+            <span class="br">{{ parent.data?.notWorkingDeduction | currency: 'JPY' : 'symbol' : '1.0-0' }}</span>
+          </div>
+        </div>
+      </div>
+      <div class="total grid-wrapper" [style.--col]="1">
+        <div class="grid-headers">
+          <p>{{ parent.accessTranslation + '.total-absence-deduction' | translate }}</p>
+        </div>
+        <div class="grid-values">
+          <span class="br">{{ parent.data?.totalAbsenceDeduction | currency: 'JPY' : 'symbol' : '1.0-0' }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card" [style.--columns]="4">
+    <div class="card-headline">
+      {{ parent.accessTranslation + '.late-come' | translate }}
+    </div>
+    <div class="card-body">
+      <div class="card-grid">
+        <div class="grid-wrapper" [style.--col]="4">
+          <div class="grid-headers">
+            <p>{{ parent.accessTranslation + '.number-of-times' | translate }}</p>
+            <p>{{ parent.accessTranslation + '.warning-deduction' | translate }}</p>
+            <p>{{ parent.accessTranslation + '.period' | translate }}</p>
+            <p>{{ parent.accessTranslation + '.not-working-time-deduction' | translate }}</p>
+          </div>
+          <div class="grid-values">
+            <span class="br">{{ parent.data?.lateCome?.lateComeTimes }}</span>
+            <span class="br">
+              <mat-form-field appearance="outline">
+                <span matPrefix>¥</span>
+                <input matInput formControlName="lateWarningDeduction" autocomplete="off" />
+                <mat-error>
+                  <app-error-viewer
+                    [control]="parent.overtimeFormGroup.get('lateWarningDeduction')"
+                    [minLength]="0"></app-error-viewer>
+                </mat-error>
+              </mat-form-field>
+            </span>
+            <span class="br">{{ parent.data?.lateCome?.period }}</span>
+            <span class="br">{{
+              parent.data?.lateCome?.lateNotWorkingDeduction | currency: 'JPY' : 'symbol' : '1.0-0'
+            }}</span>
+          </div>
+        </div>
+      </div>
+      <div class="total grid-wrapper" [style.--col]="1">
+        <div class="grid-headers">
+          <p>{{ parent.accessTranslation + '.late-leave-total-deduction' | translate }}</p>
+        </div>
+        <div class="grid-values">
+          <span class="br">{{
+            parent.data?.lateCome?.lateComeTotalDeduction | currency: 'JPY' : 'symbol' : '1.0-0'
+          }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card" [style.--columns]="4">
+    <div class="card-headline">
+      {{ parent.accessTranslation + '.early-leave' | translate }}
+    </div>
+    <div class="card-body">
+      <div class="card-grid">
+        <div class="grid-wrapper" [style.--col]="4">
+          <div class="grid-headers">
+            <p>{{ parent.accessTranslation + '.number-of-times' | translate }}</p>
+            <p>{{ parent.accessTranslation + '.warning-deduction' | translate }}</p>
+            <p>{{ parent.accessTranslation + '.period' | translate }}</p>
+            <p>{{ parent.accessTranslation + '.not-working-time-deduction' | translate }}</p>
+          </div>
+          <div class="grid-values">
+            <span class="br">{{ parent.data?.earlyLeave?.earlyLeaveTimes }}</span>
+
+            <span class="br">
+              <mat-form-field appearance="outline">
+                <span matPrefix>¥</span>
+                <input matInput formControlName="leaveWarningDeduction" autocomplete="off" />
+                <mat-error>
+                  <app-error-viewer
+                    [control]="parent.overtimeFormGroup.get('leaveWarningDeduction')"
+                    [minLength]="0"></app-error-viewer>
+                </mat-error>
+              </mat-form-field>
+            </span>
+            <span class="br">{{ parent.data?.earlyLeave?.period }}</span>
+            <span class="br">{{
+              parent.data?.earlyLeave?.leaveNotWorkingDeduction | currency: 'JPY' : 'symbol' : '1.0-0'
+            }}</span>
+          </div>
+        </div>
+      </div>
+      <div class="total grid-wrapper" [style.--col]="1">
+        <div class="grid-headers">
+          <p>{{ parent.accessTranslation + '.early-leave-total-deduction' | translate }}</p>
+        </div>
+        <div class="grid-values">
+          <span class="br">{{
+            parent.data?.earlyLeave?.earlyLeaveTotalDeduction | currency: 'JPY' : 'symbol' : '1.0-0'
+          }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="total-card">
+    <div class="left">{{ parent.accessTranslation + '.total-work-deduction' | translate }}</div>
+    <div class="right">{{ parent.data?.totalDeduction | currency: 'JPY' : 'symbol' : '1.0-0' }}</div>
+  </div>
+  <footer class="footer">
+    <div class="buttons">
+      <button mat-stroked-button color="accent" (click)="parent.cancel()">
+        {{ 'buttons.cancel' | translate }}
+      </button>
+      <button
+        mat-stroked-button
+        [color]="parent.overtimeFormGroup.invalid ? 'accent' : 'primary'"
+        [disabled]="parent.overtimeFormGroup.invalid"
+        (click)="parent.save()">
+        {{ 'buttons.save' | translate }}
+      </button>
+    </div>
+  </footer>
+</div>

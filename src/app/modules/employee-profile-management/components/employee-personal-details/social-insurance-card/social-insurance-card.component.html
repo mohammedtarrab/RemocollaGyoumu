@@ -1,0 +1,88 @@
+<div class="social-insurance" *ngIf="cardName !== currentEdit">
+  <ng-container>
+    <div>
+      <span class="mat-diplay-1">
+        {{ accessTranslation + '.health-insurance-date' | translate }}
+      </span>
+      <p *ngIf="getData()?.health_insurance_public_welfare_enrollment_date">
+        {{ getData()?.health_insurance_public_welfare_enrollment_date | dateTranslate: translateService.currentLang }}
+      </p>
+    </div>
+    <div>
+      <span class="mat-diplay-1">
+        {{ accessTranslation + '.health-insurance-number' | translate }}
+      </span>
+      <p>{{ getData()?.company_no }} - {{ getData()?.personal_no }}</p>
+    </div>
+    <div>
+      <span class="mat-diplay-1">
+        {{ accessTranslation + '.defined-contribution-date' | translate }}
+      </span>
+      <p>{{ getData()?.defined_contribution_enrollment_date | dateTranslate: translateService.currentLang }}</p>
+    </div>
+    <div>
+      <span class="mat-diplay-1">
+        {{ accessTranslation + '.defined-contribution-number' | translate }}
+      </span>
+      <p>{{ getData()?.defined_contribution_number }}</p>
+    </div>
+    <div>
+      <span class="mat-display-1">
+        {{ accessTranslation + '.has-public' | translate }}
+      </span>
+      <p>
+        {{
+          getData()?.has_public_insurance
+            ? (accessTranslation + '.yes' | translate)
+            : (accessTranslation + '.no' | translate)
+        }}
+      </p>
+    </div>
+    <div>
+      <span class="mat-diplay-1">
+        {{ accessTranslation + '.public-number' | translate }}
+      </span>
+      <p>{{ getData()?.public_welfare_number1 }} - {{ getData()?.public_welfare_number2 }}</p>
+    </div>
+    <div>
+      <span class="mat-display-1">
+        {{ accessTranslation + '.has-employment' | translate }}
+      </span>
+      <p>
+        {{
+          getData()?.has_employment_insurance
+            ? (accessTranslation + '.yes' | translate)
+            : (accessTranslation + '.no' | translate)
+        }}
+      </p>
+    </div>
+    <div>
+      <span class="mat-diplay-1">
+        {{ accessTranslation + '.employment-insurance-date' | translate }}
+      </span>
+      <p>{{ getData()?.employment_insurance_enrollment_date | dateTranslate: translateService.currentLang }}</p>
+    </div>
+    <div>
+      <span class="mat-diplay-1">
+        {{ accessTranslation + '.employment-insurance-number' | translate }}
+      </span>
+      <p>
+        {{
+          getData()?.has_employment_insurance
+            ? (getData().employment_insurance_number1 || '') +
+              '-' +
+              (getData().employment_insurance_number2 || '') +
+              '-' +
+              (getData().employment_insurance_number3 || '')
+            : ''
+        }}
+      </p>
+    </div>
+  </ng-container>
+</div>
+<div class="edit-icon" *ngIf="cardName !== currentEdit">
+  <button mat-stroked-button color="yellow" (click)="openEdit()" [matTooltip]="'buttons.edit' | translate">
+    <mat-icon svgIcon="edit_list"></mat-icon>
+  </button>
+</div>
+<epm-edit-social-section *ngIf="cardName === currentEdit"></epm-edit-social-section>

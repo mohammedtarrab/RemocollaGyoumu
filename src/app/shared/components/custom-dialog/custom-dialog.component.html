@@ -1,0 +1,33 @@
+<!-- <div class="loader">
+  <ng-lottie [options]="loaderSvg" *ngIf="!data"></ng-lottie>
+</div> -->
+<div class="dialog-container" #dialogContainer id="dialog">
+  <div class="dialog-header mat-display-1">
+    <ng-container [ngTemplateOutlet]="headerTemplate"></ng-container>
+    <mat-icon *ngIf="!hideCloseIcon" class="close" svgIcon="close" (click)="closeDialog()"></mat-icon>
+  </div>
+  
+  <div class="section-container" [ngStyle]="{ 'justify-content': centralize ? 'center' : '' }">
+    <div *ngFor="let template of sectionTemplate" class="dialog-section">
+      <ng-container [ngTemplateOutlet]="template"></ng-container>
+    </div>
+    <div
+      class="message-container"
+      [ngStyle]="{ 'justify-content': centralize ? 'center' : '' }"
+      style="font-size: 0.875rem; padding: 0 1rem"
+      *ngIf="messageTemplate">
+      <ng-container [ngTemplateOutlet]="messageTemplate"></ng-container>
+    </div>
+  </div>
+  <div
+    class="dialog-footer"
+    [ngStyle]="{
+      'justify-content': centralizeFooter ? 'center' : 'flex-end',
+      padding: centralizeFooter ? '0' : '0 1.5rem 0 0'
+    }">
+    <button mat-stroked-button color="accent" (click)="closeDialog()" *ngIf="!hideClose">
+      {{ 'close' | translate }}
+    </button>
+    <ng-container [ngTemplateOutlet]="footerTemplate"></ng-container>
+  </div>
+</div>

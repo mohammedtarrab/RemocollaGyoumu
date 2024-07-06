@@ -1,0 +1,62 @@
+:host {
+  width: 100%;
+
+  // * {
+  //   margin-right: 0.4em;
+  // }
+}
+
+.address ::ng-deep {
+  .mat-form-field-infix {
+    width: auto !important;
+  }
+}
+
+.address {
+  display: grid;
+  row-gap: 0.4em;
+  grid-template-columns: repeat(2, 50%);
+  column-gap: 0.4em;
+
+  .search-btn {
+    align-self: flex-end;
+    justify-self: flex-end;
+    margin-bottom: 0.25em;
+  }
+}
+
+.fourth {
+  grid-column: 1/-1;
+}
+
+// @media only screen and (max-width:1600px) {
+//     .select {
+//         width: 30%;
+
+//     }
+
+// }
+
+// @media only screen and (max-width:1500px) {
+//     .select {
+//         width: 30%;
+
+//     }
+
+//     .fourth {
+//         margin-top: 10px !important;
+//     }
+
+// }
+
+// @media only screen and (max-width:1400px) {
+//     .select {
+//         width: 30% !important;
+
+//     }
+
+//     .fourth {
+//         width: 100% !important;
+//     }
+
+// }

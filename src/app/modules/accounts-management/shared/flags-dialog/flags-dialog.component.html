@@ -1,0 +1,36 @@
+<app-custom-dialog
+  [headerTemplate]="headerTemplate"
+  [sectionTemplate]="[body]"
+  [footerTemplate]="footerTemplate"
+  [hideClose]="true">
+  <ng-template #headerTemplate>
+    <p>{{ accessTranslation + '.transaction-status' | translate }}</p>
+  </ng-template>
+  <ng-template #body>
+    <div>
+      <div class="row" (click)="status !== 1 ? matDialogRef.close('approved') : matDialogRef.close()">
+        <mat-icon svgIcon="green_flag_icon" class="mr-05"></mat-icon>
+        <div class="title" [ngClass]="{ selected: status === 1 }">
+          {{ accessTranslation + '.approved' | translate }}
+        </div>
+      </div>
+      <div class="row" (click)="status !== 2 ? matDialogRef.close('underInspection') : matDialogRef.close()">
+        <mat-icon svgIcon="yellow_flag_icon" class="mr-05"></mat-icon>
+        <div class="title" [ngClass]="{ selected: status === 2 }">
+          {{ accessTranslation + '.under-inspection' | translate }}
+        </div>
+      </div>
+      <div class="row" (click)="status !== 3 ? matDialogRef.close('rejected') : matDialogRef.close()">
+        <mat-icon svgIcon="red_flag_icon" class="mr-05"></mat-icon>
+        <div class="title" [ngClass]="{ selected: status === 3 }">
+          {{ accessTranslation + '.rejected' | translate }}
+        </div>
+      </div>
+    </div>
+  </ng-template>
+  <ng-template #footerTemplate>
+    <button mat-stroked-button [color]="'accent'" (click)="matDialogRef.close()">
+      {{ 'buttons.cancel' | translate }}
+    </button>
+  </ng-template>
+</app-custom-dialog>

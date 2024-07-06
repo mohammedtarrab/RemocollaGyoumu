@@ -1,0 +1,108 @@
+<div class="table">
+  <div class="table-header">
+    <span>
+      {{ accessTranslation + '.number' | translate }}
+    </span>
+    <span style="padding-left: 1rem">
+      {{ accessTranslation + '.id' | translate }}
+    </span>
+    <span style="padding-right: 1rem">
+      {{ accessTranslation + '.amount' | translate }}
+    </span>
+    <span>
+      {{ accessTranslation + '.payment-date' | translate }}
+    </span>
+    <span style="padding-left: 1.2rem">
+      {{ accessTranslation + '.issue-date' | translate }}
+    </span>
+    <span class="justify-self-center">
+      {{ accessTranslation + '.payment-status' | translate }}
+    </span>
+    <span style="text-align: center; padding-right: 5px">
+      {{ accessTranslation + '.file' | translate }}
+    </span>
+    <span style="text-align: center">
+      {{ accessTranslation + '.comments' | translate }}
+    </span>
+  </div>
+  <div class="table-body">
+    <div class="no-data" *ngIf="getFormArrayControllers?.length == 0">
+      {{ accessTranslation + '.no-data-to-show' | translate }}
+    </div>
+    <div class="row" *ngFor="let formGroup of getFormArrayControllers; let i = index">
+      <span class="br">{{ formGroup.get('number').value || '' }}</span>
+      <span class="br">{{ formGroup.get('id').value || '' }}</span>
+      <span class="br">{{ (formGroup.get('amount').value | currency: 'JPY' : 'symbol' : '1.0-0') || '' }}</span>
+      <span class="br">
+        {{ (formGroup.get('paymentDate').value | dateTranslate: translate.currentLang : true) || '' }}
+      </span>
+      <span class="br">{{ (formGroup.get('issueDate').value | dateTranslate: translate.currentLang) || '' }}</span>
+      <span class="br justify-self-center">
+        <mat-button-toggle-group
+          *ngIf="+sale.status.value == 2 || +sale.status.value == 4"
+          name="fontStyle"
+          aria-label="date format"
+          (change)="statusChange($event, formGroup)"
+          [formControl]="getStatusFormControl(formGroup)">
+          <mat-button-toggle [value]="1">{{ accessTranslation + '.unpaid' | translate }}</mat-button-toggle>
+          <mat-button-toggle [value]="2">{{ accessTranslation + '.paid' | translate }}</mat-button-toggle>
+        </mat-button-toggle-group>
+      </span>
+      <a
+        *ngIf="formGroup.get('file').value?.link"
+        [href]="formGroup.get('file').value?.link ? formGroup.get('file').value?.link : ''"
+        target="_blank"
+        class="br ellipse-text"
+        [title]="formGroup.get('file')?.value ? getFileName(formGroup.get('file')?.value) : ''">
+        {{ formGroup.get('file')?.value ? getFileName(formGroup.get('file')?.value) : '' }}
+      </a>
+      <span
+        style="text-align: center"
+        *ngIf="!formGroup.get('file').value?.link"
+        class="br ellipse-text"
+        [title]="accessTranslation + '.no-file-chosen' | translate">
+        {{
+          formGroup.get('file')?.value
+            ? getFileName(formGroup.get('file')?.value)
+            : (accessTranslation + '.no-file-chosen' | translate)
+        }}
+      </span>
+
+      <!-- <span
+        *ngIf="!formGroup.get('comment').value"
+        class="br ellipse-text"
+        [title]="formGroup.get('comment').value ? formGroup.get('comment').value : ''">
+        {{ formGroup.get('comment').value ? formGroup.get('comment').value : '' }}
+      </span> -->
+      <span class="br ellipse-text" [title]="formGroup.get('comment').value || ''">
+        {{ formGroup.get('comment').value || '' }}
+      </span>
+      <div *ngIf="+sale.status.value == 2 || +sale.status.value == 4" class="actions-buttons">
+        <button mat-stroked-button color="yellow" (click)="onEditPayment(formGroup)">
+          <mat-icon svgIcon="edit_list"></mat-icon>
+        </button>
+        <button mat-stroked-button color="red" (click)="onDeletePayment(formGroup, i)">
+          <mat-icon svgIcon="delete_bin"></mat-icon>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="pinned-row row">
+    <span>
+      <span class="br">{{ accessTranslation + '.final-bill-amount' | translate }}</span>
+      <span class="br">
+        {{ ': ' + (finalBillAmount || 0 | currency: 'JPY' : 'symbol' : '1.0-0') }}
+      </span>
+    </span>
+    <button
+      *ngIf="+sale.status.value == 2 || +sale.status.value == 4"
+      mat-stroked-button
+      color="add"
+      type="submit"
+      class="add-btn"
+      (click)="onAddPayment()"
+      [matTooltip]="'buttons.add' | translate">
+      <mat-icon svgIcon="add"></mat-icon>
+    </button>
+  </div>
+</div>

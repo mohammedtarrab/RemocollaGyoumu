@@ -1,0 +1,194 @@
+<div class="wrapper">
+  <div class="header">
+    <div class="left">
+      <h4 class="mat-subheading-1 br">
+        {{ customer.accessTranslation + '.new-customer' | translate }}
+      </h4>
+    </div>
+  </div>
+  <form class="body" [formGroup]="customer.customerFormGroup" novalidate>
+    <div class="card first-card grid">
+      <div class="g1">
+        <p>{{ customer.accessTranslation + '.category-1' | translate }}</p>
+        <span class="br">{{ customer.customerFormGroup.value.categoryOne }}</span>
+      </div>
+      <div class="g2">
+        <p>{{ customer.accessTranslation + '.category-2' | translate }}</p>
+        <span class="br">{{ customer.customerFormGroup.value.categoryTwo }}</span>
+      </div>
+      <div class="g3">
+        <p>{{ customer.accessTranslation + '.category-3' | translate }}</p>
+        <span class="br">{{ customer.customerFormGroup.value.categoryThree }}</span>
+      </div>
+      <div class="g1">
+        <p>{{ customer.accessTranslation + '.category-4' | translate }}</p>
+        <span class="br">{{ customer.customerFormGroup.value.categoryFour }}</span>
+      </div>
+      <div class="g2">
+        <p>{{ customer.accessTranslation + '.office-name' | translate }}</p>
+        <span>
+          <mat-form-field appearance="outline" [matTooltip]="'tooltip.enter-office-name' | translate">
+            <mat-label>
+              {{ customer.accessTranslation + '.office-name' | translate }}
+            </mat-label>
+            <input matInput formControlName="officeName" autocomplete="off" />
+            <mat-error>
+              <app-error-viewer [control]="customer.customerFormGroup.get('officeName')"></app-error-viewer>
+            </mat-error>
+          </mat-form-field>
+        </span>
+      </div>
+      <div class="g3">
+        <p>{{ customer.accessTranslation + '.company-representative' | translate }}</p>
+        <span>
+          <mat-form-field appearance="outline" [matTooltip]="'tooltip.enter-company-representative' | translate">
+            <mat-label>
+              {{ customer.accessTranslation + '.company-representative' | translate }}
+            </mat-label>
+            <input matInput formControlName="companyRepresentative" autocomplete="off" />
+            <mat-error>
+              <app-error-viewer [control]="customer.customerFormGroup.get('companyRepresentative')"></app-error-viewer>
+            </mat-error>
+          </mat-form-field>
+        </span>
+      </div>
+    </div>
+    <div class="card second-card" [formGroup]="customer.getFormGroup('customerPaymentDetail')">
+      <h6>{{ customer.accessTranslation + '.payment' | translate }}</h6>
+      <div class="grid">
+        <div class="g1">
+          <p>{{ customer.accessTranslation + '.bank-name' | translate }}</p>
+          <span>
+            <mat-form-field appearance="outline" [matTooltip]="'tooltip.enter-bank-name' | translate">
+              <mat-label>
+                {{ customer.accessTranslation + '.bank-name' | translate }}
+              </mat-label>
+              <input matInput formControlName="bankName" autocomplete="off" />
+              <mat-error>
+                <app-error-viewer
+                  [control]="customer.getFormGroup('customerPaymentDetail').get('bankName')"></app-error-viewer>
+              </mat-error>
+            </mat-form-field>
+          </span>
+        </div>
+        <div class="g2">
+          <p>{{ customer.accessTranslation + '.branch-name' | translate }}</p>
+          <span>
+            <mat-form-field appearance="outline" [matTooltip]="'tooltip.enter-branch-name' | translate">
+              <mat-label>
+                {{ customer.accessTranslation + '.branch-name' | translate }}
+              </mat-label>
+              <input matInput formControlName="branchName" autocomplete="off" />
+              <mat-error>
+                <app-error-viewer
+                  [control]="customer.getFormGroup('customerPaymentDetail').get('branchName')"></app-error-viewer>
+              </mat-error>
+            </mat-form-field>
+          </span>
+        </div>
+        <div class="g3">
+          <p>{{ customer.accessTranslation + '.account-type' | translate }}</p>
+          <span>
+            <mat-form-field appearance="outline" [matTooltip]="'tooltip.enter-account-type' | translate">
+              <mat-label>
+                {{ customer.accessTranslation + '.account-type' | translate }}
+              </mat-label>
+              <input matInput formControlName="accountType" autocomplete="off" />
+              <mat-error>
+                <app-error-viewer
+                  [control]="customer.getFormGroup('customerPaymentDetail').get('accountType')"></app-error-viewer>
+              </mat-error>
+            </mat-form-field>
+          </span>
+        </div>
+        <div class="g1">
+          <p>{{ customer.accessTranslation + '.account-number' | translate }}</p>
+          <span>
+            <mat-form-field appearance="outline" [matTooltip]="'tooltip.enter-account-number' | translate">
+              <mat-label>
+                {{ customer.accessTranslation + '.account-number' | translate }}
+              </mat-label>
+              <input matInput formControlName="accountNumber" autocomplete="off" />
+              <mat-error>
+                <app-error-viewer
+                  [control]="customer.getFormGroup('customerPaymentDetail').get('accountNumber')"></app-error-viewer>
+              </mat-error>
+            </mat-form-field>
+          </span>
+        </div>
+      </div>
+    </div>
+    <div class="card third-card">
+      <h6>{{ customer.accessTranslation + '.contact-details' | translate }}</h6>
+      <div class="grid">
+        <div class="g1">
+          <p>{{ customer.accessTranslation + '.phone-number' | translate }}</p>
+          <span>
+            <mat-form-field appearance="outline" [matTooltip]="'tooltip.enter-phone-number' | translate">
+              <mat-label>
+                {{ customer.accessTranslation + '.phone-number' | translate }}
+              </mat-label>
+              <input matInput formControlName="phoneNumber" autocomplete="off" />
+              <span matSuffix>
+                <mat-icon>phone</mat-icon>
+              </span>
+              <mat-error>
+                <app-error-viewer [control]="customer.customerFormGroup.get('phoneNumber')"></app-error-viewer>
+              </mat-error>
+            </mat-form-field>
+          </span>
+        </div>
+        <div class="g2">
+          <p>{{ customer.accessTranslation + '.fax' | translate }}</p>
+          <span>
+            <mat-form-field appearance="outline" [matTooltip]="'tooltip.enter-fax' | translate">
+              <mat-label>
+                {{ customer.accessTranslation + '.fax' | translate }}
+              </mat-label>
+              <input matInput formControlName="FAX" autocomplete="off" />
+              <mat-error>
+                <app-error-viewer [control]="customer.customerFormGroup.get('FAX')"></app-error-viewer>
+              </mat-error>
+            </mat-form-field>
+          </span>
+        </div>
+        <div class="g3" [formGroup]="customer.getFormGroup('address')">
+          <p>{{ 'address.landline' | translate }}</p>
+          <span>
+            <mat-form-field appearance="outline" [matTooltip]="'tooltip.enter-landline' | translate">
+              <mat-label>
+                {{ customer.accessTranslation + '.landline' | translate }}
+              </mat-label>
+              <input matInput formControlName="landline_number" autocomplete="off" />
+              <span matSuffix>
+                <mat-icon>phone</mat-icon>
+              </span>
+              <mat-error>
+                <app-error-viewer
+                  [control]="customer.getFormGroup('address')?.get('landline_number')"></app-error-viewer>
+              </mat-error>
+            </mat-form-field>
+          </span>
+        </div>
+        <div class="g1">
+          <p>{{ customer.accessTranslation + '.address' | translate }}</p>
+          <app-address
+            [addressForm]="customer.getFormGroup('address')"
+            [prefectures]="customer.windowService.prefectures"></app-address>
+        </div>
+      </div>
+    </div>
+    <div class="card third-card">
+      <h6>{{ customer.accessTranslation + '.agent' | translate }}</h6>
+      <m37-agents-list [agentList]="customer.agents"></m37-agents-list>
+    </div>
+  </form>
+  <div class="buttons">
+    <button mat-stroked-button color="accent" class="bg-white" (click)="cancel()">
+      {{ 'buttons.cancel' | translate }}
+    </button>
+    <button mat-stroked-button color="primary" (click)="add()" [disabled]="customer.customerFormGroup.invalid">
+      {{ 'buttons.save' | translate }}
+    </button>
+  </div>
+</div>

@@ -1,0 +1,55 @@
+<app-custom-dialog
+  [headerTemplate]="headerTemplate"
+  [messageTemplate]="section"
+  [footerTemplate]="footerTemplate"
+  [hideClose]="true"></app-custom-dialog>
+
+<ng-template #headerTemplate>
+  <p class="mat-display-1">{{data.accessTranslation + '.create-new-calendar' | translate}}</p>
+</ng-template>
+<ng-template #section>
+  <div class="mat-typography" *ngIf="data?.isMyCalendar">
+    <p>{{data.accessTranslation + '.are-you-sure-you-want-to-create-this-calendar' | translate}}?</p>
+  </div>
+  <div class="mat-typography" [formGroup]="addCalendarFormGroup" *ngIf="!data?.isMyCalendar">
+    <div class="top">
+      <app-searchable-dropdown
+        [showProperties]="['nameFamilyKanji', 'nameKanji']"
+        [accessTranslation]="data.accessTranslation"
+        [skipReset]="true"
+        [allUsers]="true"
+        [fControl]="getControl()"
+        apiEndpoint="calendar/search/employee"
+        filterOn="employee_name"
+        label="select-an-employee"
+        placeholder="search-for-employee">
+      </app-searchable-dropdown>
+      <button
+        class="color-selector"
+        style="--color: {{addCalendarFormGroup.get('color').value}}"
+        [matMenuTriggerFor]="colors"></button>
+      <mat-menu #colors="matMenu">
+        <div class="colors">
+          <button
+            class="color"
+            *ngFor="let color of ['#d50000', '#f09300', '#7cb342', '#10a0e6', '#b39ddb', '#616161']"
+            style="--color : {{ color }}"
+            (click)="selectColor(color , colors)"></button>
+        </div>
+      </mat-menu>
+    </div>
+  </div>
+</ng-template>
+<ng-template #footerTemplate>
+  <button mat-stroked-button color="accent" class="bg-white" (click)="cancel()">
+    {{ 'buttons.cancel' | translate }}
+  </button>
+  <button
+    mat-stroked-button
+    color="primary"
+    class="bg-white"
+    (click)="save()"
+    [disabled]="!!addCalendarFormGroup? addCalendarFormGroup.invalid : false">
+    {{ 'buttons.create' | translate }}
+  </button>
+</ng-template>

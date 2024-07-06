@@ -1,0 +1,1003 @@
+@use '@angular/material' as mat;
+
+$font-theme: mat.define-typography-config(
+  //! h1 tag
+  $headline:
+    mat.define-typography-level(
+      $font-family: 'Noto Sans JP, sans-serif',
+      $font-weight: 300,
+      $font-size: 60px,
+      $line-height: 1,
+      $letter-spacing: normal,
+    ),
+  //! h2 tag
+  $title:
+    mat.define-typography-level(
+      $font-family: 'Noto Sans JP, sans-serif',
+      $font-weight: 300,
+      $font-size: 48px,
+      $line-height: 1,
+      $letter-spacing: normal,
+    ),
+  //! h3 tag
+  $subheading-2:
+    mat.define-typography-level(
+      $font-family: 'Noto Sans JP, sans-serif',
+      $font-weight: 400,
+      $font-size: 34px,
+      $line-height: 1,
+      $letter-spacing: normal,
+    ),
+  //! h4 tag
+  $subheading-1:
+    mat.define-typography-level(
+      $font-family: 'Noto Sans JP, sans-serif',
+      $font-weight: 500,
+      $font-size: 24px,
+      $line-height: 1,
+      $letter-spacing: normal,
+    ),
+  //! Caption  to include it you must put class mat-caption
+  $caption:
+    mat.define-typography-level(
+      $font-family: 'Noto Sans JP, sans-serif',
+      $font-weight: 400,
+      $font-size: 12px,
+      $line-height: 1,
+      $letter-spacing: normal,
+    ),
+  //! Subtitle 1 to include it you must put class mat-display-1
+  $display-1:
+    mat.define-typography-level(
+      $font-family: 'Noto Sans JP, sans-serif',
+      $font-weight: 700,
+      $font-size: 16px,
+      $line-height: 1,
+      $letter-spacing: normal,
+    ),
+  //! Subtitle 2 to include it you must put class mat-display-2
+  $display-2:
+    mat.define-typography-level(
+      $font-family: 'Noto Sans JP, sans-serif',
+      $font-weight: 700,
+      $font-size: 14px,
+      $line-height: 1,
+      $letter-spacing: normal,
+    ),
+  //! p tag
+  $body-1:
+    mat.define-typography-level(
+      $font-family: 'Noto Sans JP, sans-serif',
+      $font-weight: 500,
+      $font-size: 16px,
+      $line-height: 1,
+      $letter-spacing: normal,
+    ),
+  $body-2:
+    mat.define-typography-level(
+      $font-family: 'Noto Sans JP, sans-serif',
+      $font-weight: 400,
+      $font-size: 14px,
+      $line-height: 1,
+      $letter-spacing: normal,
+    ),
+  $button:
+    mat.define-typography-level(
+      $font-family: 'Noto Sans JP, sans-serif',
+      $font-weight: 400,
+      $font-size: 14px,
+      $line-height: 1,
+      $letter-spacing: normal,
+    ),
+  $input:
+    mat.define-typography-level(
+      $font-family: 'Noto Sans JP, sans-serif',
+      $font-weight: 400,
+      $font-size: 11px,
+      $line-height: 1,
+      $letter-spacing: normal,
+    )
+);
+@include mat.core($font-theme);
+
+$primary-palette: (
+  50: #85e8d6,
+  100: #69e3cd,
+  200: #50dec4,
+  300: #39dabc,
+  400: #27d3b3,
+  500: var(--primaryColor),
+  600: #20ad93,
+  700: #1d9c84,
+  800: #1a8c77,
+  900: #177e6b,
+  contrast: (
+    50: white,
+    100: white,
+    200: white,
+    300: white,
+    400: white,
+    500: white,
+    600: white,
+    700: white,
+    800: white,
+    900: white,
+  ),
+);
+$accent-palette: (
+  50: #d7dae6,
+  100: #bfc2cc,
+  200: #9c9da6,
+  300: #919299,
+  400: #797a80,
+  500: var(--accentColor),
+  600: #5c5d61,
+  700: #4e4e52,
+  800: #3a3a3d,
+  900: #353538,
+  contrast: (
+    50: white,
+    100: white,
+    200: white,
+    300: white,
+    400: white,
+    500: white,
+    600: white,
+    700: white,
+    800: white,
+    900: white,
+  ),
+);
+$warn-palette: (
+  50: #f58679,
+  100: #f37263,
+  200: #f15f4e,
+  300: #ef4e3b,
+  400: #ee3e29,
+  500: var(--errorColor),
+  600: #e12812,
+  700: #d12511,
+  800: #c22210,
+  900: #b4200f,
+  contrast: (
+    50: white,
+    100: white,
+    200: white,
+    300: white,
+    400: white,
+    500: white,
+    600: white,
+    700: white,
+    800: white,
+    900: white,
+  ),
+);
+$delete-palette: (
+  50: #f58679,
+  100: #f37263,
+  200: #f15f4e,
+  300: #ef4e3b,
+  400: #ee3e29,
+  500: #ee5a49,
+  600: #e12812,
+  700: #d12511,
+  800: #c22210,
+  900: #b4200f,
+  contrast: (
+    50: white,
+    100: white,
+    200: white,
+    300: white,
+    400: white,
+    500: white,
+    600: white,
+    700: white,
+    800: white,
+    900: white,
+  ),
+);
+
+$success-palette: (
+  50: #c7ebcc,
+  100: #b2e4b9,
+  200: #9edda7,
+  300: #8cd796,
+  400: #7bd186,
+  500: var(--successColor),
+  600: #5bc568,
+  700: #4cc05a,
+  800: #41b84f,
+  900: #3cab49,
+  contrast: (
+    50: white,
+    100: white,
+    200: white,
+    300: white,
+    400: white,
+    500: white,
+    600: white,
+    700: white,
+    800: white,
+    900: white,
+  ),
+);
+
+$my-primary: mat.define-palette($primary-palette);
+$my-accent: mat.define-palette($accent-palette);
+$my-warn: mat.define-palette($warn-palette);
+$my-success: mat.define-palette($success-palette);
+$my-delete: mat.define-palette($delete-palette);
+
+$my-theme: mat.define-light-theme(
+  (
+    color: (
+      primary: $my-primary,
+      accent: $my-accent,
+      warn: $my-warn,
+      success: $my-success,
+      delete: $my-delete,
+    ),
+  )
+);
+@include mat.all-component-themes($my-theme);
+
+.mat-stroked-button.mat-success {
+  border: solid 1px #6bcb77 !important;
+  color: #6bcb77;
+}
+
+.mat-stroked-button.mat-primary {
+  //border: solid 1px #23c0a3 !important;
+  background-color: var(--primaryColor) !important;
+  color: white !important;
+  circle {
+    stroke: white;
+  }
+  path {
+    fill: white !important;
+  }
+
+  line {
+    stroke: white !important;
+  }
+}
+
+.bg-white {
+  background-color: #fff;
+}
+
+.mat-stroked-button.mat-warn {
+  border: solid 1px #dc3545 !important;
+}
+
+// .mat-button-disabled {
+//   opacity: 0.5 !important;
+// }
+
+.mat-stroked-button.mat-accent {
+  border: solid 1px #707176 !important;
+}
+
+.mat-stroked-button:is(mat-success, .mat-warn, .mat-accent, .mat-primary) {
+  min-width: 100px !important;
+  width: fit-content !important;
+  padding: 0px 10px;
+
+  &[disabled='true'] {
+    opacity: 0.5;
+  }
+}
+
+.mat-stroked-button.mat-next {
+  background-color: var(--white) !important;
+  border: 2px solid var(--primaryColor);
+  color: var(--primaryColor);
+}
+
+.mat-stroked-button:is(
+    .mat-print,
+    .mat-next,
+    .mat-back,
+    .mat-add,
+    .mat-save,
+    .mat-red,
+    .mat-red-chat,
+    .mat-yellow,
+    .mat-green,
+    .mat-gray,
+    .mat-menu,
+    .mat-delete-bin
+  ) {
+  &[disabled='true'] {
+    opacity: 0.5;
+  }
+
+  min-width: 40px !important;
+  width: 40px !important;
+  height: 40px !important;
+  line-height: 0 !important;
+  padding: 0px !important;
+  border-radius: 8px !important;
+  scale: 0.8 !important;
+}
+
+.mat-stroked-button.mat-dynamic-39 {
+  background-color: var(--primaryColor);
+  color: white;
+}
+
+.mat-stroked-button.mat-back {
+  background-color: transparent !important;
+  border: 2px solid var(--accentColor);
+  color: var(--accentColor);
+}
+
+.mat-stroked-button.mat-print {
+  background-color: transparent !important;
+  border: 2px solid var(--accentColor);
+  color: var(--accentColor);
+}
+
+.mat-stroked-button.mat-close-dialog {
+  min-width: 33px !important;
+  width: 33px;
+  height: 38px;
+  line-height: 0 !important;
+  padding: 0px !important;
+  border-radius: 8px;
+  scale: 1.02;
+}
+
+@media (max-width: 1600px) {
+  .mat-stroked-button.mat-add,
+  .mat-stroked-button.mat-save,
+  .mat-stroked-button.mat-gray,
+  .mat-stroked-button.mat-red,
+  .mat-stroked-button.mat-yellow,
+  .mat-stroked-button.mat-red-chat,
+  .mat-stroked-button.mat-green,
+  .mat-stroked-button.mat-menu,
+  .mat-stroked-button.mat-delete-bin {
+    scale: 0.8;
+  }
+}
+
+.mat-stroked-button.mat-add {
+  // background-color: transparent !important;
+  border-color: var(--primaryColor);
+  color: var(--primaryColor);
+}
+
+.mat-stroked-button.mat-gray {
+  background-color: transparent !important;
+  border: 2px solid #707176;
+  color: #707176;
+}
+
+.mat-stroked-button.mat-save {
+  background-color: transparent !important;
+  border: 2px solid var(--primaryColor);
+  color: var(--primaryColor);
+}
+
+.mat-stroked-button.mat-yellow {
+  background: #fffdf5;
+  border: solid 1px #ceb35e;
+  color: #ceb35e !important;
+}
+
+.mat-stroked-button.mat-green {
+  background: var(--primaryColor);
+  border: solid 1px var(--primaryColor);
+  color: var(--primaryColor) !important;
+}
+
+.mat-stroked-button.mat-red-chat {
+  background: var(--statusRed);
+  border: solid 1px #ee5a49;
+  color: #ee5a49 !important;
+}
+
+.mat-stroked-button.mat-menu {
+  background: #fffdf5 !important;
+  border: solid 1px var(--primaryColor) !important;
+  color: var(--primaryColor) !important;
+}
+
+.mat-stroked-button.mat-delete-bin {
+  background: #fffdf5 !important;
+  border: solid 1px var(--statusRed) !important;
+  color: var(--statusRed) !important;
+}
+
+.mat-stroked-button.mat-red,
+.mat-stroked-button.mat-delete,
+.mat-stroked-button.mat-delete-bin {
+  background: #fef2f0;
+  border: solid 1px #ee5a49;
+  color: #ee5a49 !important;
+}
+
+.mat-white {
+  background-color: var(--white);
+}
+
+.primary {
+  color: var(--primaryColor);
+}
+
+.accent {
+  color: var(--accentColor);
+}
+
+.green {
+  font-weight: 700;
+  color: var(--m4Head) !important;
+}
+
+.warn {
+  color: var(--errorColor);
+}
+
+.bg-primary {
+  background-color: var(--primaryColor);
+}
+
+.bg-accent {
+  background-color: var(--accentColor);
+}
+
+.bg-warn {
+  background-color: var(--errorColor);
+}
+
+.mat-title,
+.mat-headline,
+.mat-display-1,
+.mat-display-2,
+.mat-body-1,
+.mat-body-2,
+.mat-subheading-1,
+.mat-subheading-2,
+.mat-button,
+.caption {
+  margin: 0 !important;
+}
+
+.mat-subheading-1,
+.mat-subheading-2 {
+  color: var(--accentColor);
+}
+
+::ng-deep {
+  .mat-tooltip {
+    z-index: 1;
+    background-color: #616161 !important;
+    color: white !important;
+    padding: 10px !important;
+    border-radius: 4px;
+    font-size: 14px !important;
+    z-index: 10000;
+    line-height: 1.2em;
+    opacity: 1 !important;
+    letter-spacing: 0 !important;
+  }
+
+  .mat-form-field-label {
+    color: var(--primaryColor);
+  }
+
+  .mat-form-field-disabled {
+    .mat-form-field-outline {
+      border: solid var(--accentColor) 1px !important;
+    }
+
+    label {
+      color: var(--accentColor) !important;
+
+      mat-label {
+        background-color: var(--white);
+      }
+    }
+  }
+
+  .mat-form-field-appearance-outline .mat-form-field-outline {
+    background-color: white;
+    border-radius: 5px;
+  }
+
+  .mat-form-field {
+    // margin: 0 !important;
+    line-height: unset !important;
+    color: var(--accentColor);
+  }
+
+  .mat-form-field-appearance-outline .mat-form-field-outline,
+  .mat-select-arrow {
+    color: var(--primaryColor);
+  }
+
+  // .mat-select-value-text,
+  // .mat-option-text {
+  //   color: var(--accentColor);
+  // }
+
+  .mat-card > :last-child:not(.mat-card-footer),
+  .mat-card-content > :last-child:not(.mat-card-footer) {
+    margin-bottom: 12px !important;
+  }
+
+  // style checkbox buttons
+  .mat-checkbox-indeterminate.mat-primary .mat-checkbox-background,
+  .mat-checkbox-checked.mat-primary .mat-checkbox-background {
+    background-color: var(--primaryColor) !important;
+  }
+
+  .mat-checkbox-background,
+  .mat-checkbox-frame {
+    border-radius: 4px !important;
+  }
+
+  .mat-checkbox {
+    font-family: unset !important;
+  }
+
+  // style slide toggle
+  .mat-slide-toggle.mat-primary.mat-checked .mat-slide-toggle-thumb {
+    background-color: #fff !important;
+  }
+
+  .mat-slide-toggle-thumb {
+    height: 14px !important;
+    width: 14px !important;
+    border-radius: 3px !important;
+    display: block !important;
+  }
+
+  .mat-slide-toggle-bar {
+    height: 20px !important;
+    border-radius: 4px !important;
+  }
+
+  .mat-slide-toggle-thumb-container {
+    width: 14px !important;
+    height: 14px !important;
+    top: 0.18rem !important;
+    left: 3px !important;
+  }
+
+  // Material Chips Styles
+  .mat-chip-list-wrapper {
+    margin: 0px !important;
+  }
+
+  .chips-box {
+    padding: 7px 8px !important;
+    min-height: 25px !important;
+    font-size: 11px !important;
+  }
+
+  .only-read-chips .mat-chip-list-wrapper {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    margin: -4px;
+    max-height: 36px;
+    overflow: hidden;
+    padding: 0px 5px !important;
+    border: solid 1px var(--primaryColor) !important;
+    border-radius: 5px !important;
+  }
+
+  .mat-chip {
+    font-size: 11px !important;
+  }
+
+  mat-icon {
+    color: var(--primaryColor) !important;
+    scale: 0.8;
+    // width: 20px !important;
+    // height: 18px !important;
+  }
+
+  .mat-icon-plus {
+    scale: 0.75;
+  }
+
+  button.mat-icon-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .mat-step-header .mat-step-icon-selected,
+  .mat-step-header .mat-step-icon-state-done,
+  .mat-step-header .mat-step-icon-state-edit {
+    background-color: var(--primaryColor) !important;
+  }
+
+  .ag-header-group-cell {
+    color: var(--headColor);
+    display: flex;
+    justify-content: flex-start !important;
+    font-weight: 700;
+    line-height: 1.5em;
+    text-align: start;
+    font-size: 1rem !important;
+  }
+
+  // Styling Material Dialog
+  .mat-dialog-container {
+    border-radius: 10px !important;
+    padding: 0px !important;
+  }
+
+  .backdropBackground {
+    backdrop-filter: blur(2px);
+    background-color: #6868685d;
+  }
+
+  .mat-drawer {
+    width: 300px;
+    height: 90%;
+    padding: 20px;
+    border-radius: var(--borderRadius);
+    box-shadow: var(--cardBoxShadow) !important;
+  }
+
+  // Material Error Message
+  .mat-error {
+    font-size: 12px !important;
+    padding: 6px 4px;
+  }
+
+  // .mat-form-field-subscript-wrapper {
+  //   margin-top: 15px;
+  // }
+
+  // Material Card Styles
+  .mat-card {
+    padding-left: 16px;
+    padding-right: 16px;
+    padding-top: 16px;
+    padding-bottom: 0px !important;
+  }
+
+  .mat-card-title {
+    font-size: 17px;
+    font-weight: 500;
+  }
+
+  // Material List Styles
+  .list-headers {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--headColor);
+    height: 35px !important;
+  }
+
+  .mat-list-item:not(.list-headers) {
+    height: 30px !important;
+    font-size: 14px;
+  }
+
+  .mat-drawer-backdrop {
+    opacity: 0 !important;
+    background-attachment: unset !important;
+  }
+
+  .mat-drawer-backdrop.mat-drawer-shown {
+    opacity: 0 !important;
+    background-attachment: unset !important;
+  }
+
+  .mat-form-field-appearance-outline .mat-form-field-subscript-wrapper {
+    padding: 0 !important;
+    border-radius: 0 0 5px 5px;
+    z-index: 3;
+    width: 100%;
+    background: #ffdddd;
+    margin-top: -0.2rem;
+    white-space: pre-line;
+    top: 100%;
+  }
+
+  .mat-form-field-appearance-outline .mat-form-field-flex {
+    z-index: 2;
+  }
+
+  .mat-form-field-prefix {
+    left: -2px !important;
+    top: 2px !important;
+  }
+
+  .mat-form-field-appearance-outline.mat-form-field-can-float.mat-form-field-should-float .mat-form-field-label,
+  .mat-form-field-appearance-outline.mat-form-field-can-float
+    .mat-input-server:focus
+    + .mat-form-field-label-wrapper
+    .mat-form-field-label {
+    transform: translateY(-1.2em) scale(0.75) !important;
+  }
+
+  .mat-form-field-appearance-outline .mat-select-arrow-wrapper {
+    transform: unset !important;
+  }
+
+  .mat-form-field-appearance-outline:not(.textarea) .mat-form-field-flex {
+    height: 40px;
+    max-height: 50px;
+    font-size: 13px;
+    padding: 3px 10px;
+    align-items: center;
+    display: flex;
+    column-gap: 0.2em;
+  }
+
+  .mat-form-field-wrapper {
+    padding-bottom: 0px;
+  }
+
+  .mat-form-field.ng-invalid.ng-untouched:not(.disabled) {
+    .mat-form-field-appearance-outline .mat-form-field-subscript-wrapper {
+      display: none !important;
+    }
+
+    .mat-form-field-label,
+    .mat-form-field-outline-thick {
+      color: var(--primaryColor) !important;
+    }
+
+    .mat-select.mat-select-invalid .mat-select-arrow {
+      color: var(--primaryColor) !important;
+    }
+
+    .mat-error {
+      display: none !important;
+    }
+  }
+
+  .mat-select-panel .mat-optgroup-label,
+  .mat-select-panel .mat-option {
+    font-family:
+      Noto Sans JP,
+      sans-serif !important;
+  }
+}
+
+// If you wanna see it 😁
+.mat-chip-selected {
+  display: flex;
+  justify-content: center;
+  min-width: 80px;
+  // font-size: 16px !important;
+}
+
+.mat-chip {
+  font-size: 12px !important;
+}
+
+.mat-form-field-infix {
+  border-top: 0.3em solid transparent;
+}
+
+mat-label {
+  font-size: 14px;
+}
+
+.mat-custom-caption {
+  display: flex;
+  font-weight: 600;
+  color: var(--m4Head);
+  text-align: start;
+}
+
+.mat-drawer-container {
+  background-color: unset !important;
+}
+
+.mat-form-field-appearance-outline .mat-form-field-infix {
+  padding: 0.7em 0em;
+}
+
+// mat-form-field.mat-form-field.mat-form-field-appearance-outline
+//   > div.mat-form-field-wrapper
+//   > div.mat-form-field-flex
+//   > div.mat-form-field-infix
+//   > span.mat-form-field-label-wrapper {
+//   top: -1.2em;
+// }
+
+// .mat-form-field-wrapper {
+//   padding-bottom: 0px;
+// }
+
+// .mat-form-field-appearance-outline .mat-form-field-flex {
+//   // height: 35px;
+//   // max-height: 35px;
+//   font-size: 16px;
+//   padding: 3px 10px !important;
+//   align-items: center !important;
+//   display: flex;
+//   column-gap: 0.2em;
+// }
+
+// .mat-form-field {
+//   span {
+//     font-size: 13px !important;
+//   }
+// }
+
+// .mat-form-field-appearance-outline .mat-form-field-prefix,
+// .mat-form-field-appearance-outline .mat-form-field-suffix {
+//   top: 0.2em !important;
+// }
+
+// mat-form-field.mat-form-field.mat-form-field-appearance-outline
+//   > div.mat-form-field-wrapper
+//   > div.mat-form-field-flex
+//   > div.mat-form-field-infix {
+//   padding: 0rem 0rem 0.4em 0rem;
+//   font-size: 13px !important;
+
+//   > span.mat-form-field-label-wrapper {
+//     top: -1.5em;
+//   }
+
+//   .mat-form-field-appearance-outline .mat-form-field-wrapper {
+//     padding: 0 !important;
+//   }
+// }
+
+// .mat-select-trigger {
+//   // height: 100% !important;
+//   margin-top: 5px !important;
+// }
+
+.mat-select-min-line {
+  font-size: 500 !important;
+}
+
+// .mat-select-value {
+//   height: 23px;
+//   margin-top: 3px;
+//   // margin-top: 4px;
+// }
+
+.mat-select-value-text {
+  // min-height: 30px;
+  // display: flex;
+  // align-items: center;
+  line-height: 2em;
+}
+
+// .mat-select-min-line {
+//   display: flex;
+//   align-items: center;
+// }
+
+// mat-select {
+//   height: 16px;
+// }
+
+// mat-form-field.mat-form-field.mat-form-field-appearance-outline.mat-form-field-type-mat-select
+//   > div.mat-form-field-wrapper
+//   > div.mat-form-field-flex
+//   > div.mat-form-field-infix {
+//   padding: 0rem 0rem 0.6em 0rem;
+// }
+
+// .mat-form-field-appearance-outline.mat-form-field-can-float.mat-form-field-should-float .mat-form-field-label {
+//   transform: translateY(-1.1em) scale(0.75);
+//   width: 133.33333%;
+// }
+
+// mat-icon-stepper selected color change
+
+//input outline color
+// .mat-form-field-appearance-outline .mat-form-field-outline {
+//   color: var(--primaryColor) !important;
+//   background-color: var(--white);
+//   border-radius: var(--borderRadius);
+//   // opacity: 1!important;
+// }
+
+// .mat-selected {
+//   color: var(--primaryColor) !important;
+// }
+
+//mat-input focused color
+// .mat-form-field-appearance-outline.mat-focused .mat-form-field-outline-thick {
+//   color: var(--primaryColor) !important;
+// }
+
+// mat-input caret color
+
+// mat-label normal state style
+// .mat-form-field-label {
+//   color: var(--primaryColor) !important;
+// }
+
+// mat-label focused style
+// .mat-form-field.mat-focused .mat-form-field-label {
+//   color: var(--primaryColor) !important;
+// }
+
+// mat-label error style
+// .mat-form-field.mat-form-field-invalid .mat-form-field-label {
+//   color: var(--errorColor) !important;
+// }
+
+// .mat-form-field .mat-select.mat-select-invalid .mat-select-arrow {
+//   color: var(--errorColor) !important;
+// }
+
+// .mat-select-arrow {
+//   color: var(--primaryColor) !important;
+// }
+
+// mat-input error caret color
+// .mat-form-field-invalid .mat-input-element,
+// .mat-warn .mat-input-element {
+//   caret-color: var(--primaryColor) !important;
+// }
+
+// mat-input error outline color
+// .mat-form-field-appearance-outline.mat-form-field-invalid.mat-form-field-invalid .mat-form-field-outline-thick {
+//   color: var(--errorColor) !important;
+//   opacity: 0.8 !important;
+// }
+
+// .mat-form-field-empty.mat-form-field-label {
+//   color: var(--primaryColor) !important;
+// }
+
+// .mat-form-field-underline {
+//   background-color: var(--primaryColor) !important;
+// }
+
+// .mat-form-field {
+//   width: 100%;
+//   max-width: 100%;
+//   font-size: 14px;
+// }
+
+// .mat-form-field-appearance-outline .mat-select-arrow-wrapper {
+//   transform: translateY(-5%) !important;
+// }
+
+// .mat-form-field-hide-placeholder .mat-select-placeholder {
+//   height: 24px;
+// }
+
+// .mat-form-field-infix {
+//   bottom: 2px !important;
+// }
+
+// .mat-label {
+//   color: var(--primaryColor) !important;
+// }
+
+// .mat-form-field-label {
+//   color: var(--primaryColor) !important;
+//   top: 1.25em !important;
+//   font-size: 15px !important;
+//   height: 25px !important;
+// }
+
+// .mat-form-field-appearance-outline.mat-form-field-can-float.mat-form-field-should-float .mat-form-field-label {
+//   transform: translateY(-1em) scale(0.75) !important;
+// }
+
+// .mat-form-field.mat-form-field.mat-form-field-appearance-outline
+//   > div.mat-form-field-wrapper
+//   > div.mat-form-field-flex
+//   > div.mat-form-field-infix
+//   > span.mat-form-field-label-wrapper {
+//   top: -1em !important;
+// }
+
+// .mat-option.mat-active {
+//   background: rgba(0, 0, 0, 0.1);
+//   color: rgba(0, 0, 0, 0.87);
+// }

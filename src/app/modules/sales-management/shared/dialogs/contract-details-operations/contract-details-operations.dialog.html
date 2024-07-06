@@ -1,0 +1,76 @@
+<app-custom-dialog
+  [headerTemplate]="headerTemplate"
+  [messageTemplate]="section"
+  [footerTemplate]="footerTemplate"
+  [hideClose]="true"></app-custom-dialog>
+
+<ng-template #headerTemplate>
+  <p class="mat-display-1" *ngIf="data.editMode">{{data.accessTranslation + '.edit-contract-details' | translate}}</p>
+  <p class="mat-display-1" *ngIf="!data.editMode">{{data.accessTranslation + '.add-contract-details' | translate}}</p>
+</ng-template>
+<ng-template #section>
+  <mat-spinner style="margin: auto" [diameter]="30" matSuffix *ngIf="loader"></mat-spinner>
+  <div class="mat-typography grid" [formGroup]="contractDetailsOperationsFormGroup" *ngIf="!loader">
+    <div class="row">
+      <app-date-picker
+        [matTooltip]=" 'tooltip.set-start-date' |translate"
+        class="date-picker"
+        [control]="contractDetailsOperationsFormGroup.get('constructionStartDate')"
+        [name]="data.accessTranslation + '.construction-start-date' | translate"></app-date-picker>
+      <app-date-picker
+        class="date-picker"
+        [matTooltip]="contractDetailsOperationsFormGroup.get('constructionEndDate').disabled ? '':('tooltip.set-end-date' |translate)"
+        [control]="contractDetailsOperationsFormGroup.get('constructionEndDate')"
+        [name]="data.accessTranslation + '.construction-end-date' | translate"
+        [disabled]="!contractDetailsOperationsFormGroup.get('constructionStartDate').value"></app-date-picker>
+    </div>
+    <div class="row">
+      <app-date-picker
+        class="date-picker"
+        [matTooltip]=" 'tooltip.set-contract-date' |translate"
+        [control]="contractDetailsOperationsFormGroup.get('contractDate')"
+        [name]="data.accessTranslation + '.contract-date' | translate"></app-date-picker>
+
+      <mat-form-field appearance="outline">
+        <mat-label> {{data.accessTranslation + '.amount' | translate}} </mat-label>
+        <input
+          type="text"
+          matInput
+          formControlName="amount"
+          autocomplete="off"
+          [matTooltip]=" 'tooltip.enter-amount' |translate" />
+        <span matPrefix>¥</span>
+        <mat-error>
+          <app-error-viewer [control]="contractDetailsOperationsFormGroup.get('amount')"> </app-error-viewer>
+        </mat-error>
+      </mat-form-field>
+    </div>
+    <div class="single-row">
+      <mat-form-field appearance="outline" class="textarea">
+        <mat-label> {{ data.accessTranslation + '.summary' | translate }} </mat-label>
+        <textarea
+          matInput
+          autocomplete="off"
+          formControlName="summary"
+          rows="11"
+          [matTooltip]=" 'tooltip.enter-summary' |translate"></textarea>
+        <mat-error
+          ><app-error-viewer [control]="contractDetailsOperationsFormGroup.get('summary')"></app-error-viewer
+        ></mat-error>
+      </mat-form-field>
+    </div>
+  </div>
+</ng-template>
+<ng-template #footerTemplate>
+  <button mat-stroked-button color="accent" class="bg-white" (click)="cancel()">
+    {{ 'buttons.cancel' | translate }}
+  </button>
+  <button
+    mat-stroked-button
+    color="primary"
+    class="bg-white"
+    (click)="save()"
+    [disabled]="contractDetailsOperationsFormGroup.invalid">
+    {{ 'buttons.save' | translate }}
+  </button>
+</ng-template>

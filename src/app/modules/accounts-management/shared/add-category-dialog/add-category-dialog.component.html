@@ -1,0 +1,37 @@
+<app-custom-dialog
+  [headerTemplate]="headerTemplate"
+  [sectionTemplate]="[body]"
+  [footerTemplate]="footerTemplate"
+  [hideClose]="true">
+  <ng-template #headerTemplate>
+    <p>{{ accessTranslation + '.add-new-category' | translate }}</p>
+  </ng-template>
+  <ng-template #body>
+    <div [formGroup]="categoryForm">
+      <div class="row-data">
+        <h4 class="mat-body-1">{{ accessTranslation + '.color' | translate }}</h4>
+        <app-color-picker [colorControl]="categoryForm?.get('color')"></app-color-picker>
+      </div>
+      <div class="row-data">
+        <h4 class="mat-body-1">{{ accessTranslation + '.name' | translate }}</h4>
+        <mat-form-field appearance="outline" class="w-50">
+          <mat-label> {{ accessTranslation + '.name' | translate }} </mat-label>
+          <input matInput autocomplete="off" formControlName="name" />
+          <mat-error><app-error-viewer [control]="categoryForm?.get('name')"></app-error-viewer></mat-error>
+        </mat-form-field>
+      </div>
+    </div>
+  </ng-template>
+  <ng-template #footerTemplate>
+    <button mat-stroked-button [color]="'accent'" (click)="matDialogRef.close()">
+      {{ 'buttons.cancel' | translate }}
+    </button>
+    <button
+      mat-stroked-button
+      [color]="categoryForm.invalid ? 'accent' : 'primary'"
+      [disabled]="categoryForm.invalid"
+      (click)="matDialogRef.close(categoryForm.value)">
+      {{ 'buttons.save' | translate }}
+    </button>
+  </ng-template>
+</app-custom-dialog>

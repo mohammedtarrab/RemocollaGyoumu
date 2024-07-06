@@ -1,0 +1,31 @@
+<div class="mat-typography group-edit">
+  <div class="mb-3 group-section">
+    <div class="mat-display-1">{{ accessTranslation + '.name' | translate }}:</div>
+    <span class="accent br group-name">
+      <div class="color" [style.--color]="data.color"></div>
+      {{ data.name }}
+    </span>
+  </div>
+  <div class="mb-3 group-section">
+    <div class="mat-display-1 key">{{ accessTranslation + '.description' | translate }}:</div>
+    <div class="accent br">
+      {{ data.description }}
+    </div>
+  </div>
+  <div class="mb-3 group-section">
+    <div class="header-table-list mat-display-1">
+      <div class="header-icon mb-05">{{ accessTranslation + '.users' | translate }} ( {{ data.user_id.length }} )</div>
+    </div>
+    <um-users-table [data]="data.user_id"></um-users-table>
+  </div>
+  <div class="mb-3 group-section">
+    <div class="mat-display-1 role first">{{ accessTranslation + '.roles' | translate }}:</div>
+    <div class="group-roles">
+      <div class="second">
+        <div *ngFor="let role of getSelectedRoles(); let i = index" class="body-1 role-border accent">
+          {{ i == getSelectedRoles().length - 1 ? role.title : ' ' + role.title + '  ' + '-' }}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,25 @@
+{
+  "$schema": "../node_modules/@angular-devkit/schematics/collection-schema.json",
+  "schematics": {
+    "ag-grid": {
+      "description": "Ag Grid",
+      "factory": "./ag-grid/index#agGrid",
+      "schema": "./ag-grid/schema.json"
+    },
+    "generate-module": {
+      "description": "Generate module",
+      "factory": "./generate-module/index#generateModule",
+      "schema": "./generate-module/schema.json"
+    },
+    "generate-dialog": {
+      "description": "Generate dialog.",
+      "factory": "./generate-dialog/index#generateDialog",
+      "schema": "./generate-dialog/schema.json"
+    },
+    "header-cell": {
+      "description": "A blank schematic.",
+      "factory": "./header-cell/index#headerCell",
+      "schema": "./header-cell/schema.json"
+    }
+  }
+}

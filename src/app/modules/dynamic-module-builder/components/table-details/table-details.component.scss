@@ -1,0 +1,93 @@
+.table-details-container {
+    display: flex;
+    flex-direction: column;
+    row-gap: 1rem;
+    margin-top: 16px;
+
+    .custom-btn {
+        margin-left: auto;
+        height: 40px !important;
+    }
+
+    .table-header {
+        display: flex;
+        align-items: center;
+        // justify-content: center;
+        column-gap: 5rem;
+        background: white;
+        padding: 16px;
+        border-radius: 5px;
+    }
+
+    .table-prop {
+        display: flex;
+        align-items: center;
+        column-gap: 0.5em;
+
+    }
+
+    .table-fields {
+        display: flex;
+        flex-direction: column;
+        overflow-x: auto;
+        width: 100%;
+        padding: 0px 24px;
+        background-color: white;
+        padding-bottom: 16px;
+        padding-top: 12px;
+        border-radius: 5px;
+
+
+        .table-fields-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+
+        }
+
+        .table-fields-grid {
+            display: grid;
+            margin: 8px 0px;
+            column-gap: 1em;
+            row-gap: 1em;
+            grid-template-columns: repeat(6, 1fr);
+            align-items: center;
+
+            ::ng-deep {
+                .only-read-chips .mat-chip-list-wrapper {
+                    min-height: 36px !important;
+                }
+            }
+
+            // padding-bottom: 16px;
+            p {
+                margin: 0;
+                margin-bottom: 6px;
+            }
+
+
+        }
+
+        .grid-row-header {
+            border-bottom: 1px solid var(--primaryColor);
+        }
+    }
+
+    p {
+        color: var(--m4Head);
+        font-size: 1rem;
+        // padding: 0.5rem 0;
+
+        font-weight: 500;
+
+        word-break: break-all;
+    }
+
+    span {
+        color: var(--accentColor);
+        word-break: break-all;
+        margin: 10px 0px;
+    }
+
+}

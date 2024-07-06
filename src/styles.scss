@@ -1,0 +1,284 @@
+// Variables
+@import 'assets/styles/__variables';
+// Mixins
+@import 'assets/styles/__mixins';
+// Helpers
+@import 'assets/styles/__helpers';
+// Angular Material
+@import 'assets/styles/material.scss';
+// Ag-grid
+@import 'assets/styles/ag-grid.scss';
+@import 'ag-grid-community/styles/ag-grid.css';
+
+html,
+body {
+  background-color: var(--backgroundColor);
+  color: var(--textColor);
+  height: 100vh;
+  margin: 0px;
+  padding: 0px;
+  -webkit-overflow-scrolling: touch;
+  font-family:
+    Noto Sans JP,
+    sans-serif !important;
+  letter-spacing: 2px;
+}
+
+body,
+* {
+  font-family:
+    Noto Sans JP,
+    sans-serif !important;
+  box-sizing: border-box;
+  scrollbar-width: thin;
+  scrollbar-color: var(--primaryColor) var(--white);
+}
+
+::ng-deep .tooltip {
+  position: absolute;
+  width: max-content;
+  z-index: 1;
+  background-color: #616161;
+  color: white !important;
+  padding: 10px;
+  border-radius: 4px;
+  font-size: 14px !important;
+  z-index: 10000;
+  line-height: 1;
+  opacity: 1 !important;
+  letter-spacing: 0 !important;
+}
+
+.tooltip-top {
+  bottom: calc(100% + 0.5rem);
+}
+
+.tooltip-bottom {
+  top: calc(100% + 0.5rem);
+}
+
+.tooltip-left {
+  top: 50%;
+  translate: 0 -50%;
+  right: calc(100% + 0.5rem);
+}
+
+.tooltip-right {
+  top: 50%;
+  translate: 0 -50%;
+  left: calc(100% + 0.5rem);
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+// Global Styles
+.offset {
+  right: 45px !important;
+}
+
+.grid-border-btm {
+  border-bottom: 3px solid var(--primaryColor);
+  padding-bottom: 3px;
+}
+
+.feature-section {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.sticky-position {
+  position: sticky !important;
+  top: 0;
+  background-color: white;
+  border-bottom: 3px solid var(--primaryColor);
+  padding-bottom: 10px;
+  z-index: 5;
+}
+
+.list-container {
+  display: flex;
+  flex-direction: column;
+  padding: 8px;
+
+  .list-header {
+    display: flex;
+    justify-content: space-between;
+
+    .list-back {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 46px;
+      height: 44px;
+      background-color: var(--white);
+      border-radius: 10px;
+    }
+  }
+
+  .list-grid {
+    width: 100%;
+    height: 400px;
+    margin-top: 15px;
+  }
+}
+
+.btn-icon {
+  min-width: 90px !important;
+
+  .mat-button-wrapper .mat-icon {
+    width: 15px;
+    line-height: 0px !important;
+  }
+}
+
+.inside-padding {
+  height: 100%;
+}
+
+.edit-btn {
+  color: var(--goldInfo);
+  border-color: var(--goldInfo) !important;
+  background-color: var(--white);
+}
+
+.text-overflow {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.auto-center {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.gy-25 {
+  column-gap: 0.25em;
+}
+
+// ==> Card Styles Here <== //
+
+.card-wrapper {
+  position: relative;
+  height: 100% !important;
+  border-radius: 8px !important;
+  overflow-y: auto;
+
+  .card-heading-icon {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+  }
+
+  .mat-card-title {
+    margin-bottom: 1rem !important;
+  }
+
+  .mat-card-content {
+    font-size: 14px;
+  }
+}
+
+::ng-deep {
+  // .mat-menu-panel {
+  //   min-width: fit-content !important;
+  // }
+
+  .mat-card {
+    font-family: 'Noto Sans JP', sans-serif !important;
+  }
+
+  .filter {
+    background-color: var(--white);
+    display: flex;
+
+    mat-icon {
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+
+    .mat-button-wrapper {
+      display: flex;
+      column-gap: 0.5rem;
+      align-items: center;
+    }
+  }
+
+  // Angular Material Tabs
+  .mat-tab-header {
+    border: 0 !important;
+  }
+}
+
+.br {
+  word-break: break-word;
+}
+
+.disabled-btn {
+  filter: opacity(0.5);
+  cursor: initial;
+}
+
+// ! Print Styles
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  * {
+    font-size: 12px;
+  }
+}
+
+.grid-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+
+  .grid-header-section {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    align-items: center;
+
+    .date-section {
+      display: flex;
+      align-items: center;
+      column-gap: 1em;
+    }
+
+    .filter {
+      background-color: white;
+    }
+  }
+
+  .grid-header-section-last {
+    @extend .grid-header-section;
+    justify-content: flex-end;
+  }
+
+  .grid-body-list {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+}
+
+.more-menu-custom {
+  color: #fff !important;
+  border-radius: 50%;
+  height: 35px !important;
+  width: 35px !important;
+  line-height: 35px !important;
+  background: #8c8c8c;
+}
+
+.material-icons {
+  font-family: 'Material Icons' !important;
+}
+

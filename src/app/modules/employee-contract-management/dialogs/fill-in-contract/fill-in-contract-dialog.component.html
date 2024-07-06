@@ -1,0 +1,25 @@
+<app-custom-dialog
+  [headerTemplate]="headerTemplate"
+  [messageTemplate]="message"
+  [footerTemplate]="footerTemplate"
+  [hideClose]="true"></app-custom-dialog>
+
+<ng-template #headerTemplate>
+  <div>
+    <h4>{{ accessTranslation + '.fill-in-contract' | translate }}</h4>
+  </div>
+</ng-template>
+
+<ng-template #message>
+  <div class="section-container">
+    <h6 class="mat-display-2" style="line-height: 1.5rem;">{{ accessTranslation + '.fill-in-message' | translate:{name:data|nameJapan} }}</h6>
+
+  </div>
+</ng-template>
+
+<ng-template #footerTemplate>
+  <button mat-stroked-button color="accent" (click)="cancel()">
+    {{ 'buttons.later' | translate }}
+  </button>
+  <button mat-stroked-button color="primary" (click)="addYear()">{{ 'buttons.now' | translate }}</button>
+</ng-template>

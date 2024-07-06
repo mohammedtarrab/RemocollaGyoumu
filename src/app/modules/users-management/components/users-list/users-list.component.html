@@ -1,0 +1,36 @@
+<mat-drawer-container hasBackdrop="true">
+  <mat-drawer #drawer mode="over" position="end">
+    <app-filter-table
+      [drawer]="drawer"
+      [fields]="listOfInputs"
+      [outFilter]="true"
+      [gridOptions]="gridOptions"
+      (paginationConfig)="updateFilter($event)"
+      [accessTranslation]="accessTranslation"></app-filter-table>
+  </mat-drawer>
+  <mat-drawer-content>
+    <div class="list-container">
+      <div class="list-header">
+        <button mat-stroked-button color="primary" (click)="openAddNewUser()" class="btn-icon">
+          <mat-icon svgIcon="add" class="mr-05"></mat-icon>
+          {{ accessTranslation + '.add-btn' | translate }}
+        </button>
+        <button mat-stroked-button color="primary" class="btn-icon" (click)="openFilter()">
+          <mat-icon svgIcon="filter" class="mr-05"></mat-icon>
+          {{ 'filter.title' | translate }}
+        </button>
+      </div>
+      <ag-grid-angular
+        class="ag-theme-balham list-grid"
+        [gridOptions]="gridOptions"
+        (gridReady)="gridReady($event)"
+        (rowClicked)="rowClicked($event)"
+        [headerHeight]="60"
+        [suppressPaginationPanel]="true"
+        [rowHeight]="50"
+        [context]="gridOptions.context">
+      </ag-grid-angular>
+      <app-grid-paginate [paginationConfig]="paginationConfig" (newData)="updatePage($event)"></app-grid-paginate>
+    </div>
+  </mat-drawer-content>
+</mat-drawer-container>

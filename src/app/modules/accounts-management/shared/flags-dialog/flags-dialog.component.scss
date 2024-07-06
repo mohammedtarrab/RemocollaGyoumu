@@ -1,0 +1,17 @@
+.row {
+  transition: 0.3s all;
+  margin: 0 auto;
+  margin-bottom: 0.5rem;
+  .selected {
+    font-weight: bold;
+    color: var(--primaryColor);
+  }
+  &:hover {
+    cursor: pointer;
+    color: var(--primaryColor);
+    padding-left: 0.5rem;
+    .mat-icon {
+      scale: 1.1;
+    }
+  }
+}

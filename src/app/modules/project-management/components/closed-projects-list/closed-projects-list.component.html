@@ -1,0 +1,38 @@
+<mat-drawer-container hasBackdrop="true" class="wrapper">
+  <mat-drawer #drawer mode="over" position="end">
+    <app-filter-table
+      [drawer]="drawer"
+      [fields]="listOfInputs"
+      [gridOptions]="gridOptions"
+      [outFilter]="true"
+      (paginationConfig)="updateFilter($event)"
+      [accessTranslation]="accessTranslation"></app-filter-table>
+  </mat-drawer>
+  <mat-drawer-content>
+    <div class="top-section">
+      <button
+        mat-stroked-button
+        color="primary"
+        class="filter"
+        (click)="drawer.toggle()"
+        [matTooltipPosition]="'left'"
+        [matTooltip]="'tooltip.select-how-to-filter-the-table' | translate">
+        <mat-icon svgIcon="filter" class="mr-05 mb-05"></mat-icon>
+        {{ 'filter.title' | translate }}
+      </button>
+    </div>
+
+    <ag-grid-angular
+      class="ag-theme-balham list-grid closed-projects-list"
+      [gridOptions]="gridOptions"
+      (gridReady)="gridReady($event)"
+      [overlayNoRowsTemplate]="noRowsTemplate"
+      [headerHeight]="60"
+      [suppressPaginationPanel]="true"
+      [rowHeight]="50"
+      style="height: 650px">
+    </ag-grid-angular>
+    <app-grid-paginate [paginationConfig]="paginationConfig" [gridOptions]="gridOptions" (newData)="updatePage($event)">
+    </app-grid-paginate>
+  </mat-drawer-content>
+</mat-drawer-container>

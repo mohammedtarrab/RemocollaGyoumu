@@ -1,0 +1,80 @@
+.filter-panel {
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+
+  .filter-header {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+  }
+
+  .filter-title {
+    margin: 0 !important;
+  }
+
+  .filter-panel-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 90%;
+    width: 100%;
+
+    .filter-content {
+      max-height: 100vh;
+      overflow-y: auto;
+      padding: 10px 0px;
+      display: flex;
+      flex-direction: column;
+      row-gap: 1rem;
+    }
+
+    .row-center {
+      justify-content: space-between;
+    }
+  }
+}
+.filter-content {
+  height: 100%;
+}
+::ng-deep {
+  .dropDown-overlay {
+    border-radius: 10px;
+    // border: 1px solid gray;
+    position: absolute;
+    top: 30px;
+  }
+  .without-checkbox {
+    .mat-pseudo-checkbox-disabled {
+      visibility: hidden;
+    }
+  }
+  // .mat-form-field-outline {
+  //   background-color: white !important;
+  // }
+
+  // .mat-form-field-disabled {
+  //   opacity: 0.5 !important;
+  // }
+}
+
+// .filter-panel ::ng-deep {
+//   app-department .my-input,
+//   app-job-title .my-input {
+//     width: 100% !important;
+//   }
+
+//   .mat-drawer-backdrop.mat-drawer-shown {
+//     background-color: unset !important;
+//     opacity: 0 !important;
+//   }
+
+//   .mat-form-field-type-mat-select:not(.mat-form-field-disabled) .mat-form-field-flex {
+//     height: 40px;
+//   }
+// }
+.between-line {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}

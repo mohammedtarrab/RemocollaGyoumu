@@ -1,0 +1,44 @@
+<app-custom-dialog
+  [headerTemplate]="headerTemplate"
+  [messageTemplate]="messageTemplate"
+  [footerTemplate]="footerTemplate"
+  [hideClose]="true"
+  [centralize]="data?.justify"
+  >
+</app-custom-dialog>
+<ng-template #headerTemplate>
+  <p *ngIf="data.name === 'users-list'">{{ accessTranslation + '.delete-user' | translate }} - {{ userName }}</p>
+  <p *ngIf="data.name === 'groups-list'">
+    {{ accessTranslation + '.delete-group' | translate }} - {{ data.data?.name }}
+  </p>
+</ng-template>
+<ng-template #messageTemplate>
+  <ng-container *ngIf="currentLang === 'en'">
+    <p *ngIf="data.name === 'users-list'" class="mat-body-1" style="justify-content: center">
+      {{ accessTranslation + '.delete-msg-user' | translate }} {{ userName }}?
+    </p>
+    <div *ngIf="data.name === 'groups-list'" class="mat-body-1" style="justify-content: center">
+      <p class="text-center">{{ accessTranslation + '.delete-msg-group' | translate }}</p>
+      <br />
+      <p class="warning-text">{{ accessTranslation + '.delete-warning-group' | translate }}</p>
+    </div>
+  </ng-container>
+  <ng-container *ngIf="currentLang === 'jp'">
+    <p *ngIf="data.name === 'users-list'" class="mat-body-1" style="justify-content: center">
+      {{ userName }} {{ accessTranslation + '.delete-msg-user' | translate }}
+    </p>
+    <div *ngIf="data.name === 'groups-list'" class="mat-body-1" style="justify-content: center">
+      <p class="text-center">{{ accessTranslation + '.delete-msg-group' | translate }}</p>
+      <br />
+      <p class="warning-text">{{ accessTranslation + '.delete-warning-group' | translate }}</p>
+    </div>
+  </ng-container>
+</ng-template>
+<ng-template #footerTemplate>
+  <button mat-stroked-button color="accent" (click)="cancel()">
+    {{ 'cancel' | translate }}
+  </button>
+  <button mat-stroked-button color="delete" (click)="deleteUser()">
+    {{ accessTranslation + '.delete' | translate }}
+  </button>
+</ng-template>

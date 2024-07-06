@@ -1,0 +1,102 @@
+<!-- Side Nav -->
+<mat-drawer-container autosize class="sidebar-drawer-container">
+  <mat-drawer #drawer mode="over" position="start" class="sidebar-wrapper" (closed)="reset()">
+    <!-- Search input -->
+    <p class="logo-name" (click)="drawer.toggle()">
+      <span class="logo">
+        <mat-icon svgIcon="logo"></mat-icon>
+      </span>
+      <span>
+        {{ accessTranslation + '.gyoumu-cloud' | translate }}
+      </span>
+    </p>
+    <mat-form-field color="primary" class="side-nav-search">
+      <mat-label>{{ accessTranslation + '.search' | translate }}</mat-label>
+      <mat-icon matPrefix svgIcon="search"></mat-icon>
+      <input matInput class="mat-input-custom" autocomplete="off" #searchInput />
+    </mat-form-field>
+    <!-- Side Nav Tabs -->
+    <mat-tab-group color="primary">
+      <mat-tab>
+        <ng-template mat-tab-label>
+          <mat-icon
+            [ngClass]="{ 'active-tab': active === 'allModules' }"
+            (click)="active = 'allModules'"
+            svgIcon="application"
+            class="tab-icon"></mat-icon>
+        </ng-template>
+
+        <!-- All Modules -->
+        <ng-container *ngFor="let route of routes | filterPipe: searchInput.value; let i = index">
+          <div *ngIf="route.hasPermission" #f>
+            <mat-accordion class="side-nav-item" [multi]="false" *ngIf="route.children.length > 0">
+              <mat-expansion-panel [expanded]="!searchInput.value ? checkRoute(route.url) : true">
+                <mat-expansion-panel-header>
+                  <mat-list [ngClass]="{ 'active-module': checkRoute(route.url) }">
+                    <mat-list-item class="sideLink">
+                      <div matLine class="mat-display-2">
+                        <ng-container>
+                          <span [innerHTML]="route.name + '.title' | translate | highlight: searchInput.value"></span>
+                        </ng-container>
+                      </div>
+                      <mat-icon class="module-icon" [svgIcon]="route.name + '_icon'"></mat-icon>
+                    </mat-list-item>
+                  </mat-list>
+                </mat-expansion-panel-header>
+                <mat-list role="listitem">
+                  <ng-container *ngFor="let subRoute of route.children">
+                    <ng-container *ngIf="subRoute.hasPermission">
+                      <mat-list-item
+                        [routerLink]="[route.url + subRoute.url]"
+                        routerLinkActive="active-sub-route"
+                        class="sideLink sub-route"
+                        (click)="drawer.toggle()">
+                        <div matLine class="mat-display-2">
+                          <ng-container>
+                            <span
+                              [innerHTML]="route.name + '.' + subRoute.name | translate | highlight: searchInput.value">
+                            </span>
+                          </ng-container>
+                        </div>
+                      </mat-list-item>
+                    </ng-container>
+                  </ng-container>
+                </mat-list>
+              </mat-expansion-panel>
+            </mat-accordion>
+            <mat-list role="list" class="side-nav-item" *ngIf="route.children.length === 0">
+              <mat-list-item [routerLink]="[route.url]" class="sideLink" routerLinkActive="active-module">
+                <mat-icon class="module-icon" mat-list-icon>folder_open</mat-icon>
+                <div matLine>{{ route.name + '.title' | translate }}</div>
+              </mat-list-item>
+            </mat-list>
+          </div>
+        </ng-container>
+      </mat-tab>
+
+      <!-- Favorite Modules -->
+      <mat-tab>
+        <ng-template mat-tab-label>
+          <mat-icon [ngClass]="{ 'active-tab': active === 'favorite' }" (click)="active = 'favorite'" class="tab-icon"
+            >favorite_border
+          </mat-icon>
+        </ng-template>
+      </mat-tab>
+
+      <!-- Last Visited Modules -->
+      <mat-tab>
+        <ng-template mat-tab-label>
+          <mat-icon
+            [ngClass]="{ 'active-tab': active === 'lastVisited' }"
+            (click)="active = 'lastVisited'"
+            class="tab-icon"
+            >access_time
+          </mat-icon>
+        </ng-template>
+      </mat-tab>
+    </mat-tab-group>
+  </mat-drawer>
+  <mat-drawer-content>
+    <ng-content></ng-content>
+  </mat-drawer-content>
+</mat-drawer-container>

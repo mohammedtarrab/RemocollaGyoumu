@@ -1,0 +1,181 @@
+<app-custom-dialog
+  [headerTemplate]="headerTemplate"
+  [messageTemplate]="section"
+  [footerTemplate]="footerTemplate"
+  [hideClose]="true"></app-custom-dialog>
+
+<ng-template #headerTemplate>
+  <p class="mat-display-1">{{data.accessTranslation + '.' + 'add-vehicle' | translate}}</p>
+</ng-template>
+<ng-template #section>
+  <div class="mat-typography grid" [formGroup]="addVehicleFormGroup">
+    <div class="single-row">
+      <mat-form-field appearance="outline">
+        <mat-label> {{ data.accessTranslation + '.vehicle-name' | translate }} </mat-label>
+        <input
+          type="text"
+          matInput
+          autocomplete="off"
+          type="text"
+          formControlName="vehicleName"
+          [matTooltip]="'tooltip.enter-vehicle-name' |translate" />
+        <mat-error><app-error-viewer [control]="addVehicleFormGroup.get('vehicleName')"></app-error-viewer></mat-error>
+      </mat-form-field>
+    </div>
+    <div class="f-row">
+      <div class="prop">
+        <span>{{data.accessTranslation + '.ownership' | translate}}:</span>
+        <mat-radio-group formControlName="ownership" class="radio-group">
+          <mat-radio-button color="primary" [value]="1">
+            <span class="accent">{{ data.accessTranslation +'.company' | translate }}</span>
+          </mat-radio-button>
+          <mat-radio-button color="primary" [value]="2">
+            <span class="accent">{{ data.accessTranslation +'.employee' | translate }}</span>
+          </mat-radio-button>
+        </mat-radio-group>
+      </div>
+      <div>
+        <mat-form-field appearance="outline">
+          <mat-label> {{ data.accessTranslation + '.driver' | translate }} </mat-label>
+          <input
+            type="text"
+            matInput
+            autocomplete="off"
+            type="text"
+            formControlName="driver"
+            [matTooltip]="addVehicleFormGroup.get('driver').valid ? ('tooltip.' |translate) : ''" />
+          <mat-error><app-error-viewer [control]="addVehicleFormGroup.get('driver')"></app-error-viewer></mat-error>
+        </mat-form-field>
+      </div>
+    </div>
+    <div class="f-row">
+      <div class="prop">
+        <span>{{data.accessTranslation + '.status' | translate}}:</span>
+        <mat-radio-group formControlName="status" class="radio-group">
+          <mat-radio-button color="primary" [value]="1">
+            <span class="accent">{{ data.accessTranslation +'.in-service' | translate }}</span>
+          </mat-radio-button>
+          <mat-radio-button color="primary" [value]="2">
+            <span class="accent">{{ data.accessTranslation +'.out-of-service' | translate }}</span>
+          </mat-radio-button>
+        </mat-radio-group>
+      </div>
+      <div>
+        <app-date-picker
+          [name]="data.accessTranslation + '.vehicle-registration' | translate"
+          [control]="addVehicleFormGroup.get('vehicleRegistration')"></app-date-picker>
+      </div>
+    </div>
+    <div class="f-row">
+      <div>
+        <app-date-picker
+          [name]="data.accessTranslation + '.insurance-policy' | translate"
+          [control]="addVehicleFormGroup.get('insurancePolicy')"></app-date-picker>
+      </div>
+      <div>
+        <app-date-picker
+          [name]="data.accessTranslation + '.vehicle-inspection' | translate"
+          [control]="addVehicleFormGroup.get('vehicleInspection')"></app-date-picker>
+      </div>
+    </div>
+    <div class="f-row">
+      <div>
+        <mat-form-field appearance="outline">
+          <mat-label> {{ data.accessTranslation + '.vin' | translate }} </mat-label>
+          <input
+            type="text"
+            matInput
+            autocomplete="off"
+            type="text"
+            formControlName="vin"
+            [matTooltip]="'tooltip.enter-vin-number' |translate" />
+          <mat-error><app-error-viewer [control]="addVehicleFormGroup.get('vin')"></app-error-viewer></mat-error>
+        </mat-form-field>
+      </div>
+      <div>
+        <mat-form-field appearance="outline">
+          <mat-label> {{ data.accessTranslation + '.plate-number' | translate }} </mat-label>
+          <input
+            type="text"
+            matInput
+            autocomplete="off"
+            type="text"
+            formControlName="plateNumber"
+            [matTooltip]="'tooltip.enter-plate-number' |translate" />
+          <mat-error
+            ><app-error-viewer [control]="addVehicleFormGroup.get('plateNumber')"></app-error-viewer
+          ></mat-error>
+        </mat-form-field>
+      </div>
+    </div>
+    <div class="f-row">
+      <div>
+        <mat-form-field appearance="outline">
+          <mat-label> {{ data.accessTranslation + '.make' | translate }} </mat-label>
+          <input
+            type="text"
+            matInput
+            autocomplete="off"
+            type="text"
+            formControlName="make"
+            [matTooltip]="'tooltip.enter-maker-name' |translate" />
+          <mat-error><app-error-viewer [control]="addVehicleFormGroup.get('make')"></app-error-viewer></mat-error>
+        </mat-form-field>
+      </div>
+      <div>
+        <mat-form-field appearance="outline">
+          <mat-label> {{ data.accessTranslation + '.model' | translate }} </mat-label>
+          <input
+            type="text"
+            matInput
+            autocomplete="off"
+            type="text"
+            formControlName="model"
+            [matTooltip]="'tooltip.enter-model-name' |translate" />
+          <mat-error><app-error-viewer [control]="addVehicleFormGroup.get('model')"></app-error-viewer></mat-error>
+        </mat-form-field>
+      </div>
+    </div>
+    <div class="f-row">
+      <div>
+        <mat-form-field appearance="outline" class="f-select">
+          <mat-label> {{ data.accessTranslation + '.fuel-type' | translate }} </mat-label>
+          <mat-select formControlName="fuelType" [matTooltip]="'tooltip.choose-fuel-type'|translate">
+            <mat-option
+              *ngFor="let fuelType of ['gasoline', 'diesel' , 'electric' , 'hybrid' , 'natural-gas'];let i= index"
+              [value]="i+1">
+              {{data.accessTranslation + '.' + fuelType | translate}}
+            </mat-option>
+          </mat-select>
+          <mat-error><app-error-viewer [control]="addVehicleFormGroup.get('fuelType')"></app-error-viewer></mat-error>
+        </mat-form-field>
+      </div>
+      <div class="color-wr">
+        <div class="color">
+          <mat-form-field appearance="outline">
+            <mat-label> {{ data.accessTranslation + '.color' | translate }} </mat-label>
+            <input
+              type="text"
+              matInput
+              autocomplete="off"
+              type="text"
+              formControlName="color"
+              [matTooltip]="'tooltip.enter-color' |translate" />
+            <mat-error><app-error-viewer [control]="addVehicleFormGroup.get('color')"></app-error-viewer></mat-error>
+          </mat-form-field>
+        </div>
+        <div>
+          <app-date-handler [dayOn]="false" [dateForm]="addVehicleFormGroup" [monthOn]="false"></app-date-handler>
+        </div>
+      </div>
+    </div>
+  </div>
+</ng-template>
+<ng-template #footerTemplate>
+  <button mat-stroked-button color="accent" class="bg-white" (click)="cancel()">
+    {{ 'buttons.cancel' | translate }}
+  </button>
+  <button mat-stroked-button color="primary" class="bg-white" (click)="save()" [disabled]="addVehicleFormGroup.invalid">
+    {{ 'buttons.save' | translate }}
+  </button>
+</ng-template>

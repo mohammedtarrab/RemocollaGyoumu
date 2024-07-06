@@ -1,0 +1,89 @@
+<app-custom-dialog
+  [headerTemplate]="headerTemplate"
+  [sectionTemplate]="[body]"
+  [footerTemplate]="footerTemplate"
+  [hideClose]="true">
+  <ng-template #headerTemplate>
+    <p *ngIf="!data.transaction && data.isMain">{{ accessTranslation + '.add-transaction' | translate }}</p>
+    <p *ngIf="data.transaction && data.isMain">{{ accessTranslation + '.edit-transaction' | translate }}</p>
+    <p *ngIf="!data.transaction && !data.isMain">{{ accessTranslation + '.add-sub-transaction' | translate }}</p>
+    <p *ngIf="data.transaction && !data.isMain">{{ accessTranslation + '.edit-sub-transaction' | translate }}</p>
+  </ng-template>
+  <ng-template #body>
+    <div [formGroup]="transactionForm">
+      <div class="row-data">
+        <h4 class="mat-body-1">{{ accessTranslation + '.date' | translate }}</h4>
+        <app-date-handler [dateForm]="date" [dayOn]="true" class="w-50 custom"></app-date-handler>
+      </div>
+      <div class="row-data flex-start">
+        <h4 class="mat-body-1" *ngIf="data.isMain">{{ accessTranslation + '.transaction-type' | translate }}</h4>
+        <h4 class="mat-body-1" *ngIf="!data.isMain">{{ accessTranslation + '.amount' | translate }}</h4>
+        <div class="w-50">
+          <mat-radio-group color="primary" class="radio-form" formControlName="isPayments" *ngIf="data.isMain">
+            <mat-radio-button [value]="false" class="mat-body-2 pr-1">
+              {{ accessTranslation + '.income' | translate }}
+            </mat-radio-button>
+            <mat-radio-button [value]="true" class="mat-body-2">
+              {{ accessTranslation + '.payments' | translate }}
+            </mat-radio-button>
+            <mat-error><app-error-viewer [control]="transactionForm?.get('isPayments')"></app-error-viewer></mat-error>
+          </mat-radio-group>
+          <mat-form-field appearance="outline" class="amount-field">
+            <mat-label>{{ accessTranslation + '.amount' | translate }}</mat-label>
+            <input matInput autocomplete="off" formControlName="amount" />
+            <mat-error><app-error-viewer [control]="transactionForm?.get('amount')"></app-error-viewer></mat-error>
+          </mat-form-field>
+        </div>
+      </div>
+      <div class="row-data">
+        <h4 class="mat-body-1">{{ accessTranslation + '.category' | translate }}</h4>
+        <mat-form-field appearance="outline" class="w-50">
+          <mat-label>{{ accessTranslation + '.category' | translate }}</mat-label>
+          <mat-select matNativeControl formControlName="categoryId" panelClass="dropDown-overlay">
+            <mat-option [value]="category.id" *ngFor="let category of data.categories">
+              {{ category.name }}
+            </mat-option>
+          </mat-select>
+          <mat-error>
+            <app-error-viewer [control]="transactionForm?.get('categoryId')"></app-error-viewer>
+          </mat-error>
+        </mat-form-field>
+      </div>
+      <div class="row-data">
+        <h4 class="mat-body-1">{{ accessTranslation + '.consumption-tax' | translate }}</h4>
+        <mat-form-field appearance="outline" class="w-50">
+          <mat-label>{{ accessTranslation + '.consumption-tax' | translate }}</mat-label>
+          <mat-select matNativeControl formControlName="consumptionTax" panelClass="dropDown-overlay">
+            <mat-option [value]="0"> 0% </mat-option>
+            <mat-option [value]="8"> 8% </mat-option>
+            <mat-option [value]="9"> 9% </mat-option>
+            <mat-option [value]="10"> 10% </mat-option>
+          </mat-select>
+          <mat-error>
+            <app-error-viewer [control]="transactionForm?.get('consumptionTax')"></app-error-viewer>
+          </mat-error>
+        </mat-form-field>
+      </div>
+      <div class="row-data">
+        <h4 class="mat-body-1">{{ accessTranslation + '.summary' | translate }}</h4>
+        <mat-form-field appearance="outline" class="w-50">
+          <mat-label> {{ accessTranslation + '.summary' | translate }} </mat-label>
+          <input matInput autocomplete="off" formControlName="summary" />
+          <mat-error><app-error-viewer [control]="transactionForm?.get('summary')"></app-error-viewer></mat-error>
+        </mat-form-field>
+      </div>
+    </div>
+  </ng-template>
+  <ng-template #footerTemplate>
+    <button mat-stroked-button [color]="'accent'" (click)="matDialogRef.close()">
+      {{ 'buttons.cancel' | translate }}
+    </button>
+    <button
+      mat-stroked-button
+      [color]="transactionForm.invalid ? 'accent' : 'primary'"
+      [disabled]="transactionForm.invalid"
+      (click)="matDialogRef.close(transactionForm.value)">
+      {{ 'buttons.save' | translate }}
+    </button>
+  </ng-template>
+</app-custom-dialog>

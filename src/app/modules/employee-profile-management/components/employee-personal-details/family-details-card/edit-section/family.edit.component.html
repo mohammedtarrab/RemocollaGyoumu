@@ -1,0 +1,117 @@
+<form [formGroup]="familyForm" class="epm-parent-container" #familyDetails>
+  <div class="family-details sticky-position">
+    <div class="mat-display-1">
+      {{ accessTranslation + '.relation' | translate }}
+    </div>
+    <div class="mat-display-1">
+      {{ accessTranslation + '.name-kanji' | translate }}
+    </div>
+    <div class="mat-display-1">
+      {{ accessTranslation + '.name-katakana' | translate }}
+    </div>
+    <div class="mat-display-1">
+      {{ accessTranslation + '.grad-school' | translate }}
+    </div>
+    <div class="mat-display-1 grid-2">
+      {{ accessTranslation + '.date-birth' | translate }}
+    </div>
+    <div class="mat-display-1">
+      {{ accessTranslation + '.gender' | translate }}
+    </div>
+    <div class="mat-display-1">
+      {{ accessTranslation + '.social-insurance' | translate }}
+    </div>
+  </div>
+
+  <ng-container formArrayName="familyDetails">
+    <div class="family-details" *ngFor="let member of getMembersControls(); let i = index" [formGroupName]="i">
+      <div>
+        <mat-form-field
+          appearance="outline"
+          class="my-input"
+          [matTooltip]="'tooltip.enter-family-member-relationship' | translate">
+          <mat-label> {{ accessTranslation + '.relation' | translate }}</mat-label>
+          <input matInput autocomplete="off" formControlName="relationship" />
+          <mat-error><app-error-viewer [control]="getControl(i, 'relationship')"></app-error-viewer></mat-error>
+        </mat-form-field>
+      </div>
+      <div>
+        <mat-form-field
+          appearance="outline"
+          class="my-input"
+          [matTooltip]="'tooltip.enter-family-member-name' | translate">
+          <mat-label> {{ accessTranslation + '.name-kanji' | translate }}</mat-label>
+          <input matInput autocomplete="off" formControlName="name_kanji" />
+          <mat-error><app-error-viewer [control]="getControl(i, 'name_kanji')"></app-error-viewer></mat-error>
+        </mat-form-field>
+      </div>
+      <div>
+        <mat-form-field
+          appearance="outline"
+          class="my-input"
+          [matTooltip]="'tooltip.enter-family-member-name-katakana' | translate">
+          <mat-label> {{ accessTranslation + '.name-katakana' | translate }}</mat-label>
+          <input matInput autocomplete="off" formControlName="name_katakana" />
+          <mat-error><app-error-viewer [control]="getControl(i, 'name_katakana')"></app-error-viewer></mat-error>
+        </mat-form-field>
+      </div>
+      <div>
+        <mat-form-field
+          appearance="outline"
+          class="my-input"
+          tooltip
+          [matTooltip]="'tooltip.enter-family-members-grade-in-school' | translate">
+          <mat-label> {{ accessTranslation + '.grad-school' | translate }}</mat-label>
+          <input matInput autocomplete="off" formControlName="grade_in_school" />
+          <mat-error><app-error-viewer [control]="getControl(i, 'grade_in_school')"></app-error-viewer></mat-error>
+        </mat-form-field>
+      </div>
+      <div class="grid-2">
+        <app-date-handler [dayOn]="true" [dateForm]="getDateControl(i, 'date_of_birth')"></app-date-handler>
+      </div>
+      <app-gender [genderForm]="member"></app-gender>
+
+      <mat-checkbox
+        color="primary"
+        class="row-center"
+        formControlName="is_social_insurance"
+        [matTooltip]="'tooltip.has-social-insurance' | translate">
+      </mat-checkbox>
+    </div>
+  </ng-container>
+</form>
+<div class="epm-footer-action">
+  <div class="epm-row">
+    <button
+      mat-stroked-button
+      color="yellow"
+      type="button"
+      class="save-btn"
+      (click)="addMember()"
+      [matTooltip]="'tooltip.add-family-member' | translate"
+      [disabled]="familyForm.invalid">
+      <mat-icon svgIcon="add"></mat-icon>
+    </button>
+  </div>
+  <div class="epm-row">
+    <button
+      mat-stroked-button
+      color="yellow"
+      type="button"
+      class="emp-close"
+      (click)="closeEditMode()"
+      [matTooltip]="'buttons.cancel' | translate">
+      <mat-icon svgIcon="close"></mat-icon>
+    </button>
+    <button
+      mat-stroked-button
+      color="yellow"
+      type="button"
+      class="save-btn"
+      (click)="editForm()"
+      [disabled]="familyForm.invalid || !length"
+      [matTooltip]="'buttons.save' | translate">
+      <mat-icon svgIcon="save"></mat-icon>
+    </button>
+  </div>
+</div>

@@ -1,0 +1,73 @@
+<mat-chip-list cdkDropList cdkDropListOrientation="horizontal" *ngIf="!fromM23">
+  <mat-chip
+    *ngFor="let item of selectedItems"
+    [removable]="true"
+    (removed)="removeItem(item)"
+    [style.backgroundColor]="color"
+    class="single-list">
+    {{ item | nameJapan }}
+    <mat-icon matChipRemove>cancel</mat-icon>
+  </mat-chip>
+  <h6 class="mat-display-1" *ngIf="selectedItems.length === 0">{{ accessTranslation + '.' + name | translate }}</h6>
+</mat-chip-list>
+<mat-form-field class="search-input">
+  <mat-icon svgIcon="search_green" class="mr-05" matPrefix></mat-icon>
+  <input
+    #searchInput
+    matInput
+    autocomplete="off"
+    class="search-input"
+    placeholder="{{ accessTranslation + '.' + placeholder | translate }}"
+    (input)="onInput($event)" />
+  <mat-spinner [diameter]="20" class="input-spinner" matSuffix *ngIf="searchLoader"></mat-spinner>
+</mat-form-field>
+<p class="text-center" *ngIf="dataList.length === 0">
+  {{ accessTranslation + '.no-data-to-choose' | translate }}
+</p>
+<div class="items" infiniteScroll (scrollPosition)="onScrollEnd($event)" [formGroup]="m23MembersForm" #rowsWrapper>
+  <ng-container *ngFor="let item of teamMembersControls; let i = index" formArrayName="members">
+    <div class="d-flex space-between row-colored" [formGroupName]="i">
+      <mat-checkbox
+        class="checkbox-item"
+        color="primary"
+        [formControlName]="'selected'"
+        [value]="item?.value?.id?.toString()"
+        (change)="flipStatus($event, item, i)">
+        <div
+          class="check-box-wrapper"
+          [matTooltip]="teamMembersControls[i]?.value?.employee | nameJapan"
+          matTooltipShowDelay="2000">
+          <img width="25px" height="25px" [src]="teamMembersControls[i]?.value?.employee?.image" />
+          <span>{{ teamMembersControls[i]?.value?.employee | nameJapan }} </span>
+        </div>
+      </mat-checkbox>
+      <div class="d-flex gap-1" *ngIf="fromM23 && teamMembersControls[i]?.value.selected">
+        <mat-checkbox (change)="onChangeMemberDetail()" formControlName="tecris" class="tecris" color="primary">{{
+          accessTranslation + '.tecris' | translate
+        }}</mat-checkbox>
+        <mat-form-field appearance="outline" style="width: 165px">
+          <mat-label>{{ accessTranslation + '.role' | translate }}</mat-label>
+          <input (blur)="onChangeMemberDetail()" matInput type="text" [formControlName]="'role'" autocomplete="off" />
+          <mat-error>
+            <app-error-viewer [control]="teamMembersControls[i].get('role')"> </app-error-viewer>
+          </mat-error>
+        </mat-form-field>
+        <mat-form-field appearance="outline" style="width: 330px">
+          <mat-label>{{ accessTranslation + '.responsibilities' | translate }}</mat-label>
+          <input
+            (blur)="onChangeMemberDetail()"
+            matInput
+            type="text"
+            [formControlName]="'responsibilities'"
+            autocomplete="off" />
+          <mat-error>
+            <app-error-viewer [control]="teamMembersControls[i].get('responsibilities')"> </app-error-viewer>
+          </mat-error>
+        </mat-form-field>
+      </div>
+    </div>
+  </ng-container>
+  <div class="spinner-loader" *ngIf="isLoading">
+    <mat-spinner diameter="30"></mat-spinner>
+  </div>
+</div>

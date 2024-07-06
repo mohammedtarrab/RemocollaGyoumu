@@ -1,0 +1,10 @@
+.mat-selected {
+  color: var(--primaryColor) !important;
+  background: rgba(0, 0, 0, 0.1) !important;
+}
+.input {
+  max-width: 3.5rem;
+}
+.prevent-typing {
+  pointer-events: none;
+}

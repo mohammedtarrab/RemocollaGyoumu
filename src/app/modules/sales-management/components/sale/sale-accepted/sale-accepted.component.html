@@ -1,0 +1,201 @@
+<div class="grid" [formGroup]="acceptedFormGroup">
+  <div class="g1 span-4">
+    <p>{{ sale.accessTranslation + '.order-details' | translate }}</p>
+    <div class="custom-grid-4 sub-card">
+      <div class="od-buttons" *ngIf="mode == 'edit'">
+        <button
+          mat-stroked-button
+          color="yellow"
+          (click)="editOrderDetailsCard()"
+          *ngIf="!orderDetailsEditMode && (+sale.status.value == 2 || +sale.status.value == 4)"
+          [matTooltip]="'buttons.edit' | translate">
+          <mat-icon svgIcon="edit_list"></mat-icon>
+        </button>
+        <ng-container *ngIf="orderDetailsEditMode">
+          <button
+            mat-stroked-button
+            color="gray"
+            (click)="cancelOrderDetailsCard()"
+            [matTooltip]="'buttons.cancel' | translate">
+            <mat-icon svgIcon="close"></mat-icon>
+          </button>
+          <button
+            [disabled]="acceptedFormGroup.invalid || sale.salesManagementService.isConstructionNumberLoading"
+            mat-stroked-button
+            color="save"
+            (click)="saveOrderDetailsCard()"
+            [matTooltip]="'buttons.save' | translate">
+            <mat-icon svgIcon="save"></mat-icon>
+          </button>
+        </ng-container>
+      </div>
+      <!-- <div class="g1">
+        <p>{{ sale.accessTranslation + '.order' | translate }}</p>
+        <span class="br">
+          <ng-container *ngIf="mode == 'edit' && !orderDetailsEditMode">
+            {{ sale.accessTranslation + '.' + checkOptions('order', acceptedFormGroup.value.order) | translate }}
+          </ng-container>
+          <mat-radio-group
+            formControlName="order"
+            color="primary"
+            *ngIf="mode == 'select' || (mode == 'edit' && orderDetailsEditMode) || mode == 'add'">
+            <mat-radio-button [value]="1">
+              {{ sale.accessTranslation + '.construction' | translate }}
+            </mat-radio-button>
+            <mat-radio-button [value]="2">
+              {{ sale.accessTranslation + '.other' | translate }}
+            </mat-radio-button>
+          </mat-radio-group>
+        </span>
+      </div> -->
+      <div class="g2">
+        <p>{{ sale.accessTranslation + '.construction-number' | translate }}</p>
+        <span class="br">
+          <ng-container *ngIf="mode == 'edit' && !orderDetailsEditMode">
+            {{ acceptedFormGroup.value.companyAge + '-' + acceptedFormGroup.value.serialNumber }}
+          </ng-container>
+          <div
+            *ngIf="mode == 'select' || (mode == 'edit' && orderDetailsEditMode) || mode == 'add'"
+            class="construction-number">
+            <mat-form-field appearance="outline">
+              <mat-label>{{ sale.accessTranslation + '.company-age' | translate }}</mat-label>
+              <input type="text" matInput formControlName="companyAge" autocomplete="off" [maxlength]="2" />
+              <mat-error>
+                <app-error-viewer [control]="acceptedFormGroup.get('companyAge')"></app-error-viewer>
+              </mat-error>
+            </mat-form-field>
+            <span
+              *ngIf="!sale.salesManagementService.isConstructionNumberLoading"
+              style="width: 20px; display: flex; justify-content: center">
+              -
+            </span>
+            <mat-spinner
+              matSuffix
+              [diameter]="20"
+              *ngIf="sale.salesManagementService.isConstructionNumberLoading"></mat-spinner>
+            <mat-form-field appearance="outline">
+              <mat-label>{{ sale.accessTranslation + '.serial-number' | translate }}</mat-label>
+              <input type="text" matInput formControlName="serialNumber" autocomplete="off" [maxlength]="3" />
+              <mat-error>
+                <app-error-viewer [control]="acceptedFormGroup.get('serialNumber')"></app-error-viewer>
+              </mat-error>
+            </mat-form-field>
+          </div>
+        </span>
+        <p *ngIf="conError" class="error-msg">
+          {{ 'input-validation.construction-number-unique' | translate }}
+        </p>
+      </div>
+      
+      <div class="g3">
+        <p>{{ sale.accessTranslation + '.contract-code' | translate }}</p>
+        <span class="br">
+          <ng-container *ngIf="mode == 'edit' && !orderDetailsEditMode">
+            {{ acceptedFormGroup.value.contractCode }}
+          </ng-container>
+          <mat-form-field
+            appearance="outline"
+            *ngIf="mode == 'select' || (mode == 'edit' && orderDetailsEditMode) || mode == 'add'"
+            [matTooltip]="'tooltip.enter-contract-code' | translate">
+            <mat-label>{{ sale.accessTranslation + '.contract-code' | translate }}</mat-label>
+            <input type="text" matInput formControlName="contractCode" autocomplete="off" />
+            <mat-error>
+              <app-error-viewer [control]="acceptedFormGroup.get('contractCode')"></app-error-viewer>
+            </mat-error>
+          </mat-form-field>
+        </span>
+      </div>
+      <div class="g1">
+        <p>{{ sale.accessTranslation + '.design-sheet-code' | translate }}</p>
+        <span class="br">
+          <ng-container *ngIf="mode == 'edit' && !orderDetailsEditMode">
+            {{ acceptedFormGroup.value.designSheetCode }}
+          </ng-container>
+          <mat-form-field
+            appearance="outline"
+            *ngIf="mode == 'select' || (mode == 'edit' && orderDetailsEditMode) || mode == 'add'"
+            [matTooltip]="'tooltip.enter-design-sheet-code' | translate">
+            <mat-label>{{ sale.accessTranslation + '.design-sheet-code' | translate }}</mat-label>
+            <input type="text" matInput formControlName="designSheetCode" autocomplete="off" />
+            <mat-error>
+              <app-error-viewer [control]="acceptedFormGroup.get('designSheetCode')"></app-error-viewer>
+            </mat-error>
+          </mat-form-field>
+        </span>
+      </div>
+      <div class="g1 bk-wrapper">
+        <p>{{ sale.accessTranslation + '.business-keywords' | translate }}</p>
+        <span class="br">
+          <ng-container *ngIf="mode == 'edit' && !orderDetailsEditMode">
+            <mat-chip-list class="chip-item">
+              <mat-chip *ngFor="let businessKeyword of acceptedFormGroup.get('businessKeywords').value">
+                {{ businessKeyword.name }}
+              </mat-chip>
+            </mat-chip-list>
+          </ng-container>
+          <m34-business-keywords
+            *ngIf="mode == 'select' || (mode == 'edit' && orderDetailsEditMode) || mode == 'add'"
+            [accessTranslation]="sale.accessTranslation"
+            [businessKeywordDeleteArray]="acceptedFormGroup.get('businessKeywordsDelete')"
+            [businessKeywordFormArray]="acceptedFormGroup.get('businessKeywords')"></m34-business-keywords>
+        </span>
+      </div>
+    </div>
+  </div>
+  <div class="g1 span-4">
+    <p>
+      {{ sale.accessTranslation + '.payment' | translate }}
+      ({{ sale.data?.saleAccepted?.total_payment || 0 | currency: 'JPY' : 'symbol' : '1.0-0' }})
+    </p>
+    <div class="sub-card {{ orderDetailsEditMode ? 'card-off' : '' }}">
+      <m34-sale-payments
+        [finalBillAmount]="acceptedFormGroup.get('paymentCalculation').value"
+        [mode]="mode"
+        [accessTranslation]="sale.accessTranslation"
+        [id]="sale.id"
+        [paymentsFormArray]="acceptedFormGroup.get('payments')"></m34-sale-payments>
+    </div>
+  </div>
+  <div class="g1 span-4">
+    <p>{{ sale.accessTranslation + '.contract-details' | translate }}</p>
+    <div class="sub-card {{ orderDetailsEditMode ? 'card-off' : '' }}">
+      <m34-contract-details
+        [mode]="mode"
+        [accessTranslation]="sale.accessTranslation"
+        [id]="sale.id"
+        [contractDetailsFormArray]="acceptedFormGroup.get('contractDetails')"></m34-contract-details>
+    </div>
+  </div>
+  <div class="g1 span-4">
+    <p>{{ sale.accessTranslation + '.agents' | translate }}</p>
+    <div class="sub-card {{ orderDetailsEditMode ? 'card-off' : '' }}">
+      <m34-sale-agents
+        [mode]="mode"
+        [accessTranslation]="sale.accessTranslation"
+        [id]="sale.id"
+        [agentsFormArray]="acceptedFormGroup.get('agents')"></m34-sale-agents>
+    </div>
+  </div>
+  <div class="g1 span-4" *ngIf="acceptedFormGroup.get('teamMembers').value">
+    <p>{{ sale.accessTranslation + '.team-members' | translate }}</p>
+    <div class="sub-card">
+      <m34-sales-team-members-list
+        [accessTranslation]="sale.accessTranslation"
+        [data]="acceptedFormGroup.get('teamMembers').value"></m34-sales-team-members-list>
+    </div>
+  </div>
+</div>
+<div class="buttons" *ngIf="mode == 'select'">
+  <button mat-stroked-button color="accent" class="bg-white" (click)="cancelStatus()">
+    {{ 'buttons.cancel' | translate }}
+  </button>
+  <button
+    mat-stroked-button
+    color="primary"
+    (click)="saveStatus()"
+    [disabled]="
+      sale.saleFormGroup.get('saleAccepted').invalid || sale.salesManagementService.isConstructionNumberLoading
+    ">
+    {{ 'buttons.save' | translate }}
+  </button>
+</div>

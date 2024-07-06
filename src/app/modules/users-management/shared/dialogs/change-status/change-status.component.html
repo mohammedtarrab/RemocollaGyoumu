@@ -1,0 +1,54 @@
+<app-custom-dialog
+  [headerTemplate]="headerTemplate"
+  [messageTemplate]="messageTemplate"
+  [footerTemplate]="footerTemplate"
+  [hideClose]="true"
+  [centralize]="true"
+  >
+</app-custom-dialog>
+<ng-template #headerTemplate>
+  <p *ngIf="!group">{{ userName + ('suffix-user' | translate) }}</p>
+  <p *ngIf="group">{{ group.name + ('suffix-group' | translate) }}</p>
+</ng-template>
+<ng-template #messageTemplate>
+  <ng-container *ngIf="!group">
+    <!-- <ng-container *ngIf="user.frozen">
+      <p>{{ accessTranslation + '.activate-msg-user' | translate }}</p>
+    </ng-container> -->
+    <ng-container *ngIf="!user.frozen">
+      <p>{{ accessTranslation + '.deactivate-msg-user' | translate }}</p>
+    </ng-container>
+  </ng-container>
+  <ng-container *ngIf="group">
+    <!-- <ng-container *ngIf="group.frozen">
+      <p>{{ accessTranslation + '.activate-msg-group' | translate }}</p>
+    </ng-container> -->
+    <ng-container *ngIf="!group.frozen">
+      <p>{{ accessTranslation + '.deactivate-msg-group' | translate }}</p>
+    </ng-container>
+  </ng-container>
+</ng-template>
+<ng-template #footerTemplate>
+  <ng-container *ngIf="group">
+    <!-- <button *ngIf="group?.frozen" mat-stroked-button color="success" (click)="activateGroup()">
+      {{ accessTranslation + '.activate' | translate }}
+    </button> -->
+    <button mat-stroked-button color="accent" (click)="cancel()">
+      {{ 'cancel' | translate }}
+    </button>
+    <button *ngIf="!group?.frozen" mat-stroked-button color="delete" (click)="dialogRef.close('group')">
+      {{ accessTranslation + '.deactivate' | translate }}
+    </button>
+  </ng-container>
+  <ng-container *ngIf="user">
+    <!-- <button *ngIf="user?.frozen" mat-stroked-button color="success" (click)="activateUser()">
+      {{ accessTranslation + '.activate' | translate }}
+    </button> -->
+    <button mat-stroked-button color="accent" (click)="cancel()">
+      {{ 'cancel' | translate }}
+    </button>
+    <button *ngIf="!user?.frozen" mat-stroked-button color="delete" (click)="dialogRef.close('user')">
+      {{ accessTranslation + '.deactivate' | translate }}
+    </button>
+  </ng-container>
+</ng-template>

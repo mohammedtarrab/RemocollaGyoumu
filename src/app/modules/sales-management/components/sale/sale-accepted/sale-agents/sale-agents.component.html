@@ -1,0 +1,68 @@
+<div class="table">
+  <div class="table-header">
+    <span>
+      {{ accessTranslation + '.number' | translate }}
+    </span>
+    <span>
+      {{ accessTranslation + '.id' | translate }}
+    </span>
+    <span>
+      {{ accessTranslation + '.name' | translate }}
+    </span>
+    <span>
+      {{ accessTranslation + '.role' | translate }}
+    </span>
+    <span>
+      {{ accessTranslation + '.phone-number' | translate }}
+    </span>
+    <span>
+      {{ accessTranslation + '.email' | translate }}
+    </span>
+    <span>
+      {{ accessTranslation + '.comments' | translate }}
+    </span>
+  </div>
+  <div class="table-body">
+    <div class="no-data" *ngIf="getFormArrayControllers?.length == 0">
+      {{ accessTranslation + '.no-data-to-show' | translate }}
+    </div>
+    <div class="row" *ngFor="let formGroup of getFormArrayControllers; let i = index">
+      <span class="br">{{ formGroup.get('number').value || '' }}</span>
+      <span class="br">{{ formGroup.get('id').value || '' }}</span>
+      <span class="br">
+        <div class="grid-container-name">
+          <div class="furigana f-end">
+            {{
+              (formGroup.get('familyNameKatakana')?.value || '') + ' ' + (formGroup.get('nameKatakana')?.value || '')
+            }}
+          </div>
+          <div class="mat-display-1 f-end">
+            {{ (formGroup.get('familyNameKanji')?.value || '') + ' ' + (formGroup.get('nameKanji')?.value || '') }}
+          </div>
+        </div>
+      </span>
+      <span class="br">{{ formGroup.get('role').value || '' }}</span>
+      <span class="br">{{ formGroup.get('phoneNumber').value || '' }}</span>
+      <span class="br">{{ formGroup.get('email').value || '' }}</span>
+      <span class="br">{{ formGroup.get('comment').value || '' }}</span>
+      <div *ngIf="+sale.status.value == 2 || +sale.status.value == 4" class="actions-buttons">
+        <button mat-stroked-button color="yellow" (click)="onEditContractDetails(formGroup)">
+          <mat-icon svgIcon="edit_list"></mat-icon>
+        </button>
+        <button mat-stroked-button color="red" (click)="onDeleteContractDetails(formGroup, i)">
+          <mat-icon svgIcon="delete_bin"></mat-icon>
+        </button>
+      </div>
+    </div>
+  </div>
+  <button
+    *ngIf="+sale.status.value == 2 || +sale.status.value == 4"
+    mat-stroked-button
+    color="add"
+    type="submit"
+    class="add-btn"
+    (click)="onAddContractDetails()"
+    [matTooltip]="'buttons.add' | translate">
+    <mat-icon svgIcon="add"></mat-icon>
+  </button>
+</div>

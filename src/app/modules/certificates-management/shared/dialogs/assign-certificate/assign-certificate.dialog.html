@@ -1,0 +1,36 @@
+<app-custom-dialog
+  [headerTemplate]="headerTemplate"
+  [messageTemplate]="section"
+  [footerTemplate]="footerTemplate"
+  [hideClose]="true"></app-custom-dialog>
+
+<ng-template #headerTemplate>
+  <p class="mat-display-1">{{data.accessTranslation +'.choose-employee' | translate}}</p>
+</ng-template>
+<ng-template #section>
+  <div class="mat-typography">
+    <m10-assign-multiple
+      (selectedCertificates)="onSelectedCertificates($event)"
+      [arrayLength]="arrayLength"
+      [accessTranslation]="data.accessTranslation"
+      placeholder="search-for-employee"
+      [forms]="{formGroup : assignCertificateFormGroup  ,formArrayControls: formArrayControls ,formArrayName : 'employees',formArray : formArray }"
+      [searchApiEndPoint]="'certificates-management/assign-certificates/search-employee/certificate/' + assignCertificateFormGroup?.get('certificateId')?.value"
+      [updateFormArray]="updateFormArray"
+      filterOn="employee"
+      [disabled]="false"></m10-assign-multiple>
+  </div>
+</ng-template>
+<ng-template #footerTemplate>
+  <button mat-stroked-button color="accent" class="bg-white" (click)="cancel()">
+    {{ 'buttons.cancel' | translate }}
+  </button>
+  <button
+    mat-stroked-button
+    color="primary"
+    class="bg-white"
+    (click)="save()"
+    [disabled]="assignCertificateFormGroup.invalid || employees.length ==0">
+    {{ 'buttons.save' | translate }}
+  </button>
+</ng-template>

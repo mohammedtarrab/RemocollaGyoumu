@@ -1,0 +1,55 @@
+<app-custom-dialog
+  [headerTemplate]="headerTemplate"
+  [sectionTemplate]="[section]"
+  [footerTemplate]="footerTemplate"
+  [hideClose]="true"></app-custom-dialog>
+
+<div class="mat-typography">
+  <ng-template #headerTemplate>
+    <div>
+      <h4>{{ accessTranslation + '.edit-choices' | translate }}</h4>
+    </div>
+  </ng-template>
+
+  <ng-template #section>
+    <div class="section">
+      <div class="valid-container" [formGroup]="choicesForm">
+        <ng-container formArrayName="choices">
+          <div cdkDropList (cdkDropListDropped)="drop($event)">
+            <div
+              class="valid-row"
+              cdkDrag
+              *ngFor="let choice of getChoices()?.controls; let i = index"
+              [formGroupName]="i">
+              <mat-form-field appearance="outline">
+                <mat-label>{{ accessTranslation + '.label' | translate }}</mat-label>
+                <input matInput formControlName="label" />
+              </mat-form-field>
+              <mat-form-field appearance="outline">
+                <mat-label>{{ accessTranslation + '.value' | translate }}</mat-label>
+                <input matInput formControlName="value" />
+              </mat-form-field>
+            </div>
+          </div>
+        </ng-container>
+
+        <button mat-stroked-button color="yellow" type="button" class="save-btn" (click)="addChoice()">
+          <mat-icon svgIcon="add"></mat-icon>
+        </button>
+      </div>
+    </div>
+  </ng-template>
+
+  <ng-template #footerTemplate>
+    <button mat-stroked-button [color]="'accent'" (click)="close()">
+      {{ 'buttons.cancel' | translate }}
+    </button>
+    <button
+      mat-stroked-button
+      [color]="choicesForm.invalid ? 'accent' : 'primary'"
+      [disabled]="choicesForm.invalid"
+      (click)="save()">
+      {{ 'buttons.save' | translate }}
+    </button>
+  </ng-template>
+</div>

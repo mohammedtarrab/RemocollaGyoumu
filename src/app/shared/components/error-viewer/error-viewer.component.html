@@ -1,0 +1,205 @@
+<ng-container *ngIf="control && control.errors && (control.dirty || control.touched)">
+  <ng-container [ngSwitch]="true">
+    <span *ngSwitchCase="!!control.errors.project_date_validation">
+      {{ validationTranslation + '.project-must-end-after-it-starts' | translate }}
+    </span>
+    <span *ngSwitchCase="!!control.errors.mustEqual">
+      {{ validationTranslation + '.must-equal' | translate: { length: control.errors?.mustEqual } }}
+    </span>
+    <span *ngSwitchCase="!!control.errors.allHaveCalendar">
+      {{ validationTranslation + '.all-have-calendars' | translate }}
+    </span>
+
+    <span *ngSwitchCase="!!control.errors.noData">
+      {{ validationTranslation + '.no-data-to-show' | translate }}
+    </span>
+    <span *ngSwitchCase="!!control.errors.autoSelectRequired">
+      {{ validationTranslation + '.click-select-a-user-from-the-list' | translate }}
+    </span>
+    <span *ngSwitchCase="!!control.errors.eventValidator">
+      {{ validationTranslation + '.event-must-end-after-it-starts' | translate }}
+    </span>
+
+    <span *ngSwitchCase="!!control.errors.file_max_length">
+      {{
+        validationTranslation + '.the-uploaded-file-title-must-be-less-than-or-equal-to-length'
+          | translate: { length: control.errors?.file_max_length }
+      }}
+    </span>
+    <span *ngSwitchCase="!!control.errors.file_max_size">
+      {{
+        validationTranslation + '.the-file-must-be-less-than-or-equal-to-size'
+          | translate: { size: control.errors?.file_max_size }
+      }}
+    </span>
+    <span *ngSwitchCase="!!control.errors.construction_date_validation">
+      {{
+        validationTranslation + '.construction-end-date-must-be-equal-or-greater-than-construction-start-date'
+          | translate
+      }}
+    </span>
+
+    <span *ngSwitchCase="!!control.errors.numberRangeFailed">
+      {{
+        validationTranslation + '.compare-range-number'
+          | translate
+            : {
+                first: control.errors.numberRangeFailed.first | translate,
+                second: control.errors.numberRangeFailed.second | translate
+              }
+      }}
+    </span>
+    <span *ngSwitchCase="!!control.errors.contractDateError">
+      {{
+        validationTranslation + '.contract-date-must-be-before-or-the-same-as-construction-timeline-start-date'
+          | translate
+      }}
+    </span>
+    <span *ngSwitchCase="!!control.errors.required">
+      {{ validationTranslation + '.field-required' | translate }}
+    </span>
+    <span *ngSwitchCase="!!control.errors.not_found">
+      {{ validationTranslation + '.user-not-found' | translate }}
+    </span>
+    <span *ngSwitchCase="!!control.errors.not_data_to_show">
+      {{ validationTranslation + '.no-data-to-show' | translate }}
+    </span>
+    <span *ngSwitchCase="!!control.errors.max">
+      {{ validationTranslation + '.max-number' | translate: { max: control.errors.max.max } }}
+    </span>
+    <span *ngSwitchCase="!!control.errors.min">
+      {{ validationTranslation + '.min-number' | translate: { min: control.errors.min.min } }}
+    </span>
+
+    <span *ngSwitchCase="!!control.errors.should_equal">
+      {{ validationTranslation + '.should-equal' | translate: { equal: control.errors.should_equal } }}
+    </span>
+
+    <span *ngSwitchCase="!!control.errors.full_date">
+      {{ validationTranslation + '.full-date' | translate }}
+    </span>
+    <span *ngSwitchCase="!!control.errors.noWhiteSpace">
+      {{ validationTranslation + '.white-space' | translate }}
+    </span>
+    <span *ngSwitchCase="!!control.errors.pattern">
+      {{ validationTranslation + '.field-invalid' | translate }}
+    </span>
+    <span *ngSwitchCase="!!control.errors.email">
+      {{ validationTranslation + '.email-invalid' | translate }}
+    </span>
+
+    <span *ngSwitchCase="!!control.errors.maxlength">
+      {{
+        validationTranslation + '.password-max-invalid'
+          | translate: { maxLength: control.errors.maxlength.requiredLength }
+      }}
+    </span>
+
+    <span *ngSwitchCase="!!control.errors.minlength">
+      {{
+        validationTranslation + '.password-min-invalid'
+          | translate: { minLength: control.errors.minlength.requiredLength }
+      }}
+    </span>
+
+    <ng-container *ngSwitchCase="!!control.errors.maxNumberViolation">
+      <span>
+        {{ validationTranslation + '.filed-max-dynamic' | translate | SwapValues: maxLength }}
+      </span>
+    </ng-container>
+
+    <ng-container *ngSwitchCase="!!control.errors.maxLengthViolation">
+      <span *ngIf="!maxLength">
+        {{ validationTranslation + '.field-max-invalid' | translate: { max: control.errors.maxLengthViolation } }}
+      </span>
+      <span *ngIf="maxLength">
+        <ng-container>
+          {{
+            validationTranslation + '.filed-max-dynamic'
+              | translate
+              | SwapValues: maxLength + ' ' + (validationTranslation + '.characters' | translate)
+          }}
+        </ng-container>
+      </span>
+    </ng-container>
+    <ng-container *ngSwitchCase="!!control.errors.maxLengthViolationDigits">
+      <span *ngIf="!maxLength">
+        {{
+          validationTranslation + '.field-max-invalid-digits'
+            | translate: { max: control.errors.maxLengthViolationDigits }
+        }}
+      </span>
+      <span *ngIf="maxLength">
+        <ng-container>
+          {{
+            validationTranslation + '.filed-max-dynamic'
+              | translate
+              | SwapValues: maxLength + ' ' + (validationTranslation + '.characters' | translate)
+          }}
+        </ng-container>
+      </span>
+    </ng-container>
+    <span *ngSwitchCase="!!control.errors?.zipCodeNotExist">
+      {{ validationTranslation + '.zip-code-not-exist' | translate }}
+    </span>
+    <span *ngSwitchCase="!!control.errors?.urlInvalid">
+      {{ validationTranslation + '.invalid-url' | translate }}
+    </span>
+    <span *ngSwitchCase="!!control.errors.nameKanjiMax">
+      {{ validationTranslation + '.name-kanji-max' | translate }}
+    </span>
+    <span *ngSwitchCase="!!control.errors.nameKatakanaMax">
+      {{ validationTranslation + '.name-Katakana-max' | translate }}
+    </span>
+    <span *ngSwitchCase="!!control.errors.mustMatch">
+      {{ validationTranslation + '.passwords-not-matched' | translate }}
+    </span>
+    <span *ngSwitchCase="!!control.errors?.employeeNumberExists">
+      {{ validationTranslation + '.employee-number-exists' | translate }}
+    </span>
+    <span *ngSwitchCase="!!control.errors?.emailExists">
+      {{ validationTranslation + '.email-exists' | translate }}
+    </span>
+    <span *ngSwitchCase="!!control.errors?.employeeNumberNotZero">
+      {{ validationTranslation + '.employee-number-not-zero' | translate }}
+    </span>
+    <span *ngSwitchCase="!!control.errors?.somethingWentWrong">
+      {{ validationTranslation + '.something-went-wrong' | translate }}
+    </span>
+    <span *ngIf="control.errors?.serverError">
+      {{ control.errors.serverError }}
+    </span>
+  </ng-container>
+</ng-container>
+<ng-container *ngIf="control && control.errors">
+  <ng-container [ngSwitch]="true">
+    <span *ngSwitchCase="!!control.errors.shouldUnique">
+      {{ validationTranslation + '.should-unique' | translate }}
+    </span>
+    <span *ngSwitchCase="!!control.errors.invalidRange">
+      {{ validationTranslation + '.invalid-range' | translate }}
+    </span>
+
+    <span *ngSwitchCase="!!control.errors.joining_date">
+      {{ validationTranslation + '.date-must-great-joining' | translate }}
+    </span>
+    <span *ngSwitchCase="!!control.errors.start">
+      {{ validationTranslation + '.date-must-great-start' | translate }}
+    </span>
+    <span *ngSwitchCase="!!control.errors.acquisition_date">
+      {{ validationTranslation + '.date-must-great-acquisition-date' | translate }}
+    </span>
+    <span *ngSwitchCase="!!control.errors.date_of_birth">
+      {{ validationTranslation + '.date-must-great-birth' | translate }}
+    </span>
+    <span *ngSwitchCase="!!control.errors.resigned_date">
+      {{ validationTranslation + '.date-must-great-resigned' | translate }}
+    </span>
+    <span *ngSwitchCase="!!control.errors.start_date">
+      {{ validationTranslation + '.date-must-great-start-date' | translate }}
+    </span>
+    <span *ngSwitchCase="!!control.errors.numberValidation || !!control.errors.notNumber">
+      {{ validationTranslation + '.only-number-are-allowed' | translate }}
+    </span>
+  </ng-container>
+</ng-container>

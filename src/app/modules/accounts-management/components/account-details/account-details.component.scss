@@ -1,0 +1,51 @@
+.d-flex {
+  justify-content: space-between;
+  align-items: center;
+  &:nth-of-type(1) {
+    gap: 0.5rem;
+  }
+}
+.card-wrapper {
+  background: var(--white);
+  padding: 1rem;
+  max-height: 320px;
+  .details-container {
+    grid-template-columns: 1fr 1fr;
+    display: grid;
+    // column-rule: 3px solid var(--primaryColor);
+  }
+  .column {
+    max-width: 80%;
+    margin-left: 50px;
+    margin-top: 25px;
+    &:last-of-type {
+      margin-left: 0px;
+    }
+  }
+  .row-data {
+    margin-bottom: 1.5rem;
+    display: flex;
+    // border-bottom: 2px solid var(--primaryColor);
+    padding-bottom: 0.5rem;
+    .key {
+      width: clamp(200px, 200px, 200px);
+      width: 200px;
+      min-width: 200px;
+      color: var(--m4Head);
+      font-weight: bold;
+    }
+  }
+}
+
+.mat-icon.bank-icon {
+  position: absolute;
+  left: 20px;
+  top: 37px;
+  scale: 1.2;
+}
+
+@media (max-width: 1200px) {
+  .row-data {
+    gap: 3em !important;
+  }
+}

@@ -1,0 +1,70 @@
+<app-custom-dialog
+  [headerTemplate]="headerTemplate"
+  [sectionTemplate]="[sectionTemplate]"
+  [footerTemplate]="footerTemplate"
+  [hideClose]="true"></app-custom-dialog>
+
+<ng-template #headerTemplate>
+  <span class="header">{{
+    data.editMode
+      ? data.formData.title + ' - ' + ('buttons.edit' | translate)
+      : (accessTranslation + '.new-folder' | translate)
+  }}</span>
+</ng-template>
+<ng-template #sectionTemplate>
+  <div class="flex" [formGroup]="folderFormGroup">
+    <div class="f-row">
+      <mat-form-field appearance="outline">
+        <mat-label>{{ accessTranslation + '.folder-number' | translate }}</mat-label>
+        <input matInput type="text" formControlName="number" autocomplete="off"/>
+        <mat-error><app-error-viewer [control]="getFormControl('number')"></app-error-viewer></mat-error>
+      </mat-form-field>
+      <div class="date">
+        <app-date-handler [dayOn]="true" [dateForm]="getFormControl('date')"></app-date-handler>
+        <mat-error><app-error-viewer [control]="getFormControl('date')"></app-error-viewer></mat-error>
+      </div>
+    </div>
+    <div class="f-row">
+      <mat-form-field appearance="outline">
+        <mat-label>{{ accessTranslation + '.client-name' | translate }}</mat-label>
+        <input matInput type="text" formControlName="client" autocomplete="off"/>
+        <mat-error><app-error-viewer [control]="getFormControl('client')"></app-error-viewer></mat-error>
+      </mat-form-field>
+    </div>
+    <div class="f-row">
+      <mat-form-field appearance="outline">
+        <mat-label>{{ accessTranslation + '.folder-title' | translate }}</mat-label>
+        <input matInput type="text" formControlName="title" autocomplete="off"/>
+        <mat-error><app-error-viewer [control]="getFormControl('title')"></app-error-viewer></mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline" floatLabel="always">
+        <mat-label>{{ accessTranslation + '.amount-of-money' | translate }}</mat-label>
+        <span matPrefix>¥</span>
+        <input matInput type="text" formControlName="amount" autocomplete="off"/>
+        <mat-error><app-error-viewer [control]="getFormControl('amount')"></app-error-viewer></mat-error>
+      </mat-form-field>
+    </div>
+    <div class="f-row">
+      <mat-form-field appearance="outline" class="textarea">
+        <mat-label>{{ accessTranslation + '.notes' | translate }}</mat-label>
+        <textarea matInput cols="30" rows="17" formControlName="notes"></textarea>
+        <mat-error><app-error-viewer [control]="getFormControl('notes')"></app-error-viewer></mat-error>
+      </mat-form-field>
+    </div>
+  </div>
+</ng-template>
+<ng-template #footerTemplate>
+  <div class="footer-buttons">
+    <button mat-stroked-button color="accent" class="bg-white" (click)="cancel()">
+      {{ 'buttons.cancel' | translate }}
+    </button>
+    <button
+      mat-stroked-button
+      [color]="folderFormGroup.invalid ? 'accent' : 'primary'"
+      class="bg-white"
+      (click)="save()"
+      [disabled]="folderFormGroup.invalid">
+      {{ 'buttons.save' | translate }}
+    </button>
+  </div>
+</ng-template>

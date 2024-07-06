@@ -1,0 +1,25 @@
+<app-custom-dialog [headerTemplate]="headerTemplate" [messageTemplate]="section" [hideClose]="true"></app-custom-dialog>
+
+<ng-template #headerTemplate>
+  <p class="mat-display-1">{{data.accessTranslation + '.monthly-payments-chart' | translate}}</p>
+</ng-template>
+<ng-template #section>
+  <div class="mat-typography">
+    <div class="header">
+      <p>{{data.accessTranslation + '.monthly-payments' | translate}}</p>
+      <span>
+        <span>{{data.date.startDate | dateTranslate:translate.currentLang:true}}</span>
+        ~
+        <span>{{data.date.endDate | dateTranslate:translate.currentLang:true}}</span>
+      </span>
+      <mat-form-field appearance="outline" class="status">
+        <mat-select [formControl]="statusControl">
+          <mat-option [value]="3">{{data.accessTranslation + '.both'|translate}}</mat-option>
+          <mat-option [value]="1">{{data.accessTranslation + '.unpaid'|translate}}</mat-option>
+          <mat-option [value]="2">{{data.accessTranslation + '.paid'|translate}}</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+    <m34-monthly-payments-chart [data]="chartData"></m34-monthly-payments-chart>
+  </div>
+</ng-template>

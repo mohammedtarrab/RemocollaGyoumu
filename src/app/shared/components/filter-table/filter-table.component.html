@@ -1,0 +1,205 @@
+<div class="filter-panel">
+  <div class="filter-header">
+    <button mat-stroked-button color="gray" (click)="close()">
+      <mat-icon svgIcon="back" style="transform: rotateZ(180deg)"></mat-icon>
+    </button>
+    <h4 class="mat-typography filter-title">{{ filterTranslation + determine() | translate }}</h4>
+  </div>
+
+  <form class="filter-panel-body" (ngSubmit)="applyFilter()">
+    <div class="filter-content" [formGroup]="formGroup">
+      <ng-container *ngFor="let field of getKeys()">
+        <mat-form-field
+          *ngIf="
+            fields[field].type !== 'department' &&
+            fields[field].type !== 'job_title' &&
+            fields[field].type !== 'date_picker' &&
+            fields[field].type !== 'date_picker_range' &&
+            fields[field].type !== 'autocomplete' &&
+            fields[field].type !== 'searchable-dropdown' &&
+            fields[field].type !== 'between'
+          "
+          (click)="getData(fields[field])"
+          appearance="outline">
+          <mat-label>{{ accessTranslation + '.' + fields[field].name | translate }}</mat-label>
+          <input
+            *ngIf="fields[field].type === 'number'"
+            matInput
+            autocomplete="off"
+            type="text"
+            [formControlName]="fields[field].control"
+            NumberValidator />
+          <input
+            *ngIf="fields[field].type === 'input'"
+            matInput
+            autocomplete="off"
+            type="text"
+            [formControlName]="fields[field].control" />
+          <mat-spinner [diameter]="20" class="input-spinner" *ngIf="fields[field].isLoading" matSuffix></mat-spinner>
+          <mat-select
+            *ngIf="fields[field].type === 'selector'"
+            [formControlName]="fields[field].control"
+            md-container-class="mySelect"
+            panelClass="dropDown-overlay"
+            [multiple]="fields[field].multiple">
+            <mat-option [value]="" [disabled]="fields[field].multiple" class="without-checkbox">
+              {{
+                translate.currentLang === 'jp'
+                  ? fields[field].multiple
+                    ? (accessTranslation + '.' + fields[field].name | translate) + ' ' + ('buttons.choose' | translate)
+                    : ('filter.select' | translate)
+                  : fields[field].multiple
+                    ? ('buttons.choose' | translate) + ' ' + (accessTranslation + '.' + fields[field].name | translate)
+                    : ('filter.select' | translate)
+              }}
+            </mat-option>
+            <mat-option
+              *ngFor="let selectorData of fields[field]?.data"
+              [value]="
+                fields[field]?.withId
+                  ? selectorData.id
+                  : selectorData.title
+                    ? selectorData?.title?.toLowerCase()
+                    : selectorData?.name?.toLowerCase()
+              ">
+              {{ selectorData.title ? selectorData.title : selectorData.name }}
+            </mat-option>
+          </mat-select>
+          <mat-select
+            *ngIf="fields[field].type === 'enum'"
+            [formControlName]="fields[field].control"
+            [multiple]="fields[field].multiple">
+            <mat-option [value]="" [disabled]="fields[field].multiple" class="without-checkbox">
+              {{
+                translate.currentLang === 'jp'
+                  ? fields[field].multiple
+                    ? (accessTranslation + '.' + fields[field].name | translate) + ' ' + ('buttons.choose' | translate)
+                    : ('filter.select' | translate)
+                  : fields[field].multiple
+                    ? ('buttons.choose' | translate) + ' ' + (accessTranslation + '.' + fields[field].name | translate)
+                    : ('filter.select' | translate)
+              }}
+            </mat-option>
+            <mat-option *ngFor="let selectorData of fields[field]?.data" [value]="selectorData.value">
+              <ng-container *ngIf="!fields[field]?.translate"> {{ selectorData.key }}</ng-container>
+              <ng-container *ngIf="fields[field]?.translate">
+                {{ accessTranslation + '.' + selectorData.key | translate }}</ng-container
+              >
+            </mat-option>
+          </mat-select>
+          <mat-select
+            *ngIf="fields[field].type === 'list'"
+            [formControlName]="fields[field].control"
+            [multiple]="fields[field].multiple">
+            <mat-option [value]="" [disabled]="fields[field].multiple" class="without-checkbox">
+              {{
+                translate.currentLang === 'jp'
+                  ? fields[field].multiple
+                    ? (accessTranslation + '.' + fields[field].name | translate) + ' ' + ('buttons.choose' | translate)
+                    : ('filter.select' | translate)
+                  : fields[field].multiple
+                    ? ('buttons.choose' | translate) + ' ' + (accessTranslation + '.' + fields[field].name | translate)
+                    : ('filter.select' | translate)
+              }}</mat-option
+            >
+            <mat-option *ngFor="let selectorData of fields[field]?.data" [value]="selectorData.value">
+              {{
+                fields[field]?.translate ? (accessTranslation + '.' + selectorData.key | translate) : selectorData.key
+              }}
+            </mat-option>
+          </mat-select>
+          <!-- <mat-select *ngIf="fields[field].type === 'multiple'" [formControlName]="fields[field].control" multiple>
+            <mat-option *ngFor="let selectorData of fields[field]?.data" [value]="selectorData.value">
+              {{
+                fields[field]?.translate ? (accessTranslation + '.' + selectorData.key | translate) : selectorData.key
+              }}
+            </mat-option>
+          </mat-select> -->
+        </mat-form-field>
+
+        <!-- Job Department -->
+        <app-department *ngIf="fields[field].type === 'department'" [form]="formGroup"></app-department>
+
+        <!-- Seachable Dropdown -->
+        <app-searchable-dropdown
+          *ngIf="fields[field].type == 'searchable-dropdown'"
+          [showProperties]="fields[field].showProperties"
+          [skipReset]="true"
+          [allUsers]="true"
+          [fControl]="formGroup.get(fields[field].control)"
+          [accessTranslation]="accessTranslation"
+          [apiEndpoint]="fields[field].apiEndpoint"
+          [filterOn]="fields[field].filterOn"
+          [label]="fields[field].name"
+          [placeholder]="fields[field].placeholder"
+          [isFilterPanel]="true">
+        </app-searchable-dropdown>
+
+        <!-- Job title -->
+        <app-job-title *ngIf="fields[field].type === 'job_title'" [form]="formGroup"></app-job-title>
+
+        <!-- Date Picker -->
+        <app-date-picker
+          [name]="accessTranslation + '.' + fields[field].name | translate"
+          *ngIf="fields[field].type === 'date_picker'"
+          [control]="formGroup.get('date_picker')"></app-date-picker>
+
+        <!-- Date Picker Range -->
+        <app-date-picker
+          [name]="accessTranslation + '.' + fields[field].name | translate"
+          [control]="fields[field].control"
+          *ngIf="fields[field].type === 'date_picker_range'"
+          [isRange]="true"
+          [formGroup]="formGroup"></app-date-picker>
+
+        <!-- Autocomplete -->
+        <mat-form-field *ngIf="fields[field].type == 'autocomplete'" appearance="outline">
+          <input type="text" matInput [formControlName]="fields[field].control" [matAutocomplete]="auto" />
+          <mat-autocomplete #auto="matAutocomplete">
+            <mat-option *ngFor="let item of fields[field].data" [value]="item">
+              {{ item }}
+            </mat-option>
+          </mat-autocomplete>
+        </mat-form-field>
+
+        <!-- Between -->
+        <div *ngIf="fields[field].type === 'between'">
+          <div class="green" style="font-size: 12px; letter-spacing: 1px">
+            {{
+              (accessTranslation + '.' + fields[field].name | translate) + (filterTranslation + '.between' | translate)
+            }}:
+          </div>
+          <div class="between-line">
+            <mat-form-field appearance="outline" style="width: 110px">
+              <span matPrefix>¥</span>
+              <input matInput autocomplete="off" type="number" [formControlName]="fields[field].control[0]" />
+            </mat-form-field>
+            -
+            <mat-form-field appearance="outline" style="width: 110px">
+              <span matPrefix>¥</span>
+              <input matInput autocomplete="off" type="number" [formControlName]="fields[field]?.control[1]" />
+            </mat-form-field>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+    <div class="row-center">
+      <button
+        mat-stroked-button
+        color="primary"
+        type="submit"
+        [matTooltip]="'tooltip.apply-filter' | translate"
+        [disabled]="invalidDateRange || invalidRangeBetween">
+        {{ filterTranslation + '.apply-changes' | translate }}
+      </button>
+      <button
+        mat-stroked-button
+        color="accent"
+        type="button"
+        (click)="reset()"
+        [matTooltip]="'tooltip.click-to-stop-applying-the-filter' | translate">
+        {{ filterTranslation + '.reset' | translate }}
+      </button>
+    </div>
+  </form>
+</div>

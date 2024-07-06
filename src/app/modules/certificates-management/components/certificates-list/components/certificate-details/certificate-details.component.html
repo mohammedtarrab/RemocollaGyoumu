@@ -1,0 +1,190 @@
+<ng-container [formGroup]="certificateDetailsFormGroup">
+  <div class="bg-white" style="padding: 1rem">
+    <div class="header">
+      <div class="headline">
+        <button mat-stroked-button color="back" (click)="back()" *ngIf="!editMode">
+          <mat-icon svgIcon="back"></mat-icon>
+        </button>
+        <h4>
+          {{ accessTranslation + '.certificate-details' | translate }}
+        </h4>
+      </div>
+      <div class="actions">
+        <ng-container *ngIf="!editMode">
+          <button
+            mat-stroked-button
+            (click)="delete()"
+            *ngIf="!editMode"
+            mat-stroked-button
+            color="red"
+            [matTooltip]="'buttons.delete' | translate">
+            <mat-icon svgIcon="delete_bin"></mat-icon>
+          </button>
+          <button
+            mat-stroked-button
+            (click)="openEditMode()"
+            *ngIf="!editMode"
+            mat-stroked-button
+            color="yellow"
+            [matTooltip]="'buttons.edit' | translate">
+            <mat-icon svgIcon="edit_list"></mat-icon>
+          </button>
+        </ng-container>
+        <ng-container *ngIf="editMode">
+          <button
+            mat-stroked-button
+            color="gray"
+            (click)="cancelEditMode()"
+            [matTooltip]="'buttons.cancel' | translate">
+            <mat-icon svgIcon="close"></mat-icon>
+          </button>
+          <button
+            mat-stroked-button
+            color="save"
+            (click)="save()"
+            [disabled]="certificateDetailsFormGroup.invalid || isLoading"
+            [matTooltip]="'buttons.save' | translate">
+            <mat-icon svgIcon="save"></mat-icon>
+          </button>
+        </ng-container>
+      </div>
+    </div>
+    <div class="body">
+      <div class="grid-wrapper">
+        <div class="grid-keys">
+          <span>{{ accessTranslation + '.certificate-title' | translate }}</span>
+          <span>{{ accessTranslation + '.validity' | translate }}</span>
+          <span>{{ accessTranslation + '.category' | translate }}</span>
+          <span>{{ accessTranslation + '.sub-category' | translate }}</span>
+        </div>
+        <div class="grid-values">
+          <ng-container *ngIf="!editMode">
+            <span>
+              {{ getFormValues('title') }}
+            </span>
+            <span>
+              <ng-container *ngIf="getFormValues('validity'); else validity">
+                {{ getFormValues('validity') + ' ' + (accessTranslation + '.years' | translate) }}
+              </ng-container>
+              <ng-template #validity> - </ng-template>
+            </span>
+            <span>
+              {{ getSelectorValue('categories', 'categoryId') }}
+            </span>
+            <span>
+              <ng-container *ngIf="getSelectorValue('subCategories', 'subCategoryId'); else subCategory">
+                {{ getSelectorValue('subCategories', 'subCategoryId') }}
+              </ng-container>
+              <ng-template #subCategory> - </ng-template>
+            </span>
+          </ng-container>
+          <ng-container *ngIf="editMode">
+            <mat-form-field appearance="outline">
+              <mat-label> {{ accessTranslation + '.certificate-title' | translate }} </mat-label>
+              <input
+                type="text"
+                matInput
+                autocomplete="off"
+                type="text"
+                formControlName="title"
+                [matTooltip]="'tooltip.enter-certificate-title' | translate" />
+              <mat-error
+                ><app-error-viewer [control]="certificateDetailsFormGroup.get('title')"></app-error-viewer
+              ></mat-error>
+            </mat-form-field>
+            <div class="field">
+              <mat-form-field appearance="outline">
+                <mat-label> {{ accessTranslation + '.validity' | translate }} </mat-label>
+                <input
+                  type="text"
+                  matInput
+                  autocomplete="off"
+                  type="text"
+                  formControlName="validity"
+                  [matTooltip]="'tooltip.enter-validity-period' | translate" />
+                <mat-error
+                  ><app-error-viewer [control]="certificateDetailsFormGroup.get('validity')"></app-error-viewer
+                ></mat-error>
+              </mat-form-field>
+              <mat-checkbox formControlName="hasValidity" (change)="onHasValidityChange($event)" color="primary"
+                >{{ accessTranslation + '.has-validity' | translate }}
+              </mat-checkbox>
+            </div>
+            <mat-form-field appearance="outline">
+              <mat-label> {{ accessTranslation + '.category' | translate }} </mat-label>
+              <mat-select formControlName="categoryId" [matTooltip]="'tooltip.choose-category' | translate">
+                <mat-option *ngFor="let category of data.categories" [value]="category.id">
+                  {{ category.title }}
+                </mat-option>
+              </mat-select>
+              <mat-error
+                ><app-error-viewer [control]="certificateDetailsFormGroup.get('categoryId')"></app-error-viewer
+              ></mat-error>
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label> {{ accessTranslation + '.sub-category' | translate }} </mat-label>
+              <mat-select formControlName="subCategoryId" [matTooltip]="'tooltip.choose-sub-category' | translate">
+                <mat-option *ngFor="let subCategory of data.subCategories" [value]="subCategory.id">
+                  {{ subCategory.title }}
+                </mat-option>
+              </mat-select>
+              <mat-spinner [diameter]="20" *ngIf="isLoading" matSuffix></mat-spinner>
+              <mat-error
+                ><app-error-viewer [control]="certificateDetailsFormGroup.get('subCategoryId')"></app-error-viewer
+              ></mat-error>
+            </mat-form-field>
+          </ng-container>
+        </div>
+      </div>
+      <div class="notes">
+        <div *ngIf="!editMode">
+          <span>{{ accessTranslation + '.notes' | translate }}:</span>
+          <span>
+            {{ getFormValues('notes') }}
+          </span>
+        </div>
+        <mat-form-field appearance="outline" class="textarea" *ngIf="editMode">
+          <mat-label> {{ accessTranslation + '.notes' | translate }} </mat-label>
+          <textarea
+            matInput
+            autocomplete="off"
+            formControlName="notes"
+            rows="5"
+            [matTooltip]="'tooltip.enter-notes' | translate"></textarea>
+          <mat-error
+            ><app-error-viewer [control]="certificateDetailsFormGroup?.get('notes')"></app-error-viewer
+          ></mat-error>
+        </mat-form-field>
+      </div>
+    </div>
+  </div>
+
+  <div class="body" style="padding: 0 !important">
+    <div class="btn-wr">
+      <button
+        mat-stroked-button
+        color="primary"
+        (click)="assignEmployee()"
+        class="assign-btn"
+        [matTooltip]="'tooltip.assign-certificate' | translate">
+        {{ 'buttons.assign-certificate' | translate }}
+      </button>
+    </div>
+    <div class="grid-wrapper bg-white" style="padding: 0 !important; margin-top: 1rem">
+      <ag-grid-angular
+        class="ag-theme-balham list-grid"
+        [gridOptions]="gridOptions"
+        [overlayNoRowsTemplate]="noRowsTemplate"
+        [headerHeight]="60"
+        [suppressPaginationPanel]="true"
+        [rowHeight]="50"
+        style="height: 650px">
+      </ag-grid-angular>
+      <app-grid-paginate
+        [paginationConfig]="paginationConfig"
+        [gridOptions]="gridOptions"
+        (newData)="updatePage($event)">
+      </app-grid-paginate>
+    </div>
+  </div>
+</ng-container>

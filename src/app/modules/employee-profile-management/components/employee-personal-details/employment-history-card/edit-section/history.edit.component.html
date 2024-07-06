@@ -1,0 +1,90 @@
+<form [formGroup]="historyForm" class="epm-parent-container" #epmHistory>
+  <div class="emp-history sticky-position">
+    <div>
+      {{ accessTranslation + '.join-date' | translate }}
+    </div>
+    <div>
+      {{ accessTranslation + '.company-name' | translate }}
+    </div>
+    <div>
+      {{ accessTranslation + '.department' | translate }}
+    </div>
+    <div>
+      {{ accessTranslation + '.resigning-date' | translate }}
+    </div>
+  </div>
+  <ng-container formArrayName="employeeHistories">
+    <div class="emp-history" *ngFor="let member of getHistoryControls(); let i = index" [formGroupName]="i">
+      <div>
+        <app-date-handler [dateForm]="getDateControl(i, 'joining_date')"></app-date-handler>
+      </div>
+      <div>
+        <mat-form-field
+          appearance="outline"
+          class="my-input"
+          tooltip
+          [tooltipContent]="'tooltip.enter-company-name' | translate">
+          <mat-label> {{ accessTranslation + '.company-name' | translate }}</mat-label>
+          <input matInput autocomplete="off" formControlName="company_name" />
+          <mat-error><app-error-viewer [control]="getControl(i, 'company_name')"></app-error-viewer></mat-error>
+        </mat-form-field>
+      </div>
+
+      <div>
+        <mat-form-field
+          appearance="outline"
+          class="my-input"
+          tooltip
+          [tooltipContent]="'tooltip.enter-the-department' | translate">
+          <mat-label> {{ accessTranslation + '.department' | translate }}</mat-label>
+          <input matInput autocomplete="off" formControlName="department" />
+          <mat-error><app-error-viewer [control]="getControl(i, 'department')"></app-error-viewer></mat-error>
+        </mat-form-field>
+      </div>
+      <div>
+        <app-date-handler [dateForm]="getDateControl(i, 'resigning_date')"></app-date-handler>
+      </div>
+    </div>
+  </ng-container>
+</form>
+
+<div class="epm-footer-action">
+  <div class="epm-row">
+    <button
+      mat-stroked-button
+      color="yellow"
+      type="button"
+      class="save-btn"
+      (click)="addHistory()"
+
+      [matTooltip]="'tooltip.add-employees-previous-employment' | translate"
+      [disabled]="historyForm.invalid">
+      <mat-icon svgIcon="add"></mat-icon>
+    </button>
+  </div>
+  <div class="epm-row">
+    <button
+      mat-stroked-button
+      color="yellow"
+      type="button"
+      class="emp-close"
+      (click)="closeEditMode()"
+      tooltip
+      [tooltipContent]="'buttons.cancel' | translate"
+      tooltipPosition="left">
+      <mat-icon svgIcon="close"></mat-icon>
+    </button>
+    <button
+      tooltip
+      [tooltipContent]="'buttons.save' | translate"
+      tooltipPosition="top"
+      mat-stroked-button
+      color="yellow"
+      type="button"
+      class="save-btn"
+      (click)="editForm()"
+      [disabled]="historyForm.invalid || !length">
+      <mat-icon svgIcon="save"></mat-icon>
+    </button>
+  </div>
+</div>

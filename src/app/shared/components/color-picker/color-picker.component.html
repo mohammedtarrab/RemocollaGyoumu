@@ -1,0 +1,23 @@
+<ng-container *ngIf="viewMode">
+  <div class="viewed-color" [style.--selected-color]="colorControl.value"></div>
+</ng-container>
+<ng-container *ngIf="!viewMode">
+  <button
+    type="button"
+    class="color-select-btn"
+    [style.--selected-color]="colorControl.value"
+    [matMenuTriggerFor]="colorMenu"></button>
+  <mat-menu #colorMenu="matMenu">
+    <div class="color-wrapper">
+      <button
+        type="button"
+        *ngFor="let color of colors"
+        class="color-select-btns"
+        [ngClass]="{
+          selected: color === colorControl.value ? true : false
+        }"
+        [style.--selected-color]="color"
+        (click)="selectColor(color)"></button>
+    </div>
+  </mat-menu>
+</ng-container>

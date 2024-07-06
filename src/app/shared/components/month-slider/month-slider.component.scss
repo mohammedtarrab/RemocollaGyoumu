@@ -1,0 +1,29 @@
+.monthSlider {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 500px;
+  gap: 1rem;
+
+  .monthName {
+    color: var(--headColor);
+    font-size: 24px;
+    font-weight: 700;
+    margin-right: 1.5rem;
+  }
+
+  .monthRange {
+    margin: 0px 4px;
+    color: var(--dateColor);
+    font-size: 18px;
+    word-break: keep-all;
+  }
+
+  .arrow {
+    transform: scale(2.4) !important;
+    margin: 0px 15px;
+    color: var(--headColor) !important;
+    cursor: pointer;
+  }
+}

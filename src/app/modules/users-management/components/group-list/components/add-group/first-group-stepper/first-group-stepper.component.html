@@ -1,0 +1,55 @@
+<div class="group-edit">
+  <form novalidate [formGroup]="firstFormGroup">
+    <h5 class="mat-display-1 green">{{ accessTranslation + '.add-group-name' | translate }}</h5>
+    <div class="group-section cu">
+      <mat-form-field appearance="outline" class="add-group-filed" style="max-width: 20%; margin-right: 20px">
+        <mat-label>{{ accessTranslation + '.name' | translate }}</mat-label>
+        <input autocomplete="off" matInput formControlName="name" />
+        <mat-error><app-error-viewer [control]="getControl('name')"></app-error-viewer></mat-error>
+      </mat-form-field>
+      <app-color-picker
+        [colors]="colors"
+        [currentColor]="'#f5b1bc'"
+        [colorControl]="firstFormGroup.get('color')"></app-color-picker>
+    </div>
+    <h5 class="row-center">
+      <span class="mat-display-1 green">{{ accessTranslation + '.add-description' | translate }}</span>
+      <mat-icon
+        svgIcon="warning"
+        matTooltipPosition="above"
+        [matTooltip]="accessTranslation + '.optional' | translate"></mat-icon>
+    </h5>
+    <div class="group-section group-description">
+      <mat-form-field appearance="outline" class="textarea">
+        <mat-label>{{ accessTranslation + '.description' | translate }}</mat-label>
+        <textarea autocomplete="off" cols="10" rows="10" formControlName="description" matInput></textarea>
+        <mat-error><app-error-viewer [control]="getControl('description')"></app-error-viewer></mat-error>
+      </mat-form-field>
+    </div>
+    <label class="mat-display-1 green">{{ accessTranslation + '.add-roles' | translate }}</label>
+    <div class="group-section group-details">
+      <div class="group-roles">
+        <div class="chip">
+          <mat-chip-list formControlName="role_id" class="chip-list-wrapper">
+            <mat-chip
+              *ngFor="let role of getSelectedRoles(); let i = index"
+              [removable]="true"
+              (removed)="onToppingRemoved(role.id)"
+              [style.background]="role.color"
+              style="color: var(--white)">
+              {{ role.title }}
+              <mat-icon matChipRemove>cancel</mat-icon>
+            </mat-chip>
+          </mat-chip-list>
+          <div class="group-item">
+            <div *ngFor="let role of allRoles" class="group-role-row">
+              <mat-checkbox color="primary" (change)="flipRole($event, role)" [checked]="role.selected ? true : false">
+                <span class="mat-display-1 accent">{{ role.title }}</span>
+              </mat-checkbox>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,24 @@
+.row-data {
+  display: flex;
+  flex-direction: row;
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+h4.mat-body-1 {
+  width: 200px;
+  max-width: 200px;
+}
+::ng-deep {
+  app-date-handler {
+    letter-spacing: unset !important;
+  }
+  app-date-handler.custom .mat-form-field {
+    width: 30% !important;
+  }
+}
+.amount-field {
+  display: flex;
+  flex-direction: column;
+}

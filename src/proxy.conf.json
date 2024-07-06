@@ -1,0 +1,10 @@
+{
+  "/api": {
+    "target": "http://192.168.137.1:8000/media",
+    "secure": true,
+    "changeOrigin": true,
+    "pathRewrite": {
+      "^/api": ""
+    }
+  }
+}

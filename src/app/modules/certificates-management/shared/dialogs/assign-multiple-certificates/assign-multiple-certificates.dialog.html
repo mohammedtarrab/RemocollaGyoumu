@@ -1,0 +1,68 @@
+<app-custom-dialog
+  [headerTemplate]="headerTemplate"
+  [messageTemplate]="section"
+  [footerTemplate]="footerTemplate"
+  [hideClose]="true"></app-custom-dialog>
+
+<ng-template #headerTemplate>
+  <p class="mat-display-1">{{data.accessTranslation + '.assign-certificates' | translate}}</p>
+</ng-template>
+<ng-template #section [formGroup]="assignMultipleCertificatesFormGroup">
+  <div class="mat-typography">
+    <app-searchable-dropdown
+      [showProperties]="['employeeName']"
+      [accessTranslation]="data.accessTranslation"
+      [skipReset]="true"
+      [allUsers]="true"
+      [fControl]="assignMultipleCertificatesFormGroup?.get('employeeId')"
+      apiEndpoint="certificates-management/assign-certificates/employees"
+      filterOn="employeeName"
+      label="employee-name"
+      placeholder="search-for-employee">
+    </app-searchable-dropdown>
+    <!-- <m10-employee-search
+      [initialEmployees]="employees"
+      [skipReset]="true"
+      [allUsers]="true"
+      [fControl]="assignMultipleCertificatesFormGroup?.get('employeeId')"
+      [v]="null"
+      [accessTranslation]="data.accessTranslation"></m10-employee-search> -->
+    <!-- <mat-form-field appearance="outline">
+      <mat-label>{{ data.accessTranslation + '.employees' | translate }}</mat-label>
+      <mat-select matNativeControl formControlName="employeeId" panelClass="dropDown-overlay">
+        <mat-option *ngFor="let employee of employees" [value]="employee.id"> {{ employee.employeeName }} </mat-option>
+      </mat-select>
+      <mat-error
+        ><app-error-viewer [control]="assignMultipleCertificatesFormGroup?.get('employeeId')"></app-error-viewer
+      ></mat-error>
+    </mat-form-field> -->
+    <m10-assign-multiple
+      *ngIf="assignMultipleCertificatesFormGroup?.get('employeeId').value"
+      (selectedCertificates)="onSelectedCertificates($event)"
+      [arrayLength]="arrayLength"
+      [accessTranslation]="data.accessTranslation"
+      placeholder="search-on-certificates"
+      [forms]="{formGroup : assignMultipleCertificatesFormGroup  ,formArrayControls: formArrayControls ,formArrayName : 'certificates',formArray : formArray }"
+      [searchApiEndPoint]="'certificates-management/assign-certificates/search-certificate/employee/' + assignMultipleCertificatesFormGroup?.get('employeeId')?.value"
+      [updateFormArray]="updateFormArray"
+      [resetMapIds]="assignMultipleCertificatesFormGroup?.get('employeeId').value"
+      filterOn="title"
+      [disabled]="assignMultipleCertificatesFormGroup?.get('employeeId').invalid"></m10-assign-multiple>
+    <span *ngIf="!assignMultipleCertificatesFormGroup?.get('employeeId').value">
+      {{'input-validation.please-select-employee-first' | translate}}
+    </span>
+  </div>
+</ng-template>
+<ng-template #footerTemplate>
+  <button mat-stroked-button color="accent" class="bg-white" (click)="cancel()">
+    {{ 'buttons.cancel' | translate }}
+  </button>
+  <button
+    mat-stroked-button
+    color="primary"
+    class="bg-white"
+    (click)="save()"
+    [disabled]="assignMultipleCertificatesFormGroup.invalid || certificates.length == 0">
+    {{ 'buttons.save' | translate }}
+  </button>
+</ng-template>

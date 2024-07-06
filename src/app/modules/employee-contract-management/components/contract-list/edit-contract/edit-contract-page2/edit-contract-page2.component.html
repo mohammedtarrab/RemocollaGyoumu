@@ -1,0 +1,206 @@
+<div class="fill-in-contract-wrapper">
+  <div class="header">
+    <h4 class="mat-subheading-1">
+      <!-- <button mat-stroked-button color="back" (click)="close()">
+        <mat-icon svgIcon="back"></mat-icon>
+      </button> -->
+    </h4>
+    <h4 class="mat-subheading-1 page">
+      <span class="mat-subheading-1">
+        {{ accessTranslation + '.page' | translate }}
+      </span>
+      <span class="mat-subheading-1"> 2 </span>
+    </h4>
+    <span class="controller-buttons">
+      <button class="cancel-btn" mat-stroked-button color="gray" (click)="close()">
+        <mat-icon svgIcon="close"></mat-icon>
+      </button>
+      <button
+        mat-stroked-button
+        color="save"
+        class="next-btn"
+        (click)="save()"
+        [style]="{ opacity: editContractFormGroup.invalid ? '0.5' : '1' }">
+        <mat-icon svgIcon="save"></mat-icon>
+      </button>
+    </span>
+  </div>
+  <form class="body">
+    <div class="card">
+      <h4 class="mat-subheading-1 br">{{ viewContractService?.contractData?.template?.titlePage2 }}</h4>
+      <section class="top-section">
+        <div>
+          <p class="mat-body-1 green">{{ accessTranslation + '.employee-name' | translate }} :</p>
+          <p class="mat-body-1 br">
+            {{
+              viewContractService?.contractData?.employee?.nameFamilyKanji +
+                ' ' +
+                viewContractService?.contractData?.employee?.nameKanji
+            }}
+          </p>
+        </div>
+        <div>
+          <p class="mat-body-1 green">{{ accessTranslation + '.employee-number' | translate }} :</p>
+          <p class="mat-body-1 br">{{ viewContractService?.contractData?.employee?.employeeNumber }}</p>
+        </div>
+        <div>
+          <p class="mat-body-1 green">{{ accessTranslation + '.month-working-hours' | translate }} :</p>
+          <p class="mat-body-1 br">{{ page1Data?.monthWorkingHours }}</p>
+        </div>
+        <div>
+          <p class="mat-body-1 green">{{ accessTranslation + '.employment-type' | translate }} :</p>
+          <p class="mat-body-1" *ngIf="page1Data?.employmentType === 1">
+            {{ accessTranslation + '.full-time' | translate }}
+          </p>
+          <p class="mat-body-1" *ngIf="page1Data?.employmentType === 3">
+            {{ accessTranslation + '.director-manager' | translate }}
+          </p>
+        </div>
+      </section>
+      <section class="description-section">
+        <div class="headline">
+          <h4 class="mat-body-1 br">{{ viewContractService?.contractData?.template?.descriptionPage2 }}</h4>
+        </div>
+      </section>
+      <section class="grid-section">
+        <div class="grid-header">
+          <span class="mat-body-2 g1">
+            {{ accessTranslation + '.type' | translate }}
+          </span>
+          <span class="mat-body-2 g2">
+            {{ accessTranslation + '.main-category' | translate }}
+          </span>
+          <span class="mat-body-2 g3">
+            {{ accessTranslation + '.sub-category' | translate }}
+          </span>
+          <span class="mat-body-2 g4">
+            {{ accessTranslation + '.amount' | translate }}
+          </span>
+          <span class="mat-body-2 g5">
+            {{ accessTranslation + '.notes' | translate }}
+          </span>
+        </div>
+        <div class="grid-body" [formGroup]="editContractFormGroup">
+          <ng-container *ngFor="let type of viewContractService.contractData.template.types">
+            <div
+              class="grid-first-level"
+              [formGroupName]="type.id.toString()"
+              [ngClass]="{ 'overtime-border': type.name.toLowerCase() === 'overtime' }">
+              <ng-container *ngIf="type.isMain">
+                <span class="mat-body-1 g1">{{
+                  accessTranslation + '.' + type.name?.toLowerCase().split(' ').join('-') | translate
+                }}</span>
+              </ng-container>
+
+              <ng-container *ngIf="!type.isMain">
+                <span class="mat-body-1 g1">{{ type.name }}</span>
+              </ng-container>
+              <ng-container *ngIf="type.name.toLowerCase() == 'overtime'">
+                <span
+                  class="grid-second-level"
+                  *ngFor="let x of type.categories; let i = index"
+                  [style]="{ 'grid-row': i + 1 + ' / span 1' }">
+                  <span class="mat-body-1">{{
+                    accessTranslation + '.' + x.name.toLowerCase().split(' ').join('-') | translate
+                  }}</span>
+                  <span class="mat-body-1 fixed-value">{{ x?.contractHasCategory[0]?.amount | yin }}</span>
+                </span>
+              </ng-container>
+              <ng-container *ngIf="type.name.toLowerCase() != 'overtime'">
+                <span
+                  class="grid-second-level"
+                  [formGroupName]="category.id.toString()"
+                  *ngFor="let category of type.categories; let i = index"
+                  [style]="{ 'grid-row': i + 1 + ' / span 1' }">
+                  <span class="mat-body-1">{{ category.name }}</span>
+                  <ng-container *ngIf="category.subCategory.length !== 0">
+                    <span
+                      class="grid-last-level"
+                      [formGroupName]="subCate.id.toString()"
+                      *ngFor="let subCate of category.subCategory; let i = index"
+                      [style]="{ 'grid-row': i + 1 + ' / span 1' }">
+                      <span class="mat-body-1">{{ subCate.name }}</span>
+                      <mat-form-field appearance="outline" class="input-1">
+                        <mat-label>
+                          {{ accessTranslation + '.amount' | translate }}
+                        </mat-label>
+                        <span matPrefix>¥</span>
+                        <input type="text" matInput formControlName="amount" autocomplete="off" />
+                        <mat-error>
+                          <app-error-viewer
+                            [control]="
+                              editContractFormGroup
+                                .get(type.id.toString())
+                                .get(category.id.toString())
+                                .get(subCate.id.toString())
+                                .get('amount')
+                            "
+                            [maxLength]="10000000"></app-error-viewer>
+                        </mat-error>
+                      </mat-form-field>
+                      <mat-form-field appearance="outline" class="input-2">
+                        <mat-label>
+                          {{ accessTranslation + '.notes' | translate }}
+                        </mat-label>
+                        <input type="text" matInput formControlName="note" autocomplete="off" />
+                        <mat-error>
+                          <app-error-viewer
+                            [control]="
+                              editContractFormGroup
+                                .get(type.id.toString())
+                                .get(category.id.toString())
+                                .get(subCate.id.toString())
+                                .get('note')
+                            "
+                            [maxLength]="100"></app-error-viewer>
+                        </mat-error>
+                      </mat-form-field>
+                    </span>
+                  </ng-container>
+                  <ng-container *ngIf="category.subCategory.length === 0">
+                    <mat-form-field appearance="outline" class="input-1">
+                      <mat-label>
+                        {{ accessTranslation + '.amount' | translate }}
+                      </mat-label>
+                      <span matPrefix>¥</span>
+                      <input type="text" matInput formControlName="amount" autocomplete="off" />
+                      <mat-error>
+                        <app-error-viewer
+                          [control]="
+                            editContractFormGroup.get(type.id.toString()).get(category.id.toString()).get('amount')
+                          "
+                          [maxLength]="10000000"></app-error-viewer>
+                      </mat-error>
+                    </mat-form-field>
+                    <mat-form-field appearance="outline" class="input-2">
+                      <mat-label>
+                        {{ accessTranslation + '.notes' | translate }}
+                      </mat-label>
+                      <input type="text" matInput formControlName="note" autocomplete="off" />
+                      <mat-error>
+                        <app-error-viewer
+                          [control]="
+                            editContractFormGroup.get(type.id.toString()).get(category.id.toString()).get('note')
+                          "
+                          [maxLength]="100"></app-error-viewer>
+                      </mat-error>
+                    </mat-form-field>
+                  </ng-container>
+                </span>
+              </ng-container>
+            </div>
+            <div class="total" *ngIf="type.name.toLowerCase() != 'overtime'">
+              <span class="mat-body-1" *ngIf="type.isMain">
+                {{ accessTranslation + '.total' + '-' + type.name.toLowerCase().split(' ').join('-') | translate }}
+              </span>
+              <span class="mat-body-1 total-name" *ngIf="!type.isMain" [ngClass]="{ jp: checkLang() }">
+                <span>{{ accessTranslation + '.total' | translate }}</span>
+                <span>{{ type.name }}</span>
+              </span>
+            </div>
+          </ng-container>
+        </div>
+      </section>
+    </div>
+  </form>
+</div>

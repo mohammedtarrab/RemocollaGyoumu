@@ -1,0 +1,48 @@
+<div class="row-center card-container">
+  <section>
+    <div class="card-header">
+      <button
+        w
+        mat-stroked-button
+        color="primary"
+        class="btn-icon bg-white"
+        (click)="addAccountType()"
+        matTooltipPosition="above"
+        [matTooltip]="!accountsService.isAccountDirector() ? ('permission-needed' | translate) : null"
+        [ngClass]="{ 'custom-disabled-button': !accountsService.isAccountDirector() }">
+        <mat-icon svgIcon="add" class="mr-05"></mat-icon><span> {{ 'buttons.add-account-type' | translate }}</span>
+      </button>
+    </div>
+    <div class="list">
+      <h3>{{ accessTranslation + '.account-types' | translate }}</h3>
+      <ul>
+        <li class="list-row" *ngFor="let type of accountTypes; let i = index">
+          <div class="row-center">
+            <span class="name">{{ type.type }}</span>
+          </div>
+          <div class="action-icons">
+            <button
+              mat-stroked-button
+              color="yellow"
+              (click)="editAccountType(type?.id)"
+              matTooltipPosition="above"
+              [matTooltip]="!accountsService.isAccountDirector() ? ('permission-needed' | translate) : null"
+              [ngClass]="{ 'custom-disabled-button': !accountsService.isAccountDirector() }">
+              <mat-icon svgIcon="edit_list"></mat-icon>
+            </button>
+            <button
+              (click)="deleteAccountType(type?.id, i)"
+              mat-stroked-button
+              color="red"
+              class="delete-btn"
+              matTooltipPosition="above"
+              [matTooltip]="!accountsService.isAccountDirector() ? ('permission-needed' | translate) : null"
+              [ngClass]="{ 'custom-disabled-button': !accountsService.isAccountDirector() }">
+              <mat-icon svgIcon="delete_bin"></mat-icon>
+            </button>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+</div>

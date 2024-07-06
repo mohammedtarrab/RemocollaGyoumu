@@ -1,0 +1,46 @@
+.pick-image {
+    height: 100px;
+    width: 100px;
+    border-radius: 100%;
+    position: relative;
+    z-index: 0;
+
+    .image-actual {
+        width: 100%;
+        height: 100%;
+        border-radius: 100%;
+        object-fit: cover;
+    }
+
+    .picker {
+        position: absolute;
+        height: 100%;
+        width: 100%;
+        left: 0;
+        right: 0;
+        top: 0;
+        bottom: 0;
+        background-color: var(--textColor);
+        opacity: 0.7;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        content: "";
+        border-radius: 100%;
+        z-index: 1;
+
+        .icon {
+            z-index: 2;
+        }
+
+        .image-btn {
+            transform: scale(1.8);
+        }
+
+    }
+
+    .hide-image {
+        display: none;
+    }
+
+}

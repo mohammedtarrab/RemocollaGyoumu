@@ -1,0 +1,8 @@
+import { Component , OnInit} from '@angular/core';
+import {<%= classify(name)%>Grid } from './ag-grid/<%= dasherize(name)%>.grid';
+@Component({
+  selector: '<%= dasherize(name) %>',
+  templateUrl: `./<%= dasherize(name) %>.component.html`,
+  styleUrls: ['./<%= dasherize(name) %>.component.scss']
+})
+export class <%= classify(name) %>Component extends <%= classify(name)%>Grid implements OnInit  {}

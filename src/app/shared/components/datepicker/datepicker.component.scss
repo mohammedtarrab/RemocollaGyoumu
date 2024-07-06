@@ -1,0 +1,77 @@
+.datePicker {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  // padding: 5px;
+  height: 50px;
+  column-gap: 1em;
+  width: 100%;
+  .dateField {
+    @extend .datePicker;
+    // align-items: flex-end;
+  }
+
+  .fieldName {
+    margin-left: 20px;
+    margin-right: 5px;
+  }
+}
+
+.week-range {
+  width: 12rem !important;
+}
+
+.jp-week-range {
+  width: 18rem !important;
+}
+
+::ng-deep {
+  .dropDown-overlay {
+    border-radius: 10px;
+    // border: 1px solid gray;
+    position: absolute;
+    top: 30px;
+  }
+
+  .jp-wee-range {
+    .mat-select-panel:not([class*='mat-elevation-z']) {
+      min-width: calc(100% + 60px);
+      min-width: fit-content !important;
+    }
+  }
+}
+
+// ::ng-deep app-datepicker {
+//   .mat-form-field {
+//     margin-left: 5px;
+//   }
+
+//   .mat-select-arrow {
+//     color: var(--primaryColor);
+//   }
+
+//   .mat-select-value {
+//     margin-bottom: 8px;
+//   }
+
+//   .mat-selected {
+//     color: var(--primaryColor) !important;
+//   }
+
+//   .mat-form-field-appearance-outline .mat-form-field-outline-thick {
+//     color: transparent;
+//   }
+
+//   .mat-form-field-outline {
+//     background: var(--white) !important;
+//     border-radius: 5px !important;
+//   }
+
+//   .mat-form-field-appearance-outline .mat-form-field-outline {
+//     color: var(--primaryColor) !important;
+//   }
+
+//   .mat-form-field-appearance-outline.mat-focused .mat-form-field-outline-thick {
+//     color: var(--primaryColor) !important;
+//   }
+// }

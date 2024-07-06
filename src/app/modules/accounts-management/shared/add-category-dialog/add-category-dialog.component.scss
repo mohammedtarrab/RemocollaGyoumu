@@ -1,0 +1,12 @@
+.row-data {
+  display: flex;
+  flex-direction: row;
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+h4.mat-body-1 {
+  width: 100px;
+  max-width: 100px;
+}

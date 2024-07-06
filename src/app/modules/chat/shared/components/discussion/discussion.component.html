@@ -1,0 +1,67 @@
+<div [ngClass]="{ 'reverse-card': reverse }">
+  <div class="discussion-container">
+    <div class="discussion-header">
+      <div class="discussion-header-image">
+        <img src="" alt="" class="image" />
+      </div>
+      <div class="discussion-header-details">
+        <div class="linked-objects">
+          <p class="mat-body-1">{{ discussion?.author | nameJapan }}</p>
+        </div>
+        <span class="mat-caption">2021/12/12 12:00</span>
+      </div>
+    </div>
+    <div class="discussion-body">
+      <!-- [style]="{ translate: count * 6 * 128 + 'px' }" -->
+      <div class="files-container">
+        <ng-container *ngFor="let file of discussion?.files">
+          <div
+            (click)="download(file?.id, file?.name)"
+            class="file"
+            *ngIf="!file.image"
+            [matTooltip]="file.name"
+            onmousedown="return false">
+            <mat-icon svgIcon="file_icon" class="file_icon auto-center" style="scale: 1.5"></mat-icon>
+            <p class="mat-body-2 text-overflow">{{ file.name }}</p>
+          </div>
+          <div
+            class="file"
+            target="_blank"
+            *ngIf="file.image"
+            (click)="openImage(file?.url)"
+            onmousedown="return false">
+            <img [src]="file.url" class="file_icon" />
+          </div>
+        </ng-container>
+      </div>
+
+      <div class="mat-body-1" style="line-height: 1.5em">
+        {{ discussion?.subject }}
+      </div>
+    </div>
+    <div class="discussion-footer">
+      <div class="icon">
+        <mat-icon svgIcon="like_discussion"></mat-icon>
+        <p class="mat-display-1">Like</p>
+      </div>
+
+      <div class="icon">
+        <mat-icon svgIcon="lock"></mat-icon>
+        <p class="mat-display-1">Close</p>
+      </div>
+      <div class="icon">
+        <mat-icon svgIcon="link_icon"></mat-icon>
+        <p class="mat-display-1">Link</p>
+      </div>
+    </div>
+    <div class="discussions-list-footer">
+      <input placeholder="Reply" [(ngModel)]="subject" />
+      <div class="add-file">
+        <mat-icon (click)="open()" svgIcon="attachment_icon" color="primary"></mat-icon>
+      </div>
+      <div>
+        <mat-icon (click)="createReply()" svgIcon="send_icon" color="primary" class="send-icon"></mat-icon>
+      </div>
+    </div>
+  </div>
+</div>

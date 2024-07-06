@@ -1,0 +1,42 @@
+<div style="position: relative">
+  <div *ngIf="cardName !== currentEdit">
+    <span class="primary-line"></span>
+    <div class="salary-bank" style="height: 50px">
+      <div>
+        {{ accessTranslation + '.bank-name' | translate }}
+      </div>
+      <div>
+        {{ accessTranslation + '.branch-name' | translate }}
+      </div>
+      <div>
+        {{ accessTranslation + '.bank-account-name' | translate }}
+      </div>
+      <div>
+        {{ accessTranslation + '.account-type' | translate }}
+      </div>
+      <div>
+        {{ accessTranslation + '.account-number' | translate }}
+      </div>
+      <div>
+        {{ accessTranslation + '.use' | translate }}
+      </div>
+    </div>
+    <div class="salary-container">
+      <div class="salary-bank" *ngFor="let account of employeeDetails?.data.salaryBankAccounts">
+        <p>{{ account.bank_name }}</p>
+        <p>{{ account.branch_name }}</p>
+        <p>{{ account.bank_account_name }}</p>
+        <p>{{ accessTranslation + '.account-types.' + accountTypes[account.account_type] | translate }}</p>
+        <p>{{ account.account_number }}</p>
+        <p>{{ account.use }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="edit-icon" *ngIf="cardName !== currentEdit">
+    <button mat-stroked-button color="yellow" (click)="openEdit()" [matTooltip]="'buttons.edit' | translate">
+      <mat-icon svgIcon="edit_list"></mat-icon>
+    </button>
+  </div>
+  <epm-edit-salary-section *ngIf="cardName === currentEdit"></epm-edit-salary-section>
+</div>

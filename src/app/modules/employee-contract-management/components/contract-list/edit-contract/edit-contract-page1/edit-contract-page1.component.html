@@ -1,0 +1,184 @@
+<div class="fill-in-contract-wrapper">
+  <div class="header">
+    <h4 class="mat-subheading-1">
+      <!-- <button mat-stroked-button color="back" (click)="close()">
+        <mat-icon svgIcon="back"></mat-icon>
+      </button> -->
+    </h4>
+    <h4 class="mat-subheading-1 page">
+      <span class="mat-subheading-1">
+        {{ accessTranslation + '.page' | translate }}
+      </span>
+      <span class="mat-subheading-1"> 1 </span>
+    </h4>
+    <span class="controller-buttons">
+      <button class="cancel-btn" mat-stroked-button color="gray" (click)="close()">
+        <mat-icon svgIcon="close"></mat-icon>
+      </button>
+      <button
+        mat-stroked-button
+        color="next"
+        class="next-btn"
+        (click)="next()"
+        [style]="{ opacity: editContractFormGroup.invalid ? '0.5' : '1' }">
+        <mat-icon svgIcon="arrow_right"></mat-icon>
+      </button>
+    </span>
+  </div>
+  <form class="body" [formGroup]="editContractFormGroup">
+    <div class="card">
+      <h4 class="mat-subheading-1">{{ viewContractService?.contractData?.template?.titlePage1 }}</h4>
+      <section class="top-section">
+        <div>
+          <p class="mat-body-1 green">{{ accessTranslation + '.employee-name' | translate }} :</p>
+          <p class="mat-body-1 br">
+            {{
+              viewContractService?.contractData?.employee?.nameFamilyKanji +
+                ' ' +
+                viewContractService?.contractData?.employee?.nameKanji
+            }}
+          </p>
+        </div>
+        <div>
+          <p class="mat-body-1 green">{{ accessTranslation + '.employee-number' | translate }} :</p>
+          <p class="mat-body-1 br">{{ viewContractService?.contractData?.employee?.employeeNumber }}</p>
+        </div>
+        <!-- TODO: ADD DYNAMIC NAME FROM BACKEND -->
+        <!-- <p class="mat-body-1">{{ accessTranslation + '.creato-corporation' | translate }}</p>
+        <div class="form">
+          <p class="mat-body-1 green">{{ accessTranslation + '.representative-director' | translate }}</p>
+          <mat-form-field appearance="outline">
+            <mat-label>{{ accessTranslation + '.person-in-charge' | translate }}</mat-label>
+            <input type="text" matInput formControlName="personInCharge" autocomplete="off" />
+            <mat-error>
+              <app-error-viewer
+                [control]="editContractFormGroup.get('personInCharge')"
+                [maxLength]="40"></app-error-viewer>
+            </mat-error>
+          </mat-form-field>
+        </div> -->
+      </section>
+      <section class="description-section">
+        <div class="headline">
+          <h4 class="mat-body-1 br">{{ viewContractService?.contractData?.template?.descriptionPage1 }}</h4>
+        </div>
+        <div class="description-form-wrapper">
+          <div>
+            <span class="mat-display-2 green">{{ accessTranslation + '.department' | translate }}</span>
+            <mat-form-field appearance="outline">
+              <mat-label>{{ accessTranslation + '.department' | translate }}</mat-label>
+              <mat-select formControlName="departmentId" (selectionChange)="onChangeDepartment()" autocomplete="off">
+                <mat-option *ngFor="let department of departments" [value]="department.id">{{
+                  department.name
+                }}</mat-option>
+              </mat-select>
+              <mat-error
+                ><app-error-viewer [control]="editContractFormGroup.get('departmentId')"></app-error-viewer
+              ></mat-error>
+            </mat-form-field>
+          </div>
+          <div>
+            <span class="mat-display-2 green">{{ accessTranslation + '.job-title' | translate }}</span>
+            <mat-form-field appearance="outline">
+              <mat-label>{{ accessTranslation + '.job-title' | translate }}</mat-label>
+              <!-- Job Title Message -->
+              <mat-select
+                formControlName="jobTitleId"
+                autocomplete="off"
+                [matTooltip]="checkJobTitle() ? (accessTranslation + checkJobTitle() | translate) : ''"
+                [disabled]="!!checkJobTitle()"
+                [style]="{ opacity: jobTitles.length === 0 ? '0.5' : '1' }">
+                <mat-option *ngFor="let jobTitle of jobTitles" [value]="jobTitle.id">{{ jobTitle.name }}</mat-option>
+              </mat-select>
+              <mat-error
+                ><app-error-viewer [control]="editContractFormGroup.get('jobTitleId')"></app-error-viewer
+              ></mat-error>
+            </mat-form-field>
+          </div>
+          <div>
+            <span class="mat-display-2 green">{{ accessTranslation + '.employment-type' | translate }}</span>
+            <mat-form-field appearance="outline">
+              <mat-label>{{ accessTranslation + '.employment-type' | translate }}</mat-label>
+              <mat-select formControlName="employmentType" autocomplete="off">
+                <mat-option [value]="1">{{ accessTranslation + '.full-time' | translate }}</mat-option>
+                <mat-option [value]="3">{{ accessTranslation + '.director-manager' | translate }}</mat-option>
+              </mat-select>
+              <mat-error
+                ><app-error-viewer [control]="editContractFormGroup.get('employmentType')"></app-error-viewer
+              ></mat-error>
+            </mat-form-field>
+          </div>
+          <div>
+            <span class="mat-display-2 green">{{ accessTranslation + '.month-working-hours' | translate }}</span>
+            <mat-form-field appearance="outline">
+              <mat-label>{{ accessTranslation + '.month-working-hours' | translate }}</mat-label>
+              <input type="text" formControlName="monthWorkingHours" matInput autocomplete="off" />
+              <mat-error
+                ><app-error-viewer
+                  [control]="editContractFormGroup.get('monthWorkingHours')"
+                  [maxLength]="600"></app-error-viewer
+              ></mat-error>
+            </mat-form-field>
+          </div>
+          <div>
+            <span class="mat-display-2 green">{{ accessTranslation + '.daily-travel-expenses' | translate }}</span>
+            <mat-form-field appearance="outline">
+              <mat-label>{{ accessTranslation + '.daily-travel-expenses' | translate }}</mat-label>
+              <span matPrefix>¥</span>
+
+              <input type="text" formControlName="dailyTravelExpenses" matInput autocomplete="off" />
+              <mat-error>
+                <app-error-viewer
+                  [control]="editContractFormGroup.get('dailyTravelExpenses')"
+                  [maxLength]="10000000"></app-error-viewer>
+              </mat-error>
+            </mat-form-field>
+          </div>
+
+          <div>
+            <span class="mat-display-2 green">{{ accessTranslation + '.need-work-instructions' | translate }}</span>
+            <mat-checkbox color="primary" formControlName="needWorkInstructions">
+              <!-- <span>{{ accessTranslation + '.remember-me' | translate }}</span> -->
+            </mat-checkbox>
+          </div>
+
+          <div>
+            <span class="mat-display-2 green">{{ accessTranslation + '.special-overtime' | translate }}</span>
+            <span class="mat-display-2">
+              {{ viewContractService?.contractData?.specialOvertime + ('shared.hour-sign' | translate) }}
+            </span>
+          </div>
+          <div>
+            <span class="mat-display-2 green">{{ accessTranslation + '.total-monthly-salary' | translate }}</span>
+            <span class="mat-display-2 green">{{ viewContractService?.contractData?.totalMonthlySalary | yin }}</span>
+          </div>
+          <div>
+            <span class="mat-display-2 green">{{ accessTranslation + '.annual-salary' | translate }}</span>
+            <span class="mat-display-2" style="column-gap: 0 !important">{{
+              viewContractService?.contractData?.annualSalary | yin
+            }}</span>
+          </div>
+        </div>
+      </section>
+      <section class="note-section">
+        <div class="headline">
+          <h4 class="mat-body-1">{{ accessTranslation + '.special-note' | translate }}</h4>
+        </div>
+        <div class="note-form-wrapper">
+          <mat-form-field appearance="outline">
+            <mat-label>{{ accessTranslation + '.special-note' | translate }}</mat-label>
+            <textarea matInput rows="13.8" formControlName="specialNote" autocomplete="off"></textarea>
+            <mat-error
+              ><app-error-viewer
+                [control]="editContractFormGroup.get('specialNote')"
+                [maxLength]="500"></app-error-viewer
+            ></mat-error>
+          </mat-form-field>
+        </div>
+      </section>
+      <div class="logo" *ngIf="viewContractService?.contractData?.template?.withLogo">
+        <img class="logo" [src]="viewContractService?.contractData?.logo" alt="ロゴ" />
+      </div>
+    </div>
+  </form>
+</div>

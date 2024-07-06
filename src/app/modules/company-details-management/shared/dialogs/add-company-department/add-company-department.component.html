@@ -1,0 +1,39 @@
+<app-custom-dialog
+  [headerTemplate]="headerTemplate"
+  [sectionTemplate]="[section]"
+  [footerTemplate]="footerTemplate"
+  [hideClose]="true"></app-custom-dialog>
+
+<div class="mat-typography">
+  <ng-template #headerTemplate>
+    <div>
+      <h4>{{ accessTranslation + '.add-new-department' | translate }}</h4>
+    </div>
+  </ng-template>
+
+  <ng-template #section>
+    <div class="section">
+      <app-color-picker (changeColor)="onChangeColor($event)" [colorControl]="ColorControl"></app-color-picker>
+      <mat-form-field appearance="outline" [formGroup]="addDepartmentFormGroup" autocomplete="off">
+        <mat-label>{{ accessTranslation + '.department-name' | translate }}</mat-label>
+        <input type="text" matInput formControlName="name" #departmentName autocomplete="off" />
+        <mat-error>
+          <app-error-viewer [control]="addDepartmentFormGroup.get('name')"></app-error-viewer>
+        </mat-error>
+      </mat-form-field>
+    </div>
+  </ng-template>
+
+  <ng-template #footerTemplate>
+    <button mat-stroked-button [color]="'accent'" (click)="close()">
+      {{ 'buttons.cancel' | translate }}
+    </button>
+    <button
+      mat-stroked-button
+      [color]="addDepartmentFormGroup.invalid ? 'accent' : 'primary'"
+      [disabled]="addDepartmentFormGroup.invalid"
+      (click)="save()">
+      {{ 'buttons.save' | translate }}
+    </button>
+  </ng-template>
+</div>

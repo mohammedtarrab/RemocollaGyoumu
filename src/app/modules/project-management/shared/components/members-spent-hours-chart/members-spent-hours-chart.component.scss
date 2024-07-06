@@ -1,0 +1,44 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  position: relative;
+}
+.title {
+  font-weight: 600;
+  font-size: 18px;
+  color: var(--accentColor);
+  margin-bottom: 2rem;
+}
+canvas.members,
+.members {
+  margin: auto;
+}
+.total-members {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-weight: bold;
+  text-align: center;
+}
+.wt-row {
+  gap: 1rem;
+  display: flex;
+  align-items: center;
+}
+.label-color {
+  display: block;
+  width: 26px;
+  height: 26px;
+  background-color: var(--color);
+  border-radius: 0.5rem;
+}
+.wt-table {
+  margin-top: 1rem;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  justify-content: center;
+  width: 100%;
+  row-gap: 0.5rem;
+}

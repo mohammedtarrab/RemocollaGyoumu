@@ -1,0 +1,241 @@
+<div class="header">
+  <div class="headline">
+    <button (click)="back()" *ngIf="!editMode" class="back-btn">
+      <mat-icon svgIcon="back"></mat-icon>
+    </button>
+    <h4 class="mat-subheading-1 br">
+      {{ accessTranslation + '.vehicle-details' | translate }}
+    </h4>
+  </div>
+  <div class="buttons">
+    <ng-container *ngIf="!editMode">
+      <button
+        style="scale: 1 !important"
+        mat-stroked-button
+        (click)="delete()"
+        *ngIf="!editMode"
+        mat-stroked-button
+        color="red"
+        [matTooltip]="'buttons.delete' | translate">
+        <mat-icon svgIcon="delete_bin"></mat-icon>
+      </button>
+      <button
+        style="scale: 1 !important"
+        mat-stroked-button
+        color="yellow"
+        (click)="edit()"
+        [matTooltip]="'buttons.edit' | translate">
+        <mat-icon svgIcon="edit_list"></mat-icon>
+      </button>
+    </ng-container>
+    <ng-container *ngIf="editMode">
+      <button
+        style="scale: 1 !important"
+        mat-stroked-button
+        color="gray"
+        (click)="cancel()"
+        [matTooltip]="'buttons.cancel' | translate">
+        <mat-icon svgIcon="close"></mat-icon>
+      </button>
+      <button
+        style="scale: 1 !important"
+        mat-stroked-button
+        color="save"
+        (click)="save()"
+        [disabled]="vehicleForm.invalid"
+        [matTooltip]="'buttons.save' | translate">
+        <mat-icon svgIcon="save"></mat-icon>
+      </button>
+    </ng-container>
+  </div>
+</div>
+<div class="body">
+  <div class="grid">
+    <ng-container *ngIf="editMode" [formGroup]="vehicleForm">
+      <mat-form-field appearance="outline">
+        <mat-label> {{ accessTranslation + '.vehicle-name' | translate }} </mat-label>
+        <input
+          type="text"
+          matInput
+          autocomplete="off"
+          type="text"
+          formControlName="vehicleName"
+          [matTooltip]="'tooltip.enter-vehicle-name' | translate" />
+        <mat-error><app-error-viewer [control]="vehicleForm.get('vehicleName')"></app-error-viewer></mat-error>
+      </mat-form-field>
+      <div class="prop">
+        <span>{{ accessTranslation + '.ownership' | translate }}:</span>
+        <mat-radio-group formControlName="ownership" class="radio-group">
+          <mat-radio-button color="primary" *ngFor="let ownership of ownershipValues" [value]="ownership.value">
+            <span class="accent">{{ accessTranslation + '.' + ownership.key | translate }}</span>
+          </mat-radio-button>
+        </mat-radio-group>
+      </div>
+      <mat-form-field appearance="outline">
+        <mat-label> {{ accessTranslation + '.driver' | translate }} </mat-label>
+        <input
+          type="text"
+          matInput
+          autocomplete="off"
+          type="text"
+          formControlName="driver"
+          [matTooltip]="vehicleForm.get('driver').valid ? ('tooltip.' | translate) : ''" />
+        <mat-error><app-error-viewer [control]="vehicleForm.get('driver')"></app-error-viewer></mat-error>
+      </mat-form-field>
+      <div class="prop">
+        <span>{{ accessTranslation + '.status' | translate }}:</span>
+        <mat-radio-group formControlName="status" class="radio-group">
+          <mat-radio-button color="primary" *ngFor="let status of vehicleStatusesValues" [value]="status.value">
+            <span class="accent">{{ accessTranslation + '.' + status.key | translate }}</span>
+          </mat-radio-button>
+        </mat-radio-group>
+      </div>
+      <hr />
+      <app-date-picker
+        [name]="accessTranslation + '.vehicle-registration' | translate"
+        [control]="vehicleForm.get('vehicleRegistration')"></app-date-picker>
+      <app-date-picker
+        [name]="accessTranslation + '.insurance-policy' | translate"
+        [control]="vehicleForm.get('insurancePolicy')"></app-date-picker>
+      <app-date-picker
+        [disabled]="true"
+        [name]="accessTranslation + '.drivers-license' | translate"
+        [control]="vehicleForm.get('driversLicense')"></app-date-picker>
+      <app-date-picker
+        [name]="accessTranslation + '.vehicle-inspection' | translate"
+        [control]="vehicleForm.get('vehicleInspection')"></app-date-picker>
+      <hr />
+      <mat-form-field appearance="outline">
+        <mat-label> {{ accessTranslation + '.vin' | translate }} </mat-label>
+        <input
+          type="text"
+          matInput
+          autocomplete="off"
+          type="text"
+          formControlName="vin"
+          [matTooltip]="'tooltip.enter-vin-number' | translate" />
+        <mat-error><app-error-viewer [control]="vehicleForm.get('vin')"></app-error-viewer></mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label> {{ accessTranslation + '.plate-number' | translate }} </mat-label>
+        <input
+          type="text"
+          matInput
+          autocomplete="off"
+          type="text"
+          formControlName="plateNumber"
+          [matTooltip]="'tooltip.enter-plate-number' | translate" />
+        <mat-error><app-error-viewer [control]="vehicleForm.get('plateNumber')"></app-error-viewer></mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label> {{ accessTranslation + '.make' | translate }} </mat-label>
+        <input
+          type="text"
+          matInput
+          autocomplete="off"
+          type="text"
+          formControlName="make"
+          [matTooltip]="'tooltip.enter-maker-name' | translate" />
+        <mat-error><app-error-viewer [control]="vehicleForm.get('make')"></app-error-viewer></mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label> {{ accessTranslation + '.model' | translate }} </mat-label>
+        <input
+          type="text"
+          matInput
+          autocomplete="off"
+          type="text"
+          formControlName="model"
+          [matTooltip]="'tooltip.enter-model-name' | translate" />
+        <mat-error><app-error-viewer [control]="vehicleForm.get('model')"></app-error-viewer></mat-error>
+      </mat-form-field>
+      <hr />
+      <mat-form-field appearance="outline" class="f-select">
+        <mat-label> {{ accessTranslation + '.fuel-type' | translate }} </mat-label>
+        <mat-select formControlName="fuelType" [matTooltip]="'tooltip.choose-fuel-type' | translate">
+          <mat-option *ngFor="let fuelType of fuelTypeValues" [value]="fuelType.value">
+            {{ accessTranslation + '.' + fuelType.key | translate }}
+          </mat-option>
+        </mat-select>
+        <mat-error><app-error-viewer [control]="vehicleForm.get('fuelType')"></app-error-viewer></mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label> {{ accessTranslation + '.color' | translate }} </mat-label>
+        <input
+          type="text"
+          matInput
+          autocomplete="off"
+          type="text"
+          formControlName="color"
+          [matTooltip]="'tooltip.enter-color' | translate" />
+        <mat-error><app-error-viewer [control]="vehicleForm.get('color')"></app-error-viewer></mat-error>
+      </mat-form-field>
+      <app-date-handler [dayOn]="false" [dateForm]="vehicleForm" [monthOn]="false"></app-date-handler>
+    </ng-container>
+    <ng-container *ngIf="!editMode">
+      <div>
+        <h6>{{ accessTranslation + '.vehicle-name' | translate }}</h6>
+        <span class="br">{{ data?.vehicleName }} </span>
+      </div>
+      <div>
+        <h6>{{ accessTranslation + '.ownership' | translate }}</h6>
+        <!-- <span class="br">{{ ownershipValues[+data?.ownership + 1] }} </span> -->
+      </div>
+      <div>
+        <h6>{{ accessTranslation + '.driver' | translate }}</h6>
+        <span class="br">{{ data?.driver }} </span>
+      </div>
+      <div>
+        <h6>{{ accessTranslation + '.status' | translate }}</h6>
+        <!-- <span class="br">{{ vehicleStatusesValues[+data?.status + 1] }} </span> -->
+      </div>
+      <hr />
+      <div>
+        <h6>{{ accessTranslation + '.vehicle-registration' | translate }}</h6>
+        <span class="br">{{ data?.vehicleRegistration }} </span>
+      </div>
+      <div>
+        <h6>{{ accessTranslation + '.insurance-policy' | translate }}</h6>
+        <span class="br">{{ data?.insurancePolicy }} </span>
+      </div>
+      <div>
+        <h6>{{ accessTranslation + '.drivers-license' | translate }}</h6>
+        <span class="br">{{ data?.driversLicense }} </span>
+      </div>
+      <div>
+        <h6>{{ accessTranslation + '.vehicle-inspection' | translate }}</h6>
+        <span class="br">{{ data?.vehicleInspection }} </span>
+      </div>
+      <hr />
+      <div>
+        <h6>{{ accessTranslation + '.vin' | translate }}</h6>
+        <span class="br">{{ data?.vin }} </span>
+      </div>
+      <div>
+        <h6>{{ accessTranslation + '.plate-number' | translate }}</h6>
+        <span class="br">{{ data?.plateNumber }} </span>
+      </div>
+      <div>
+        <h6>{{ accessTranslation + '.make' | translate }}</h6>
+        <span class="br">{{ data?.make }} </span>
+      </div>
+      <div>
+        <h6>{{ accessTranslation + '.model' | translate }}</h6>
+        <span class="br">{{ data?.model }} </span>
+      </div>
+      <hr />
+      <div>
+        <h6>{{ accessTranslation + '.fuel-type' | translate }}</h6>
+        <!-- <span class="br">{{ fuelTypeValues[data?.fuelType - 1] }} </span> -->
+      </div>
+      <div>
+        <h6>{{ accessTranslation + '.color' | translate }}</h6>
+        <span class="br">{{ data?.color }} </span>
+      </div>
+      <div>
+        <h6>{{ accessTranslation + '.year' | translate }}</h6>
+        <span class="br">{{ data?.year }} </span>
+      </div>
+    </ng-container>
+  </div>
+</div>

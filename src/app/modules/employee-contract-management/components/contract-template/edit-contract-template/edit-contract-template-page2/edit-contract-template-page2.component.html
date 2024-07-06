@@ -1,0 +1,256 @@
+<div class="fill-in-contract-wrapper">
+  <div class="header">
+    <h6 class="mat-body-2" style="min-width: 14.375rem" *ngIf="contractTemplateService?.contractTemplateData?.date">
+      {{
+        (contractTemplateService?.contractTemplateData?.date?.from | dateTranslate: translate.currentLang) +
+          '~' +
+          (contractTemplateService?.contractTemplateData?.date?.to | dateTranslate: translate.currentLang)
+      }}
+    </h6>
+    <h4 class="mat-subheading-1 page">
+      <span class="mat-subheading-1">
+        {{ accessTranslation + '.page' | translate }}
+      </span>
+      <button class="arrow-right-btn" style="opacity: 0; cursor: unset">
+        <mat-icon svgIcon="arrow_left"></mat-icon>
+      </button>
+      <span class="mat-subheading-1"> 2 </span>
+      <button class="arrow-right-btn" style="opacity: 0; cursor: unset">
+        <mat-icon svgIcon="arrow_right"></mat-icon>
+      </button>
+    </h4>
+    <!-- <button
+      mat-stroked-button
+      (click)="restore()"
+      [color]="editContractTemplateFormGroup.dirty ? 'warn' : 'accent'"
+      class="edit-btn"
+      [disabled]="!editContractTemplateFormGroup.dirty">
+      {{ accessTranslation + '.restore-previous-template' | translate }}
+    </button> -->
+  </div>
+  <div class="body" [formGroup]="editContractTemplateFormGroup" *ngIf="editContractTemplateFormGroup">
+    <div class="card">
+      <section class="top-section">
+        <div class="edited-section">
+          <h4 class="mat-body-1" style="align-items: center">
+            {{ accessTranslation + '.contract-template' | translate }} <span class="number">2</span>
+          </h4>
+          <div class="title-description-form">
+            <mat-form-field appearance="outline">
+              <mat-label>{{ accessTranslation + '.page-2-title' | translate }}</mat-label>
+              <input type="text" matInput formControlName="titlePage2" autocomplete="off" />
+              <mat-error
+                ><app-error-viewer
+                  [control]="editContractTemplateFormGroup.get('titlePage2')"
+                  [maxLength]="100"></app-error-viewer
+              ></mat-error>
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>
+                {{ accessTranslation + '.description' | translate }}
+              </mat-label>
+              <input type="text" matInput formControlName="descriptionPage2" autocomplete="off" />
+              <mat-error
+                ><app-error-viewer
+                  [control]="editContractTemplateFormGroup.get('descriptionPage2')"
+                  [maxLength]="100"></app-error-viewer
+              ></mat-error>
+            </mat-form-field>
+          </div>
+        </div>
+      </section>
+      <section class="grid-section">
+        <div class="grid-header">
+          <span class="green mat-body-2 g1" style="color: var(--m4Head) !important">
+            {{ accessTranslation + '.type' | translate }}
+          </span>
+          <span class="mat-body-2 g2" style="color: var(--m4Head) !important">
+            {{ accessTranslation + '.heading' | translate }} (
+            {{ accessTranslation + '.main-category' | translate }}
+            )
+          </span>
+          <span class="green mat-body-2 g3" style="color: var(--m4Head) !important">
+            {{ accessTranslation + '.heading' | translate }} (
+            {{ accessTranslation + '.sub-category' | translate }}
+            )
+          </span>
+          <span class="mat-body-2 g4"> </span>
+        </div>
+        <div class="grid-body">
+          <ng-container formArrayName="types">
+            <div
+              class="grid-first-level"
+              *ngFor="let type of getFormArrayControls('types'); let t = index"
+              [formGroupName]="t">
+              <ng-container *ngIf="type.get('isMain').value">
+                <span class="mat-body-1 g1">{{
+                  accessTranslation + '.' + type.get('name').value.toLowerCase().split(' ').join('-') | translate
+                }}</span>
+              </ng-container>
+              <ng-container *ngIf="!type.get('isMain').value">
+                <span class="mat-body-1 g1 dynamic-type">
+                  <button (click)="deleteType(t, type)" class="remove-type-btn">
+                    <mat-icon svgIcon="remove_job_title"></mat-icon>
+                  </button>
+                  <mat-form-field appearance="outline" class="input-form">
+                    <mat-label>{{ accessTranslation + '.type-title' | translate }}</mat-label>
+                    <input type="text" matInput formControlName="name" autocomplete="off" />
+                    <mat-error>
+                      <app-error-viewer [control]="type.get('name')" [maxLength]="100"> </app-error-viewer>
+                    </mat-error>
+                  </mat-form-field>
+                </span>
+              </ng-container>
+              <ng-container formArrayName="categories">
+                <ng-container *ngIf="type.get('name').value == 'Overtime'">
+                  <span
+                    class="grid-second-level"
+                    *ngFor="let x of getFormArr(type, 'categories'); let i = index"
+                    [style]="{ 'grid-row': i + 1 + ' / span 1' }">
+                    <span class="mat-body-1 br">{{
+                      accessTranslation + '.' + x.get('name').value.toLowerCase().split(' ').join('-') | translate
+                    }}</span>
+                  </span>
+                </ng-container>
+                <ng-container *ngIf="type.get('name').value != 'Overtime'">
+                  <span
+                    class="grid-second-level tree tree-dynamic"
+                    [formGroupName]="i"
+                    *ngFor="let category of getFormArr(type, 'categories'); let i = index; let last = last"
+                    [style]="{ 'grid-row': i + 1 + ' / span 1' }">
+                    <span class="mat-body-1 s-l input-form">
+                      <mat-form-field appearance="outline">
+                        <mat-label>{{ accessTranslation + '.main-category-title' | translate }}</mat-label>
+                        <input type="text" matInput formControlName="name" autocomplete="off" />
+                        <mat-error>
+                          <app-error-viewer [control]="category.get('name')" [maxLength]="100"> </app-error-viewer>
+                        </mat-error>
+                        <button (click)="deleteTypeCategory(type, i, category)" class="remove" *ngIf="i !== 0">
+                          <mat-icon svgIcon="remove_job_title"></mat-icon>
+                        </button>
+                      </mat-form-field>
+                    </span>
+                    <span class="mat-body-1 s-l tree-btn tree-btn-dynamic" *ngIf="last">
+                      <button class="mat-body-1" mat-stroked-button color="add" (click)="addTypeMainCategory(type)">
+                        <mat-icon svgIcon="add"></mat-icon>
+                      </button>
+                    </span>
+                    <span
+                      class="mat-body-1 s-l-options"
+                      *ngIf="
+                        getFormArr(category, 'subCategory').length === 0 &&
+                        type.get('name')?.value?.toLowerCase() !== 'deductions'
+                      ">
+                      <mat-checkbox color="primary" formControlName="soIns">{{
+                        accessTranslation + '.so-ins' | translate
+                      }}</mat-checkbox>
+                      <mat-checkbox color="primary" formControlName="inTax">{{
+                        accessTranslation + '.in-tax' | translate
+                      }}</mat-checkbox>
+                      <mat-checkbox color="primary" formControlName="addToOver">{{
+                        accessTranslation + '.add-to-over' | translate
+                      }}</mat-checkbox>
+                    </span>
+
+                    <!-- <ng-container *ngIf="x.subcategory.length !== 0"> -->
+                    <ng-container formArrayName="subCategory">
+                      <span
+                        class="grid-last-level tree"
+                        *ngFor="let subCate of getFormArr(category, 'subCategory'); let j = index"
+                        [style]="{ 'grid-row': j + 1 + ' / span 1' }"
+                        [formGroupName]="j">
+                        <span class="mat-body-1 l-l">
+                          <mat-form-field appearance="outline" class="input-form">
+                            <mat-label>{{ accessTranslation + '.sub-category-title' | translate }}</mat-label>
+                            <input type="text" matInput formControlName="name" autocomplete="off" />
+                            <mat-error>
+                              <app-error-viewer [control]="subCate.get('name')" [maxLength]="100"> </app-error-viewer>
+                            </mat-error>
+
+                            <button (click)="deleteTypeSubCategory(category, j, subCate)" class="remove">
+                              <mat-icon svgIcon="remove_job_title"></mat-icon>
+                            </button>
+                          </mat-form-field>
+                        </span>
+                        <span
+                          class="mat-body-1 l-l-options"
+                          *ngIf="
+                            getFormArr(category, 'subCategory').length !== 0 &&
+                            type.get('name')?.value?.toLowerCase() !== 'deductions'
+                          ">
+                          <mat-checkbox color="primary" formControlName="soIns">{{
+                            accessTranslation + '.so-ins' | translate
+                          }}</mat-checkbox>
+                          <mat-checkbox color="primary" formControlName="inTax">{{
+                            accessTranslation + '.in-tax' | translate
+                          }}</mat-checkbox>
+                          <mat-checkbox color="primary" formControlName="addToOver">{{
+                            accessTranslation + '.add-to-over' | translate
+                          }}</mat-checkbox>
+                        </span>
+                        <!-- <mat-form-field appearance="outline" class="input-1">
+                    <input type="text" matInput formControlName="amount" />
+                  </mat-form-field>
+                  <mat-form-field appearance="outline" class="input-2">
+                    <input type="text" matInput formControlName="notes" />
+                  </mat-form-field> -->
+                      </span>
+                      <span
+                        class="grid-last-level tree-btn tree-btn-dy"
+                        [style]="{ 'grid-row': getFormArr(category, 'subCategory').length + 1 + ' / span 1' }">
+                        <button
+                          class="mat-body-1 l-l add-btn"
+                          mat-stroked-button
+                          color="add"
+                          (click)="addTypeSubCategory(category)">
+                          <mat-icon svgIcon="add"></mat-icon>
+                        </button>
+                      </span>
+                    </ng-container>
+                  </span>
+                </ng-container>
+              </ng-container>
+            </div>
+          </ng-container>
+          <!-- SamiD -->
+          <div class="grid-first-level">
+            <button mat-stroked-button color="add" (click)="addType()">
+              <mat-icon svgIcon="add"></mat-icon>
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+  <footer class="footer">
+    <button mat-stroked-button color="accent" class="footer-buttons" (click)="cancel()">
+      {{ 'buttons.cancel' | translate }}
+    </button>
+    <button
+      mat-stroked-button
+      [color]="editContractTemplateFormGroup?.invalid ? 'accent' : 'primary'"
+      class="footer-buttons"
+      [matTooltip]="
+        editContractTemplateFormGroup?.invalid
+          ? (accessTranslation + '.validation.some-fields-are-empty' | translate)
+          : ''
+      "
+      (click)="save()"
+      [disabled]="editContractTemplateFormGroup?.invalid">
+      {{ 'buttons.save' | translate }}
+    </button>
+    <button
+      mat-stroked-button
+      [color]="editContractTemplateFormGroup?.invalid ? 'accent' : 'warn'"
+      class="footer-buttons"
+      [matTooltip]="
+        editContractTemplateFormGroup?.invalid
+          ? (accessTranslation + '.validation.some-fields-are-empty' | translate)
+          : ''
+      "
+      (click)="preview()"
+      [disabled]="editContractTemplateFormGroup?.invalid">
+      {{ 'buttons.preview' | translate }}
+    </button>
+  </footer>
+</div>

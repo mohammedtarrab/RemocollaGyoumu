@@ -1,0 +1,6 @@
+<div class="blood-cont" *ngIf="info">
+  <p class="mat-body-1" *ngIf="info?.blood_group">{{ profileService.bloodGroups[info?.blood_group] }}</p>
+  <div class="sign" *ngIf="info?.rh_factor">
+    {{ profileService.rhesusFactor[+info?.rh_factor] }}
+  </div>
+</div>

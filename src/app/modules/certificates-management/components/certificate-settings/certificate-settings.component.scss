@@ -1,0 +1,78 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  background-color: var(--white);
+  row-gap: 1rem;
+  min-height: 86vh;
+  .header {
+    display: flex;
+    flex-direction: column;
+    row-gap: 1rem;
+    padding: 0 0 1rem;
+    .buttons {
+      display: flex;
+      justify-content: space-between;
+    }
+    button {
+      ::ng-deep {
+        span {
+          align-items: center;
+          display: flex;
+          justify-content: center;
+        }
+      }
+      mat-icon {
+        scale: 0.6;
+      }
+    }
+  }
+}
+.title {
+  padding: 0;
+  margin: 0;
+  line-height: 1;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 2.4px;
+  color: var(--accentColor);
+}
+.body {
+  row-gap: 24px;
+  display: flex;
+  flex-direction: column;
+}
+app-overlay {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  width: 330px;
+  display: flex;
+  flex-direction: column;
+  margin: auto;
+  text-align: center;
+}
+
+.mat-drawer {
+  width: 300px;
+  height: 94.5%;
+  padding: 20px;
+  border-radius: var(--borderRadius);
+  box-shadow: var(--cardBoxShadow);
+}
+
+:host {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+}
+
+.head {
+  height: 50px;
+  margin: 4px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  // padding: 10px;
+}

@@ -1,0 +1,139 @@
+<div class="grid" [formGroup]="proposalFormGroup">
+  <div class="g1 span-4">
+    <p>{{ sale.accessTranslation + '.customer-details' | translate }}</p>
+    <div class="custom-grid-4" *ngIf="!editMode">
+      <div class="g1">
+        <p>{{ sale.accessTranslation + '.category-1' | translate }}</p>
+        <span class="br">
+          {{ proposalFormGroup.value.categoryOne?.name }}
+        </span>
+      </div>
+      <div class="g2">
+        <p>{{ sale.accessTranslation + '.category-2' | translate }}</p>
+        <span class="br">
+          {{ proposalFormGroup.value.categoryTwo?.name }}
+        </span>
+      </div>
+      <div class="g3">
+        <p>{{ sale.accessTranslation + '.category-3' | translate }}</p>
+        <span class="br">
+          {{ proposalFormGroup.value.categoryThree?.name }}
+        </span>
+      </div>
+      <div class="g1">
+        <p>{{ sale.accessTranslation + '.category-4' | translate }}</p>
+        <span class="br">
+          {{ proposalFormGroup.value.categoryFour?.name }}
+        </span>
+      </div>
+    </div>
+    <m34-categories-selector
+      *ngIf="editMode"
+      [customer]="proposalFormGroup.get('customer')"
+      [categoryNodes]="categoryNodes"
+      [saleId]="sale.id"></m34-categories-selector>
+    <p class="customer-error-msg" *ngIf="proposalFormGroup.get('customer').invalid && editMode">
+      {{ sale.accessTranslation + '.select-category-four' | translate }}
+    </p>
+  </div>
+
+  <div class="g1 span-4">
+    <p>{{ sale.accessTranslation + '.proposal-details' | translate }}</p>
+    <div class="custom-grid-4">
+      <div class="g1">
+        <p>{{ sale.accessTranslation + '.sale-name' | translate }}</p>
+        <span class="br">
+          <ng-container *ngIf="!editMode">
+            {{ proposalFormGroup.value.saleName }}
+          </ng-container>
+          <mat-form-field appearance="outline" *ngIf="editMode" [matTooltip]="'tooltip.enter-sale-name' | translate">
+            <mat-label>{{ sale.accessTranslation + '.sale-name' | translate }}</mat-label>
+            <input type="text" matInput formControlName="saleName" autocomplete="off" />
+            <mat-error>
+              <app-error-viewer [control]="proposalFormGroup.get('saleName')"></app-error-viewer>
+            </mat-error>
+          </mat-form-field>
+        </span>
+      </div>
+      <div class="g2">
+        <p>{{ sale.accessTranslation + '.business-details' | translate }}</p>
+        <span class="br">
+          <ng-container *ngIf="!editMode">
+            {{ proposalFormGroup.value.businessDetails }}
+          </ng-container>
+          <mat-form-field
+            appearance="outline"
+            *ngIf="editMode"
+            [matTooltip]="'tooltip.enter-business-details' | translate">
+            <mat-label>{{ sale.accessTranslation + '.business-details' | translate }}</mat-label>
+            <input type="text" matInput formControlName="businessDetails" autocomplete="off" />
+            <mat-error>
+              <app-error-viewer [control]="proposalFormGroup.get('businessDetails')"></app-error-viewer>
+            </mat-error>
+          </mat-form-field>
+        </span>
+      </div>
+      <div class="g3">
+        <p>{{ sale.accessTranslation + '.bid-date' | translate }}</p>
+        <span class="br">
+          <ng-container *ngIf="!editMode">
+            {{
+              sale.getDate(proposalFormGroup.value.bidDate)
+                ? (sale.getDate(proposalFormGroup.value.bidDate) | dateTranslate: sale.translate.currentLang)
+                : ''
+            }}
+          </ng-container>
+          <app-date-picker
+            [matTooltip]="'tooltip.set-bid-date' | translate"
+            *ngIf="editMode"
+            [control]="proposalFormGroup.get('bidDate')"
+            [name]="sale.accessTranslation + '.bid-date' | translate"></app-date-picker>
+        </span>
+      </div>
+      <div class="g1">
+        <p>{{ sale.accessTranslation + '.contract-type' | translate }}</p>
+        <span class="br">
+          <ng-container *ngIf="!editMode">
+            {{ sale.accessTranslation + '.' + checkOptions('co-ty', proposalFormGroup.value.contractType) | translate }}
+          </ng-container>
+          <mat-radio-group appearance="outline" *ngIf="editMode" formControlName="contractType" color="primary">
+            <mat-radio-button [value]="1">
+              {{ sale.accessTranslation + '.general-contractor' | translate }}
+            </mat-radio-button>
+            <mat-radio-button [value]="2">
+              {{ sale.accessTranslation + '.private-sector' | translate }}
+            </mat-radio-button>
+          </mat-radio-group>
+        </span>
+      </div>
+      <div class="g2">
+        <p>{{ sale.accessTranslation + '.business-category' | translate }}</p>
+        <span class="br">
+          <ng-container *ngIf="!editMode">
+            {{
+              sale.accessTranslation + '.' + checkOptions('bu-ca', proposalFormGroup.value.businessCategory) | translate
+            }}
+          </ng-container>
+          <mat-radio-group appearance="outline" *ngIf="editMode" formControlName="businessCategory" color="primary">
+            <mat-radio-button *ngFor="let category of businessCategories" [value]="category.value">
+              {{ sale.accessTranslation + '.' + category.key | translate }}
+            </mat-radio-button>
+          </mat-radio-group>
+        </span>
+      </div>
+      <div class="g3">
+        <p>{{ sale.accessTranslation + '.field' | translate }}</p>
+        <span class="br">
+          <ng-container *ngIf="!editMode">
+            {{ sale.accessTranslation + '.' + checkOptions('field', proposalFormGroup.value.field) | translate }}
+          </ng-container>
+          <mat-radio-group appearance="outline" *ngIf="editMode" formControlName="field" color="primary">
+            <mat-radio-button *ngFor="let option of fieldOptions" [value]="option.value">
+              {{ sale.accessTranslation + '.' + option.key | translate }}
+            </mat-radio-button>
+          </mat-radio-group>
+        </span>
+      </div>
+    </div>
+  </div>
+</div>

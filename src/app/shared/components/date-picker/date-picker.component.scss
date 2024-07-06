@@ -1,0 +1,24 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+::ng-deep {
+  .date-picker {
+    &.mat-form-field:not(.mat-form-field-appearance-legacy) .mat-form-field-prefix .mat-icon-button,
+    &.mat-form-field:not(.mat-form-field-appearance-legacy) .mat-form-field-suffix .mat-icon-button {
+      border: none !important;
+      margin: 1rem 0 1.1875rem !important;
+    }
+  }
+}
+.reset-btn {
+  padding: 0;
+  margin: 0;
+  outline: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  scale: 0.8;
+  translate: 4.2px 1.6px;
+}
