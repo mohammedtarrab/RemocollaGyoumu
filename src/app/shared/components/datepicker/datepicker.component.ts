@@ -244,10 +244,33 @@ export class DatepickerComponent implements OnInit, OnDestroy, OnChanges {
 
       if (!this.externalWeekRange) {
         // If not using an external week range
-        endDate = new Date(`${val.year}-${val.month}-${this.timeSettings?.month_end_day}`);
-        startDate = new Date(endDate);
-        startDate.setMonth(startDate.getMonth() - 1);
-        startDate.setDate(this.timeSettings?.month_end_day + 1);
+        // Validate the end date
+        const year = val.year;
+        const month = val.month;
+        const monthEndDay = this.timeSettings?.month_end_day;
+
+        // Get the actual last day of the month
+        const actualLastDay = new Date(year, month, 0).getDate();
+
+        // Use the minimum of the provided month_end_day and the actual last day of the month
+        const validEndDay = Math.min(monthEndDay, actualLastDay);
+
+        // Create the end date
+        endDate = new Date(year, month - 1, validEndDay);
+
+        // Calculate the start date as the same day of the next month
+        startDate = new Date(endDate.getFullYear(), endDate.getMonth(), 1);
+        // startDate.setMonth(startDate.getMonth() + 1);
+
+        // // Adjust the start date to handle overflow
+        // const nextMonthActualLastDay = new Date(startDate.getFullYear(), startDate.getMonth() + 1, 0).getDate();
+        // if (validEndDay > nextMonthActualLastDay) {
+        //   startDate.setDate(nextMonthActualLastDay);
+        // } else {
+        //   startDate.setDate(validEndDay);
+        // }
+
+        // Adjust to the beginning of the month
       } else {
         // If using an external week range, use the provided firstDate and lastDate
         endDate = new Date(lastDate);
@@ -269,7 +292,7 @@ export class DatepickerComponent implements OnInit, OnDestroy, OnChanges {
         let startWeek = new Date(startDate);
         startWeek.setDate(startWeek.getDate() + i * 7);
         let endWeek = new Date(startWeek);
-        endWeek.setDate(Math.min(endWeek.getDate() + 6));
+        endWeek.setDate(endWeek.getDate() + 6);
 
         // Adjust the endWeek if it exceeds the provided endDate
         if (endWeek > endDate) endWeek = new Date(endDate);
