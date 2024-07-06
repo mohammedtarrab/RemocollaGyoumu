@@ -69,6 +69,8 @@ export class AddEntryComponent implements OnInit, OnDestroy {
     this.timeSlotForm.get('model_id').reset(null);
     this.timeSlotForm.get('model_object').reset(null);
     this.timeSlotForm.get('project_type').reset(0);
+    this.timeSlotForm.get('title').reset(null);
+    this.timeSlotForm.get('description').reset(null);
     if (typeof this.data.timeSlotIndex !== 'number') {
       this.timeSlotForm.get('starts_at').reset(null);
       this.timeSlotForm.get('ends_at').reset(null);
@@ -123,6 +125,8 @@ export class AddEntryComponent implements OnInit, OnDestroy {
           typeof this.selectedTimeSlot?.ends_at === 'number' ? this.selectedTimeSlot.ends_at : null,
           [Validators.required],
         ],
+        title: [this.selectedTimeSlot?.title, Validators.required],
+        description: [this.selectedTimeSlot?.description, Validators.maxLength(100)],
         color: [this.selectedTimeSlot?.color],
       },
       {
@@ -198,6 +202,8 @@ export class AddEntryComponent implements OnInit, OnDestroy {
       name: this.getControl('model_id').value.name,
       color: this.getControl('model_id').value.color,
       canEditEntry: [true],
+      title: this.getControl('title')?.value,
+      description: this.getControl('description')?.value,
     });
     this.data.entryTypesForm.push(group);
   }
@@ -218,6 +224,8 @@ export class AddEntryComponent implements OnInit, OnDestroy {
       ends_at: this.getControl('ends_at').value,
       name: model.name,
       color: model.color,
+      title: this.getControl('title').value,
+      description: this.getControl('description').value,
       canEditEntry: [true],
     });
   }

@@ -12,6 +12,8 @@ export interface EntryType {
   ends_at: number;
   project_type: number;
   canEditEntry: boolean;
+  title: string;
+  description: string;
 }
 
 export interface EntryTypeEdit {

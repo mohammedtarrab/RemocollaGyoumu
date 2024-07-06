@@ -231,6 +231,8 @@ export class FillInDayReportComponent implements OnInit, CanComponentDeactivate,
             starts_at: [entry.starts_at, [Validators.required]],
             color: [entry.color],
             canEditEntry: [entry?.canEditEntry],
+            title: [entry?.title],
+            description: [entry?.description],
           })
         );
       });
