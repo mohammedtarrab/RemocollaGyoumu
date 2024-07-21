@@ -6,6 +6,9 @@
           {{ translationAccessWork + '.entry-title' | translate }}
         </span>
         <span class="mat-display-1 green">
+          {{"Project Name" }}
+        </span>
+        <span class="mat-display-1 green">
           {{ translationAccessWork + '.time-required' | translate }}
         </span>
       </div>
@@ -38,6 +41,7 @@
         </div>
 
         <div class="columns">
+          <div class="br">{{ entry.controls['title']?.value }}</div>
           <div class="br">{{ entry.controls['name']?.value }}</div>
           <div class="br">
             {{ convertNumberToTime(entry.controls['starts_at']?.value) }}

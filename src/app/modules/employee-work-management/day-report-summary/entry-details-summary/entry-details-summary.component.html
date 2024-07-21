@@ -16,6 +16,7 @@
         <table class="entries-table">
           <thead>
             <th class="green">{{ accessTranslation + '.entry-title' | translate }}</th>
+            <th class="green">{{ 'Project Name' }}</th>
             <th class="green">{{ accessTranslation + '.time-required' | translate }}</th>
           </thead>
           <tbody>
@@ -25,6 +26,7 @@
               }}
             </tr>
             <tr *ngFor="let entry of config?.entries">
+              <td class="mat-body-2 et">{{ entry.title }}</td>
               <td class="mat-body-2 et">{{ entry.name }}</td>
               <td class="mat-body-2 tr">
                 {{ (entry.starts_at | floatToTime) + '~' + (entry.ends_at | floatToTime) }}

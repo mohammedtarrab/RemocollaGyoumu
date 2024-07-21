@@ -63,15 +63,15 @@
 
   .entries-table {
     text-align: left;
-    width: 500px;
+    width: 650px;
     border-collapse: collapse;
 
     thead {
       border-bottom: 3px solid var(--primaryColor);
       display: block;
-      >th{
-        width:250px;
-        max-width:250px;
+      > th {
+        width: 250px;
+        max-width: 250px;
       }
     }
 
@@ -79,13 +79,13 @@
       max-height: 200px;
       overflow: auto;
       display: block;
-      &>tr {
+      & > tr {
         height: 45px;
         .mat-body-2 {
           line-height: 20px;
           padding-right: 15px;
-          width:250px;
-          max-width:250px;
+          width: 250px;
+          max-width: 250px;
         }
 
         &.no-entries-msg {

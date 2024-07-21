@@ -87,7 +87,7 @@
       <mat-form-field style="margin-bottom: 1.2rem" appearance="outline" class="title-entry">
         <mat-label>title entry</mat-label>
         <input formControlName="title" [value]="'title'" matInput />
-        <mat-error><app-error-viewer [control]="getControl('title')"></app-error-viewer></mat-error>
+        <mat-error><app-error-viewer [control]="getControl('title')" [maxLength]="50"></app-error-viewer></mat-error>
       </mat-form-field>
 
       <app-time-picker-drop
