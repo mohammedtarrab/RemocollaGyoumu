@@ -160,4 +160,14 @@ export class CharterService {
     const url = this.apiEndpointsService.createUrlWithPathVariables('project-management', ['project', projectId]);
     return this.apiHttpService.patch(url, { status });
   }
+  exportFoldersListExcel(projectId: number) {
+    const url = this.apiEndpointsService.createUrlWithPathVariables('project-management', [
+      'company',
+      'project',
+      'export-project-details',
+      projectId,
+    ]);
+    const options = { observe: 'response', responseType: 'blob' };
+    return this.apiHttpService.get(url, options);
+  }
 }

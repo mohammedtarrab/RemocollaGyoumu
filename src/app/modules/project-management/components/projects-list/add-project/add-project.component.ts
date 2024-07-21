@@ -53,7 +53,7 @@ export class AddProjectComponent implements OnInit, OnDestroy {
           [
             Validators.required,
             WhiteSpaceValidator.noWhiteSpace,
-            (control: AbstractControl) => FieldLengthValidator.maxNotRequired(control, 20),
+            (control: AbstractControl) => FieldLengthValidator.maxNotRequired(control, 50),
           ],
         ],
         color: ['', [Validators.required]],
@@ -65,7 +65,7 @@ export class AddProjectComponent implements OnInit, OnDestroy {
           responsibilities: [null, [(control: AbstractControl) => FieldLengthValidator.maxNotRequired(control, 100)]],
           tecris: [false, Validators.required],
         }),
-        description: [null, [(control: AbstractControl) => FieldLengthValidator.maxNotRequired(control, 100)]],
+        description: [null, [(control: AbstractControl) => FieldLengthValidator.maxNotRequired(control, 300)]],
         teamMembers: [[]],
       },
       /** This is a shared date comparison for compare the start-end date validations */
@@ -90,7 +90,7 @@ export class AddProjectComponent implements OnInit, OnDestroy {
     };
     this.m23ListsService.addNewProject(formValue, this.saleId).subscribe({
       complete: () => {
-        /** If the project add is a Customer project then navigate to customer-projects-list 
+        /** If the project add is a Customer project then navigate to customer-projects-list
             Else the project add is a Company project then navigate to projects-list */
         if (this.saleId) this.router.navigateByUrl('layout/projects-management/customer-projects-list');
         else this.router.navigateByUrl('layout/projects-management/projects-list');
@@ -99,7 +99,7 @@ export class AddProjectComponent implements OnInit, OnDestroy {
   }
 
   cancel() {
-    /** Note that the cancelation route in Adding new Customer projects need to step 
+    /** Note that the cancelation route in Adding new Customer projects need to step
         of cancelation (cause the route has id like this "add-project/232") */
     this.saleId
       ? this.router.navigate(['../../'], { relativeTo: this.route })

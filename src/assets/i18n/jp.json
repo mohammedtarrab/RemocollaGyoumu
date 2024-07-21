@@ -780,7 +780,8 @@
         "sub-holiday": "代休",
         "nothing": ""
       },
-      "month-report-is-either-approved-or-confirmed": "月報は承認済または承認されたものであり、この日報を記入することはできない。",
+      "month-report-is-either-approved-or-confirmed": "この日報を記入することはできない。",
+      "not-fill-in": "月報は承認済または承認されたものであり",
       "night-shift": "夜間勤務手当"
     },
     "fill-in-day-report": {
@@ -1777,7 +1778,8 @@
       "not-included": "無",
       "total-hours": "時間合計",
       "change-tecris-status": "テクリスのステータスを変更",
-      "sure-change-tecris": "チームメンバーのテクリスのステータスを変更しますか?"
+      "sure-change-tecris": "チームメンバーのテクリスのステータスを変更しますか?",
+      "export-list": "一覧をエクスポートする"
     }
   },
   "vehicles-management": {

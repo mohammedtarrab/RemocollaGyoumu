@@ -6,6 +6,7 @@ import {
   Validators,
   AbstractControlOptions,
   UntypedFormControl,
+  AbstractControl,
 } from '@angular/forms';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { TimeSlot } from 'src/app/modules/employee-work-management/interfaces/overtime/time-slot.interface';
@@ -18,6 +19,7 @@ import { notifierService } from 'src/app/shared/components/notifier/notifier.ser
 import { Break } from '../../../interfaces/overtime/break.interface';
 import { Project } from '../../../interfaces/overtime/project.interface';
 import { RangValidator } from '../../day-type-timeline/range.validator';
+import { FieldLengthValidator } from 'src/app/shared/validators/must-length-fit.validator';
 
 @Component({
   selector: 'app-add-entry',
@@ -125,8 +127,11 @@ export class AddEntryComponent implements OnInit, OnDestroy {
           typeof this.selectedTimeSlot?.ends_at === 'number' ? this.selectedTimeSlot.ends_at : null,
           [Validators.required],
         ],
-        title: [this.selectedTimeSlot?.title, Validators.required],
-        description: [this.selectedTimeSlot?.description, Validators.maxLength(100)],
+        title: [
+          this.selectedTimeSlot?.title ? this.selectedTimeSlot?.title : null,
+          [Validators.required, Validators.maxLength(50)],
+        ],
+        description: [this.selectedTimeSlot?.description, Validators.maxLength(300)],
         color: [this.selectedTimeSlot?.color],
       },
       {
