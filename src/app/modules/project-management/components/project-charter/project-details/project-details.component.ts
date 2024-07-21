@@ -11,6 +11,7 @@ import { DatePipe } from '@angular/common';
 import { FieldLengthValidator } from 'src/app/shared/validators/must-length-fit.validator';
 import { TranslateService } from '@ngx-translate/core';
 import { DatesComparison } from 'src/app/shared/validators/date.validator';
+import { WindowService } from 'src/app/shared/services/window.service';
 /** Copmonent for viewing Company Project Charter with its details */
 @Component({
   selector: 'project-details',
@@ -78,13 +79,13 @@ export class ProjectDetailsComponent implements OnInit, OnChanges {
           [
             Validators.required,
             WhiteSpaceValidator.noWhiteSpace,
-            (control: AbstractControl) => FieldLengthValidator.maxNotRequired(control, 20),
+            (control: AbstractControl) => FieldLengthValidator.maxNotRequired(control, 50),
           ],
         ],
         color: [null, Validators.required],
         start: [null, Validators.required],
         end: [null, Validators.required],
-        description: [null, [(control: AbstractControl) => FieldLengthValidator.maxNotRequired(control, 100)]],
+        description: [null, [(control: AbstractControl) => FieldLengthValidator.maxNotRequired(control, 300)]],
         projectManager: this.fb.group({
           id: [null, [Validators.required]],
           nameKanji: [null],
@@ -160,5 +161,13 @@ export class ProjectDetailsComponent implements OnInit, OnChanges {
     const startDate = new Date(start);
     const endDate = new Date(end);
     return startDate >= endDate;
+  }
+  exportExcelList() {
+    this.charterService.exportFoldersListExcel(this.id).subscribe({
+      next: res => {
+        const fileName: string = this.translate.instant( this.projectDetails?.name);
+        WindowService.exportExcelFile(res, fileName);
+      },
+    });
   }
 }

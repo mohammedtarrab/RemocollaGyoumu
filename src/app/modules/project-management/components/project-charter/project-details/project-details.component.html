@@ -24,6 +24,17 @@
       [ngClass]="{ 'custom-disabled-button': projectDetails?.status === 3 || projectDetails?.status === 4 }">
       <mat-icon svgIcon="edit_list"> </mat-icon>
     </button>
+    <div class="header-excel">
+      <button mat-icon-button [matMenuTriggerFor]="menu">
+        <mat-icon svgIcon="more_icon"></mat-icon>
+      </button>
+      <mat-menu #menu="matMenu" class="menu">
+        <button mat-menu-item (click)="exportExcelList()">
+          <mat-icon svgIcon="export_excel"></mat-icon>
+          <span>{{ accessTranslation + '.export-list' | translate }}</span>
+        </button>
+      </mat-menu>
+    </div>
   </ng-container>
   <ng-container *ngIf="editMode">
     <button
