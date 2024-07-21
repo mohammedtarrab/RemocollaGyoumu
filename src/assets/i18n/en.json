@@ -436,7 +436,7 @@
   },
   "overtime-management": {
     "title": "Overtime Management",
-    
+
     "overtime-list": {
       "employee-number": "Employee Number",
       "status": "Status",
@@ -902,7 +902,7 @@
       "actual": "Actual",
       "departure": "Departure",
       "report-details": "Report Details",
-      "attendance-status": "Attendance Status",
+      "attendance-status": "Attendance Types",
       "business-trip": "Business Trip",
       "leave-come-directly": "Leave/Come Directly",
       "leave-directly": "Leave Directly ",
@@ -931,7 +931,8 @@
         "sub-holiday": "Sub Holiday",
         "nothing": ""
       },
-      "month-report-is-either-approved-or-confirmed": "You can not fillin this day report, the month report is either approved or confirmed.",
+      "month-report-is-either-approved-or-confirmed": "The month report is either approved or confirmed.",
+      "not-fill-in":"You can not fillin this day report",
       "night-shift": "Night Shift Allowance"
     },
     "fill-in-day-report": {
@@ -1743,7 +1744,8 @@
       "not-included": "Not Included",
       "total-hours": "Total Hours",
       "change-tecris-status": "Change TECRIS Status",
-      "sure-change-tecris": "Are you sure you want to change TECRIS for this team member?"
+      "sure-change-tecris": "Are you sure you want to change TECRIS for this team member?",
+      "export-list": "export project"
     }
   },
   "language": "Language",
