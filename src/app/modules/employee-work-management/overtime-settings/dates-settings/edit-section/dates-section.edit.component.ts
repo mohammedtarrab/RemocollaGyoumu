@@ -53,7 +53,7 @@ export class DateSettingsEditComponent implements OnInit {
         work_step: [this.overTime.work_step],
         month_end_day: [
           this.overTime.month_end_day,
-          [Validators.required, Validators.min(1), Validators.max(27), Validators.pattern(/^[0-9]\d*$/)],
+          [Validators.required, Validators.min(1), Validators.max(31), Validators.pattern(/^[0-9]\d*$/)],
         ],
         year_end_month: [
           this.overTime.year_end_month,

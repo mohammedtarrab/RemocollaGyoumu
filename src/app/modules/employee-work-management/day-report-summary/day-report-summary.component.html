@@ -19,6 +19,7 @@
       {{ 'buttons.close' | translate }}
     </button>
     <button
+      [matTooltip]="dayReport.is_signatures ? (accessTranslation + '.not-fill-in' | translate) : ''"
       mat-stroked-button
       class="edit-btn edit-report"
       (click)="editExistingReport()"
