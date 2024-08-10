@@ -12,7 +12,6 @@ import { CharterService } from '../../services/charter.service';
   styleUrls: ['./projects-list.component.scss'],
 })
 export class ProjectsListComponent extends ProjectsListGrid implements OnInit {
-  canAddProject = false;
   public listOfInputs = {
     project_name: { name: 'project-name', type: 'input', control: 'name' },
     project_manager: { name: 'project-manager', type: 'input', control: 'projectManager' },
@@ -28,7 +27,7 @@ export class ProjectsListComponent extends ProjectsListGrid implements OnInit {
     },
     date: { name: 'date-range', type: 'date_picker_range', control: 'datePickerRange' },
   };
-
+  canAddProject = false;
   override ngOnInit(): void {
     super.ngOnInit();
   }
@@ -53,7 +52,10 @@ export class ProjectsListComponent extends ProjectsListGrid implements OnInit {
       .subscribe(res => {
         this.paginationConfig = { ...this.paginationConfig, last_page: res.meta.last_page };
         this.gridOptions.api.setRowData(res.data);
+        console.log(res);
         this.canAddProject = res.canAddProject;
+        this.canDeleteProject = res.canAddProject;
+        this.canChangeProjectStatus = res.canAddProject;
         this.charterService.canDeleteProject = res.canDeleteProject;
         this.charterService.canChangeProjectStatus = res.canChangeProjectStatus;
       });

@@ -18,6 +18,8 @@ export class ProjectsListGrid extends AgGridComponent implements OnInit {
   accessTranslation = availableRoutes.projectManagement + '.' + availableRoutes.projectsList;
   noRowsTemplate: any;
   rowData = [];
+  canDeleteProject = false;
+  canChangeProjectStatus = false;
   private columnDefs: (ColDef | ColGroupDef)[] = [
     {
       field: 'color',

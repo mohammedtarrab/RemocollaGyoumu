@@ -10,18 +10,15 @@ import { projectStatuses } from 'src/app/modules/project-management/shared/const
 @Component({
   template: `
     <div class="action-buttons">
-      <button
-        mat-icon-button
-        [matMenuTriggerFor]="menu"
-        *ngIf="cell?.data?.canDeleteProject || cell?.data?.canChangeProjectStatus">
+      <button mat-icon-button [matMenuTriggerFor]="menu" *ngIf="canDeleteProject || canChangeProjectStatus">
         <mat-icon class="more-menu-custom">more_vert</mat-icon>
       </button>
 
       <mat-menu #menu="matMenu">
-        <button mat-menu-item [matMenuTriggerFor]="status" *ngIf="cell?.data?.canChangeProjectStatus">
+        <button mat-menu-item [matMenuTriggerFor]="status" *ngIf="canChangeProjectStatus">
           <span>{{ accessTranslation + '.change-status' | translate }}</span>
         </button>
-        <button mat-menu-item (click)="deleteProject()" *ngIf="cell?.data?.canDeleteProject" class="delete-action-btn">
+        <button mat-menu-item (click)="deleteProject()" *ngIf="canDeleteProject" class="delete-action-btn">
           <mat-icon svgIcon="delete_bin"></mat-icon>
           <span style="color:var(--statusRed)">{{ 'buttons.delete' | translate }}</span>
         </button>
@@ -74,6 +71,8 @@ export class ProjectsListActionCell implements ICellRendererAngularComp {
   accessTranslation = availableRoutes.projectManagement + '.' + availableRoutes.projectsList;
   transId: number;
   projectStatuses = projectStatuses;
+  canDeleteProject: boolean = false;
+  canChangeProjectStatus: boolean = false;
   constructor(
     private dialog: DialogService,
     public listsService: M23ListsService
@@ -81,9 +80,8 @@ export class ProjectsListActionCell implements ICellRendererAngularComp {
 
   agInit(params: ICellRendererParams): void {
     this.cell = params;
-    console.log(this.cell);
-    console.log(this.cell?.data.canDeleteProject);
-    console.log(this.cell?.data?.canChangeProjectStatus);
+    this.canChangeProjectStatus = params.context.componentParent.canChangeProjectStatus;
+    this.canDeleteProject = params.context.componentParent.canDeleteProject;
   }
 
   refresh(params: ICellRendererParams): boolean {
