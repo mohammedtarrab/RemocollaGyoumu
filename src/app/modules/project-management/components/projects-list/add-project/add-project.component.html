@@ -74,7 +74,9 @@
           <mat-form-field appearance="outline">
             <mat-label>{{ accessTranslation + '.project-manager' | translate }}</mat-label>
             <mat-select formControlName="projectManager">
-              <mat-option *ngFor="let option of selectedList" [value]="option.id">{{ option | nameJapan }} </mat-option>
+              <mat-option *ngFor="let option of selectedList" [value]="option.id"
+                >{{ option.employee | nameJapan }}
+              </mat-option>
             </mat-select>
             <mat-error>
               <app-error-viewer [control]="form.get('projectManager')"> </app-error-viewer>

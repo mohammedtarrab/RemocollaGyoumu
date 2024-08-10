@@ -14,7 +14,7 @@ export class CharterService {
   canDeleteProject = false;
   canChangeProjectStatus = false;
   isClosedProject = false;
-  membersMapIds:any;
+  membersMapIds: Map<any, any> = new Map();
   constructor(
     private apiHttpService: ApiHttpService,
     private apiEndpointsService: ApiEndpointsService

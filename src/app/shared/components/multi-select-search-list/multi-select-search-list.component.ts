@@ -48,7 +48,6 @@ export class MultiSelectSearchListComponent implements OnInit {
    * Background color for the component.
    */
   @Input() color: string = '#e0e0e0';
-
   /**
    * Event emitter for form validation status.
    */
@@ -244,6 +243,10 @@ export class MultiSelectSearchListComponent implements OnInit {
    * @param {number} i - The index of the item.
    */
   flipStatus(e, item, i) {
+    if (!this.mapIds) {
+      console.error('mapIds is undefined');
+      return;
+    }
     if (e.checked) {
       this.mapIds.set(item.value.id, {
         role: '',
