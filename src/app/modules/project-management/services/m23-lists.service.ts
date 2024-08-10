@@ -53,17 +53,27 @@ export class M23ListsService {
     const url = this.apiEndpointsService.createUrlWithPathVariables('project-management', ['project', id]);
     return this.apiHttpService.post(url, { status });
   }
-
+  /**
+   *  this method create url for export in project management
+   * @returns request api from type get data
+   */
   exportProjectsList() {
     const options = { observe: 'response', responseType: 'blob' };
     const url = this.apiEndpointsService.createUrlWithPathVariables('project-management', [
-      'company',
       'project',
       'export-project',
     ]);
     return this.apiHttpService.get(url, options);
   }
-
+  // exportM23List() {
+  //   const options = { spinner:"true", spinner: 'NoSpinner' };
+  //   const url = this.apiEndpointsService.createUrlWithPathVariables('project-management', [
+  //     'project',
+  //     'management',
+  //     'export-project',
+  //   ]);
+  //   return this.apiHttpService.get(url, options);
+  // }
 
   checkDatePicker(data, qs) {
     for (let key in data) {
@@ -87,7 +97,10 @@ export class M23ListsService {
   }
 
   exportClosedProjectsListExcel() {
-    const url = this.apiEndpointsService.createUrlWithPathVariables('project-management', ['export-closed-project']);
+    const url = this.apiEndpointsService.createUrlWithPathVariables('project-management', [
+      'project',
+      'export-closed-project',
+    ]);
     const options = { observe: 'response', responseType: 'blob' };
     return this.apiHttpService.get(url, options);
   }
