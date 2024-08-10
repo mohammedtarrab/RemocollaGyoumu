@@ -11,4 +11,5 @@ export interface Entry {
   type: number;
   actual: string;
   viewedDate: string;
+  entryLink:string;
 }

@@ -1,0 +1,31 @@
+.mat-display-1 {
+  line-height: 3;
+}
+.headline {
+  line-height: 1 !important;
+  display: flex;
+  align-items: center;
+  column-gap: 0.5rem;
+}
+.mat-typography {
+  display: flex;
+  flex-direction: column;
+  row-gap: 1rem;
+  .link {
+    display: flex;
+    column-gap: 0.5rem;
+    .indexing-num {
+      min-width: 30px;
+    }
+    a {
+      max-width: 90%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      height: 20px;
+    }
+  }
+}
+.empty-msg {
+  font-size: 0.8rem;
+  color: var(--dateColor);
+}

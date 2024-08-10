@@ -130,6 +130,7 @@ export class MultiSelectSearchListComponent implements OnInit {
    * @returns {Map<number, any>}
    */
   get mapIds() {
+    // return this.charterService.membersMapIds;
     return this.charterService.membersMapIds;
   }
 

@@ -759,6 +759,7 @@
       "notes": "備考",
       "no-notes": "備考無し",
       "entry-details": "業務内容",
+      "project-name": "プロジェクト名",
       "day-type": "勤務⽇種別",
       "total-working-hours": "勤務時間合計",
       "entry-title": "業務名",
@@ -1586,7 +1587,8 @@
       "no-links-to-show": "リンク無し",
       "estimated-hours": "予定時間",
       "start-end-date": "期間",
-      "evaluate": "タスク評価"
+      "evaluate": "タスク評価",
+      "entry-link": "エントリーリンク"
     },
     "projects-list": {
       "id": "ID",
@@ -1640,13 +1642,15 @@
       "phone-number": "電話番号",
       "email": "メールパスワード",
       "comments": "コメント",
-      "search-for-employee": "従業員を検索"
+      "search-for-employee": "従業員を検索",
+      "export-projects-list": "一覧をエクスポートする"
     },
     "closed-projects-list": {
       "id": "ID",
       "title": "自会社終了済プロジェクト一覧",
       "customer-title": "顧客終了済プロジェクト一覧",
       "project-name": "プロジェクト名",
+      "completed-tasks": "Completed Task",
       "start-date": "開始日付",
       "end-date": "終了日付",
       "hours-spent": "勤務時間",

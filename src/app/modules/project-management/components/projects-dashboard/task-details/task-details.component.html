@@ -1,0 +1,206 @@
+<ng-container [formGroup]="taskDetailsFormGroup">
+  <div class="header">
+    <div class="task">
+      <ng-container *ngIf="!editMode">
+        <button (click)="back()" class="back-btn">
+          <mat-icon svgIcon="back"></mat-icon>
+        </button>
+        <h4 class="mat-subheading-1 br">
+          {{ data?.name }}
+        </h4>
+        <span class="task-priority" [style.--color]="taskPriorities[data?.priority - 1]?.color">
+          {{ accessTranslation + '.' + taskPriorities[data?.priority - 1]?.trName | translate }}
+        </span>
+      </ng-container>
+      <ng-container *ngIf="editMode">
+        <mat-form-field appearance="outline">
+          <mat-label>{{ accessTranslation + '.task-name' | translate }}</mat-label>
+          <input type="text" matInput formControlName="name" autocomplete="off" />
+          <mat-error><app-error-viewer [control]="taskDetailsFormGroup.get('name')"></app-error-viewer></mat-error>
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>{{ accessTranslation + '.task-priority' | translate }}</mat-label>
+          <mat-select formControlName="priority">
+            <mat-option *ngFor="let priority of taskPriorities" [value]="priority?.value">
+              {{ accessTranslation + '.' + priority?.trName | translate }}
+            </mat-option>
+          </mat-select>
+          <mat-error><app-error-viewer [control]="taskDetailsFormGroup.get('priority')"></app-error-viewer></mat-error>
+        </mat-form-field>
+      </ng-container>
+    </div>
+    <div class="project">
+      <h4 class="mat-subheading-1 br">
+        {{ data?.projectName?.name }}
+      </h4>
+    </div>
+    <div class="date-wrapper">
+      <mat-form-field appearance="outline" *ngIf="editMode">
+        <mat-label>{{ accessTranslation + '.task-status' | translate }}</mat-label>
+        <mat-select formControlName="status">
+          <mat-option *ngFor="let status of taskStatuses" [value]="status?.value">
+            {{ accessTranslation + '.' + status?.name | translate }}
+          </mat-option>
+        </mat-select>
+        <mat-error><app-error-viewer [control]="taskDetailsFormGroup.get('status')"></app-error-viewer></mat-error>
+      </mat-form-field>
+      <div class="status" *ngIf="!editMode">
+        <mat-icon [svgIcon]="taskStatuses[data?.status - 1]?.icon"></mat-icon>
+        {{ accessTranslation + '.' + taskStatuses[data?.status - 1]?.name | translate }}
+      </div>
+      <div class="date">
+        <ng-container *ngIf="!editMode">
+          <span>{{ data?.start | dateTranslate: translate.currentLang }}</span>
+          <span>~</span>
+          <span>{{ data?.end | dateTranslate: translate.currentLang }}</span>
+        </ng-container>
+        <app-date-picker
+          *ngIf="editMode"
+          [formGroup]="taskDetailsFormGroup"
+          [name]="accessTranslation + '.start-end-date' | translate"
+          [isRange]="true"></app-date-picker>
+      </div>
+      <button
+        *ngIf="!editMode && data?.canEditTask"
+        mat-stroked-button
+        color="yellow"
+        [matTooltip]="data?.status >= 4 ? ('tooltip.task-completed' | translate) : ('buttons.edit' | translate)"
+        [ngClass]="{ 'custom-disabled-button': data?.status >= 4 }"
+        (click)="data?.status < 4 ? openEdit() : ''">
+        <mat-icon svgIcon="edit_list"></mat-icon>
+      </button>
+      <div class="buttons" *ngIf="editMode">
+        <button
+          mat-stroked-button
+          color="gray"
+          (click)="cancel()"
+          *ngIf="editMode"
+          [matTooltip]="'buttons.cancel' | translate">
+          <mat-icon svgIcon="close"> </mat-icon>
+        </button>
+        <button
+          [disabled]="taskDetailsFormGroup.invalid"
+          mat-stroked-button
+          style="background-color: var(--white) !important"
+          color="save"
+          (click)="save()"
+          *ngIf="editMode"
+          [matTooltip]="'buttons.save' | translate">
+          <mat-icon svgIcon="save"> </mat-icon>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="body">
+    <div class="cards-wrapper">
+      <div class="card r-card" [style.--py]="'17px'">
+        <div class="description">
+          <h6>{{ accessTranslation + '.description' | translate }}:</h6>
+          <p *ngIf="!editMode">
+            {{ data?.description }}
+          </p>
+          <mat-form-field appearance="outline" class="textarea" *ngIf="editMode">
+            <mat-label>{{ accessTranslation + '.description' | translate }}</mat-label>
+            <textarea matInput rows="2" cols="211" formControlName="description"></textarea>
+            <mat-error>
+              <app-error-viewer [control]="taskDetailsFormGroup.get('description')"></app-error-viewer>
+            </mat-error>
+          </mat-form-field>
+        </div>
+        <div class="rate-wrapper">
+          <p *ngIf="data?.productivity === null">
+            {{ accessTranslation + '.not-rated-yet' | translate }}
+          </p>
+          <ng-container *ngIf="data?.productivity !== null">
+            <div class="productivity">
+              <div class="rate">
+                <span>{{ data?.productivity }}/5</span>
+                <span>{{ accessTranslation + '.productivity' | translate }}</span>
+              </div>
+              <m23-stars-rate [rating]="data?.productivity"></m23-stars-rate>
+            </div>
+            <div class="quality">
+              <div class="rate">
+                <span>{{ data?.quality }}/5</span>
+                <span>{{ accessTranslation + '.quality' | translate }}</span>
+              </div>
+              <m23-stars-rate [rating]="data?.quality"></m23-stars-rate>
+            </div>
+          </ng-container>
+        </div>
+      </div>
+      <div class="card">
+        <div class="progress">
+          <div>
+            <h6>
+              {{ accessTranslation + '.task-progress' | translate }}
+              <span class="row-center">
+                (
+                <span *ngIf="!loading">{{ data?.progress }}%</span>
+                <span class="mr-05 ml-05" *ngIf="loading">
+                  <mat-spinner [diameter]="20" color="primary"> </mat-spinner>
+                </span>
+                ) </span
+              >:
+              <!-- <mat-spinner [diameter]="20" color="primary" *ngIf="loading"> </mat-spinner> -->
+            </h6>
+            <div class="hours">
+              <span
+                [class]="data?.totalTimeEntries > data?.estimatedHours ? 'passed-estimated-hours' : ''"
+                class="f-bold">
+                {{ data?.totalTimeEntries + '/' }}
+                <ng-container *ngIf="!editMode">{{ data?.estimatedHours }}</ng-container>
+              </span>
+              <mat-form-field appearance="outline" *ngIf="editMode">
+                <mat-label>{{ accessTranslation + '.estimated-hours' | translate }}</mat-label>
+                <input type="text" matInput formControlName="estimatedHours" autocomplete="off" />
+                <mat-error>
+                  <app-error-viewer [control]="taskDetailsFormGroup.get('estimatedHours')"></app-error-viewer>
+                </mat-error>
+              </mat-form-field>
+              <span> {{ accessTranslation + '.hours' | translate }}</span>
+            </div>
+          </div>
+          <mat-slider
+            class="example-margin"
+            [max]="100"
+            [min]="0"
+            [step]="25"
+            [thumbLabel]="true"
+            color="primary"
+            formControlName="progress">
+          </mat-slider>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="grid">
+    <mat-drawer-container hasBackdrop="true" class="wrapper">
+      <mat-drawer #drawer mode="over" position="end">
+        <app-filter-table
+          [drawer]="drawer"
+          [fields]="listOfInputs"
+          [gridOptions]="gridOptions"
+          [outFilter]="true"
+          (paginationConfig)="updateFilter($event)"
+          [accessTranslation]="accessTranslation"></app-filter-table>
+      </mat-drawer>
+      <mat-drawer-content>
+        <div class="d-flex entries-list-row">
+          <h5>{{ accessTranslation + '.entries-list' | translate }}</h5>
+          <button mat-stroked-button color="primary" class="filter" (click)="drawer.toggle()">
+            <mat-icon svgIcon="filter" class="mr-05 mb-05"></mat-icon>
+            <span>
+              {{ 'filter.title' | translate }}
+            </span>
+          </button>
+        </div>
+        <ag-grid-angular
+          class="ag-theme-balham grid-list enties-list"
+          [gridOptions]="gridOptions"
+          (gridReady)="OnReady($event)">
+        </ag-grid-angular>
+      </mat-drawer-content>
+    </mat-drawer-container>
+  </div>
+</ng-container>

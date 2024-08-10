@@ -40,7 +40,8 @@ export class EntryDetailsSummaryComponent implements OnInit, OnChanges {
     if (changes['dayReport'].currentValue) this.initTimelineValues(changes['dayReport'].currentValue);
   }
 
-  ngOnInit(): void {}
+  ngOnInit(): void {
+  }
 
   initTimelineValues(value) {
     if (this.config.overTimeSetting) {

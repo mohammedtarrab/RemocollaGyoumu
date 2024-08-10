@@ -1,0 +1,17 @@
+.chart-container {
+  width: 80%;
+  margin: 0 auto;
+}
+.filter-board {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  gap: 1rem;
+  background: #f1f1f1;
+  border-radius: 1rem;
+  margin-right: 2rem;
+  padding: 0rem 1rem 0 0;
+  &.custom-padding {
+    padding: 1rem;
+  }
+}

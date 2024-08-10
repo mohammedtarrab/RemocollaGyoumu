@@ -32,3 +32,22 @@
   column-gap: 1em;
   flex-wrap: wrap;
 }
+
+:host {
+  ::ng-deep {
+    .entry-timer .mat-input-element:disabled {
+      color: var(--textColor);
+    }
+    .mat-button-toggle-standalone,
+    .mat-button-toggle-group {
+      width: 100% !important;
+      .mat-button-toggle {
+        width: calc(100% / 3);
+      }
+      .mat-button-toggle-checked {
+        background-color: var(--primaryColor);
+        color: white;
+      }
+    }
+  }
+}

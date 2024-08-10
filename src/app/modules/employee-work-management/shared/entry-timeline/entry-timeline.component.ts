@@ -310,13 +310,13 @@ export class EntryTimelineComponent implements OnInit, OnDestroy {
 
   updateTimelineSlots() {
     // First Time Value.
-    if (this.getEntries().value) this.dayTimeLineConfig.entry_types = this.getEntries().value;
+    if (this.getEntries()?.value) this.dayTimeLineConfig.entry_types = this.getEntries().value;
     // When values Changes.
     this.slotsSub$ = this.getEntries().valueChanges?.subscribe(newEntryTypesArray => {
       this.dayTimeLineConfig.entry_types = newEntryTypesArray;
       this.setTitles();
       //  this.setColors();
-      this.formGroup.get('entries').setValue(newEntryTypesArray, { emitEvent: false });
+      this.formGroup?.get('entries')?.setValue(newEntryTypesArray, { emitEvent: false });
     });
   }
 

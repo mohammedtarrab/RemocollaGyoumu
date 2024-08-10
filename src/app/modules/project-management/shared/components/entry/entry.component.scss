@@ -1,0 +1,132 @@
+:host {
+  border: 1px solid #33403d4d;
+  background-color: var(--white);
+  * {
+    margin: 0;
+    padding: 0;
+    letter-spacing: 0;
+  }
+}
+::ng-deep {
+  .more-menu-entries {
+    width: 10rem;
+    .delete-entry-btn {
+      display: flex;
+      align-items: center;
+      &:hover {
+        background-color: #fde9e9 !important;
+      }
+      .mat-icon,
+      span {
+        color: var(--statusRed) !important;
+        & .mat-icon {
+          color: var(--statusRed) !important;
+          margin: 0 !important;
+          margin-right: 0.5rem !important;
+        }
+      }
+    }
+  }
+}
+.entry-header {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 16px;
+  background-color: var(--project-color);
+  > div {
+    display: flex;
+    align-items: center;
+    .title {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+    h5 {
+      font-size: 0.9375rem;
+      font-weight: 500;
+    }
+    .more-actions {
+      width: fit-content;
+      height: fit-content;
+      mat-icon {
+        scale: 1.2;
+      }
+    }
+    &:first-child {
+      justify-content: space-between;
+    }
+    &.date {
+      column-gap: 0.625rem;
+    }
+    * {
+      margin: 0;
+      padding: 0;
+      color: var(--white) !important;
+      letter-spacing: 0;
+    }
+  }
+}
+
+.entry-body {
+  display: flex;
+  flex-direction: column;
+  padding: 0 16px;
+  > div {
+    padding: 12px 0;
+    &:not(:last-child) {
+      border-bottom: solid 1px #33403d1a;
+    }
+  }
+  .task {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    .task-name {
+      font-size: 1.5rem;
+      color: #33403d;
+      font-weight: 700;
+      max-width: 280px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: block;
+      white-space: nowrap;
+    }
+  }
+  .time {
+    display: flex;
+    align-items: center;
+    column-gap: 0.4rem;
+
+    mat-icon {
+      color: #c7c7c7 !important;
+      scale: 0.9;
+    }
+    .total-hours {
+      font-size: 24px;
+      color: var(--project-color);
+      font-weight: 700;
+    }
+    span:last-child {
+      letter-spacing: 3px;
+      color: #c7c7c7;
+    }
+  }
+  .entry-details {
+    display: grid;
+    grid-template-columns: 0.9fr 1fr;
+    row-gap: 1rem;
+    padding-bottom: 14px;
+    align-items: center;
+    h4 {
+      color: #33403d88;
+      font-weight: 500;
+    }
+    span {
+      color: #33403d;
+    }
+  }
+}
+
+.eye-btn {
+  all: initial;
+  cursor: pointer;
+}

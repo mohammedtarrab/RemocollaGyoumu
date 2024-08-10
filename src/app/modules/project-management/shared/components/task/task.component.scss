@@ -1,0 +1,190 @@
+:host {
+  border: 1px solid #33403d4d;
+  background-color: var(--white);
+  * {
+    margin: 0;
+    padding: 0;
+    letter-spacing: 0;
+  }
+}
+::ng-deep .more-menu-tasks {
+  width: fit-content !important;
+  .delete-entry-btn {
+    display: flex;
+    align-items: center;
+    &:hover {
+      background-color: #fde9e9 !important;
+    }
+    .mat-icon,
+    span {
+      color: var(--statusRed) !important;
+      & .mat-icon {
+        color: var(--statusRed) !important;
+        margin: 0 !important;
+        margin-right: 0.5rem !important;
+      }
+    }
+  }
+}
+
+.task-header {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 16px;
+  background-color: var(--project-color);
+  > div {
+    display: flex;
+    align-items: center;
+    .title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      max-width: 250px;
+      overflow: hidden;
+      text-wrap: nowrap;
+      text-overflow: ellipsis;
+    }
+    h5 {
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+    .more-actions {
+      width: fit-content;
+      height: fit-content;
+      mat-icon {
+        scale: 1.2;
+      }
+    }
+    &:first-child {
+      justify-content: space-between;
+    }
+    &.date {
+      column-gap: 0.625rem;
+    }
+    * {
+      margin: 0;
+      padding: 0;
+      color: var(--white) !important;
+      letter-spacing: 0;
+    }
+  }
+}
+
+.task-body {
+  display: flex;
+  flex-direction: column;
+  padding: 0 16px;
+  > div {
+    padding: 12px 0;
+    &:not(:last-child) {
+      border-bottom: solid 1px #33403d1a;
+    }
+  }
+  .task-wrapper {
+    display: flex;
+    flex-direction: column;
+    row-gap: 1rem;
+  }
+  .task {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    .task-name {
+      max-width: 280px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: block;
+      white-space: nowrap;
+    }
+    &-name {
+      font-size: 1.5rem;
+      color: #33403d;
+      font-weight: 700;
+    }
+    &-priorities {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--white);
+      padding: 3px 5px;
+      background-color: var(--color);
+      border-radius: 10px;
+    }
+  }
+  .progress {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    .prop {
+      font-size: 16px;
+      font-weight: 500;
+      color: #33403d;
+      display: flex;
+      align-items: center;
+      opacity: 0.5;
+    }
+    .hours {
+      span {
+        &:first-child {
+          color: var(--project-color);
+        }
+        &:last-child {
+          color: #33403d;
+          opacity: 0.5;
+          font-size: 16px;
+          font-weight: 500;
+        }
+        font-size: 24px;
+        color: #33403d;
+        font-weight: 700;
+      }
+    }
+    .pie-chart {
+      display: flex;
+      justify-content: flex-end;
+    }
+  }
+  .task-progress {
+    position: relative;
+    background-color: #ececec;
+    border-radius: 50%;
+    width: 38px;
+    height: 38px;
+    margin: 10px 0;
+    .progress-value {
+      position: absolute;
+      font-size: 0.5rem;
+      text-align: center;
+      line-height: 38px;
+      width: 100%;
+      font-family: cursive;
+      font-weight: bold;
+      top: 0;
+    }
+    ::ng-deep {
+      .mat-progress-spinner {
+        position: unset !important;
+      }
+    }
+  }
+}
+.eye-btn {
+  all: initial;
+  cursor: pointer;
+}
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 !important;
+}
+.user-wrapper {
+  display: flex;
+  align-items: center;
+  column-gap: 0.7rem;
+  padding: 0.4rem 0;
+}
+.passed-estimated-hours {
+  color: #ff4343 !important;
+}

@@ -913,6 +913,7 @@
       "day-type": "Day Type",
       "total-working-hours": "Total Working Hours",
       "entry-title": "Entry Title",
+      "project-name": "Project Name",
       "time-required": "Time Required",
       "meetings-count": "Meetings Count",
       "special-work-count": "Special Works Count",
@@ -1534,6 +1535,7 @@
       "normal": "Normal",
       "low": "Low",
       "change-status": "Change Status",
+      "entry-link": "Entry Link",
 
       "type-an-entry-name": "Type an Entry name...",
       "type-a-task-name": "Type a Task name...",
@@ -1605,13 +1607,15 @@
       "name": "Name",
       "phone-number": "Phone Number",
       "email": "Email",
-      "comments": "Comments"
+      "comments": "Comments",
+      "export-projects-list": "Export Projects List"
     },
     "closed-projects-list": {
       "id": "ID",
       "title": "Closed Company Projects List",
       "customer-title": "Closed Customer Projects List",
       "project-name": "Project Name",
+      "completed-tasks": "Completed Task",
       "start-date": "Start Date",
       "end-date": "End Date",
       "hours-spent": "Hours Spent",
@@ -1646,7 +1650,7 @@
       "export-team-members-performance-list": "Export Performance List"
     },
     "project-charter": {
-      "hours-spent": "Hours Spent",
+      "spent-hours": "Spent Hours",
       "no-delete": "Unable to delete. This Team Member have added entries",
       "title": "Project Charter",
       "charter": "Project Charter",
@@ -1745,7 +1749,10 @@
       "total-hours": "Total Hours",
       "change-tecris-status": "Change TECRIS Status",
       "sure-change-tecris": "Are you sure you want to change TECRIS for this team member?",
-      "export-list": "export project"
+      "export-list": "export project",
+      "active": "Active",
+      "inactive": "InActive"
+
     }
   },
   "language": "Language",

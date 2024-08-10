@@ -1,0 +1,84 @@
+<app-custom-dialog
+  [headerTemplate]="headerTemplate"
+  [messageTemplate]="section"
+  [footerTemplate]="footerTemplate"
+  [hideClose]="true"></app-custom-dialog>
+
+<ng-template #headerTemplate>
+  <p>{{ accessTranslation + '.add-new-task' | translate }}</p>
+</ng-template>
+<ng-template #section>
+  <form class="add-task-dialog" [formGroup]="addTaskFormGroup" (ngSubmit)="addTaskFormGroup.valid ? close():''">
+    <div class="forms">
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>{{ accessTranslation + '.task-name' | translate }}</mat-label>
+        <input matInput type="text" autocomplete="off" formControlName="name" />
+        <mat-error><app-error-viewer [control]="getFormControl('name')"></app-error-viewer></mat-error>
+      </mat-form-field>
+
+      <app-date-picker
+        class="w-100"
+        [isRange]="true"
+        [name]="accessTranslation + '.due-date' | translate"
+        [formGroup]="addTaskFormGroup">
+      </app-date-picker>
+
+      <app-searchable-dropdown
+        [showProperties]="['name']"
+        [accessTranslation]="accessTranslation"
+        [skipReset]="true"
+        [allUsers]="true"
+        [fControl]="getFormControl('employeeId')"
+        [apiEndpoint]="'project-management/team-member/search-team-members/' + data.projectId"
+        filterOn="employeeName"
+        label="assigned-team-member"
+        placeholder="search-for-an-employee">
+      </app-searchable-dropdown>
+      <!-- <mat-form-field appearance="outline" class="w-100">
+        <mat-label>{{ accessTranslation + '.assigned-team-member' | translate }}</mat-label>
+        <mat-select autoComplete="off" formControlName="employeeId" panelClass="dropDown-overlay">
+          <mat-option *ngFor="let member of data.members" [value]="member.id">{{ member | nameJapan }}</mat-option>
+        </mat-select>
+        <mat-error><app-error-viewer [control]="getFormControl('employeeId')"></app-error-viewer></mat-error>
+      </mat-form-field> -->
+
+      <mat-form-field appearance="outline">
+        <mat-label>{{ accessTranslation + '.estimated-hours' | translate }}</mat-label>
+        <input matInput type="text" autocomplete="off" formControlName="estimatedHours" />
+        <mat-error><app-error-viewer [control]="getFormControl('estimatedHours')"></app-error-viewer></mat-error>
+      </mat-form-field>
+    </div>
+    <p>{{ accessTranslation + '.priority' | translate }}:</p>
+    <mat-button-toggle-group
+      autoComplete="off"
+      formControlName="priority"
+      aria-label="priority of task"
+      appearance="legacy">
+      <mat-button-toggle [value]="1">{{ accessTranslation + '.low' | translate }}</mat-button-toggle>
+      <mat-button-toggle [value]="2">{{ accessTranslation + '.normal' | translate }}</mat-button-toggle>
+      <mat-button-toggle [value]="3">{{ accessTranslation + '.high' | translate }}</mat-button-toggle>
+    </mat-button-toggle-group>
+    <mat-error><app-error-viewer [control]="getFormControl('priority')"></app-error-viewer></mat-error>
+
+    <mat-form-field appearance="outline" class="w-100 textarea">
+      <mat-label>{{ accessTranslation + '.description' | translate }}</mat-label>
+      <textarea
+        cols="10"
+        rows="4"
+        autocomplete="off"
+        autocomplete="off"
+        formControlName="description"
+        matInput></textarea>
+      <mat-error><app-error-viewer [control]="getFormControl('description')"></app-error-viewer></mat-error>
+    </mat-form-field>
+  </form>
+</ng-template>
+
+<ng-template #footerTemplate>
+  <button mat-stroked-button color="accent" class="bg-white" (click)="dialogRef.close()">
+    {{ 'buttons.cancel' | translate }}
+  </button>
+  <button mat-stroked-button color="primary" [disabled]="addTaskFormGroup.invalid" class="bg-white" (click)="close()">
+    {{ 'buttons.save' | translate }}
+  </button>
+</ng-template>

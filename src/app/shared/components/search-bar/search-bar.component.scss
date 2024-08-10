@@ -1,0 +1,19 @@
+.mat-button.custom-search-btn {
+  max-width: 25px;
+  min-width: 25px;
+  padding: 0 0.168rem;
+}
+.search-bar-prefix {
+  cursor: pointer;
+  width: 20px;
+}
+::ng-deep app-search-bar {
+  .mat-icon {
+    scale: 1;
+    margin-top: 10px;
+    height: fit-content;
+  }
+  .mat-form-field-flex {
+    align-items: center;
+  }
+}

@@ -1,0 +1,34 @@
+// .list-grid {
+//   width: 100%;
+//   height: 73vh !important;
+// }
+// .top-section {
+//   display: flex;
+//   justify-content: flex-end;
+//   padding: 0.5rem 0;
+// }
+
+:host {
+  height: 100%;
+}
+
+.control-buttons {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.list-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  .list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .list-grid {
+    width: 100%;
+    height: 95%;
+    margin-top: 1rem;
+  }
+}

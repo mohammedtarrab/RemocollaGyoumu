@@ -4,13 +4,12 @@ import { TranslateService } from '@ngx-translate/core';
 import { ColDef, ColGroupDef } from 'ag-grid-community';
 import { availableRoutes } from 'src/app/core/constants/routes';
 import { AgGridComponent } from 'src/app/shared/components/ag-grid/ag-grid.component';
-import { projectsListActionCell } from './renderers/projects-list-action-cell';
-import { projectsListHeaderCell } from './renderers/projects-list-header-cell';
+import { StarRateCell } from '../../../shared/cell-renderer/stars-rate-cell';
+import { ProjectsListActionCell } from './renderers/projects-list-action-cell';
+import { ProjectsListHeaderCell } from './renderers/projects-list-header-cell';
 import { ProjectStatusCell } from '../../../shared/cell-renderer/project-status-cell';
 import { DateTranslateCell } from 'src/app/shared/components/ag-grid/cellRenderer/date-translate-cell';
 import { ColorCell } from 'src/app/shared/components/color-cell/color-cell.component';
-import { NumberCellComponent } from 'src/app/shared/components/ag-grid/cellRenderer/number-cell.component';
-/** Component responsible for handle Company project list ag-grid table data  */
 
 @Component({
   template: '',
@@ -21,69 +20,65 @@ export class ProjectsListGrid extends AgGridComponent implements OnInit {
   rowData = [];
   private columnDefs: (ColDef | ColGroupDef)[] = [
     {
-      headerName: 'number',
-      field: 'number',
-      flex: 0.5,
-      tooltipField: 'number',
-      cellRenderer: NumberCellComponent,
-    },
-    {
-      headerName: 'id',
-      field: 'id',
-      flex: 0.5,
-      tooltipField: 'number',
-    },
-    {
       field: 'color',
       cellRenderer: ColorCell,
       width: 50,
     },
     {
-      flex: 1,
-      field: 'name',
       headerName: 'project-name',
+      field: 'name',
       tooltipField: 'name',
     },
     {
-      flex: 1,
-      field: 'start',
+      headerName: 'hours-spent',
+      field: 'hours',
+    },
+    {
+      headerName: 'completed-tasks',
+      field: 'completedTasks',
+    },
+    {
       headerName: 'start-date',
+      field: 'start',
       cellRenderer: DateTranslateCell,
     },
     {
-      flex: 1,
-      field: 'end',
       headerName: 'end-date',
+      field: 'end',
       cellRenderer: DateTranslateCell,
     },
     {
-      flex: 1,
-      field: 'projectManager',
       headerName: 'project-manager',
+      field: 'projectManager',
+      // hide: true,
       cellRenderer: params => {
-        const projectManager = params?.value;
-        return `${projectManager ? projectManager?.nameFamilyKanji + ' ' + projectManager?.nameKanji : ''}`;
-      },
-      tooltipValueGetter: params => {
         const projectManager = params.value;
-        return `${projectManager ? projectManager.nameFamilyKanji + ' ' + projectManager.nameKanji : ''}`;
+        return `${projectManager?.nameFamilyKanji + ' ' + projectManager?.nameKanji}`;
       },
     },
     {
       field: 'status',
       headerName: 'status',
       cellRenderer: ProjectStatusCell,
-      flex: 1,
+    },
+    {
+      headerName: 'quality',
+      field: 'performanceProject.quality',
+      cellRenderer: StarRateCell,
+    },
+    {
+      headerName: 'productivity',
+      field: 'performanceProject.productivity',
+      cellRenderer: StarRateCell,
     },
     {
       field: 'action',
-      headerComponent: projectsListHeaderCell,
-      cellRenderer: projectsListActionCell,
+      cellRenderer: ProjectsListActionCell,
+      headerComponent: ProjectsListHeaderCell,
       width: 60,
       pinned: 'right',
     },
   ];
-
   constructor(
     public transChild: TranslateService,
     public router: Router,
@@ -98,11 +93,11 @@ export class ProjectsListGrid extends AgGridComponent implements OnInit {
         ...this.defaultOption,
         headerValueGetter: this.localizeHeader.bind(this),
       },
-      /** When click on table row then you will be direct to `Add Customer Project` page */
       onRowClicked: e => {
         if (e.api.getFocusedCell()?.column.getColId() !== 'action') {
-          /** Go to Customer Project Charter page */
-          this.router.navigate([e.data.id], { relativeTo: this.route });
+          this.router.navigateByUrl(
+            `layout/${availableRoutes.projectManagement}/${availableRoutes.projectsList}/${e.data.id}/charter`
+          );
         }
       },
       columnDefs: this.columnDefs,
@@ -110,8 +105,8 @@ export class ProjectsListGrid extends AgGridComponent implements OnInit {
     };
   }
 
-  /** Fills table rows data */
   setRowData(data: any[]) {
+    if (data[0].projectManager[0]) this.gridOptions.columnApi.setColumnVisible('name', true);
     this.gridOptions.api?.setRowData(data);
   }
 }

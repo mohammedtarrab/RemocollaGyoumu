@@ -97,9 +97,9 @@ export class FillInDayReportComponent implements OnInit, CanComponentDeactivate,
           });
       }
     });
-    this.attendanceService.getTodayReport().subscribe(res => {
-      this.authService.attendanceTime.next(res.data.day_report);
-    });
+    // this.attendanceService.getTodayReport().subscribe(res => {
+    //   this.authService.attendanceTime.next(res.data.day_report);
+    // });
   }
 
   attendanceControl() {
@@ -190,7 +190,7 @@ export class FillInDayReportComponent implements OnInit, CanComponentDeactivate,
    */
   fillExistingReport(repId: number) {
     this.fillInReportService.getExistingReport(repId).subscribe(res => {
-      this.fillSetting = res.data;
+      this.fillSetting = res?.data;
       this.authService.id = repId;
       this.authService.need = res.data.report_types.need_work_instruction;
       this.dayType = this.fillSetting.workInstruction.dayType;
@@ -198,7 +198,7 @@ export class FillInDayReportComponent implements OnInit, CanComponentDeactivate,
       this.dayTypes = res.data.overTimeSetting.day_types;
       this.entryTypes = res.data.report_entries;
       this.attendanceTypes = res.attendanceTypes;
-      const projects = (res.data['report_entries'].projects as EntryType[]) || [];
+      const projects = (res.data?.report_entries['entries'] ) || [];
       const breaks = (res.data['report_entries'].breaks as EntryType[]) || [];
       this.dayReportForm.patchValue({
         report_time_date: res.data['report_time_date'],
@@ -226,13 +226,14 @@ export class FillInDayReportComponent implements OnInit, CanComponentDeactivate,
             model_object: [entry.model_object, [Validators.required]],
             project_type: [entry.project_type],
             id: [entry.id],
-            name: [entry.name, [Validators.required]],
+            // name: [entry.name, [Validators.required]],
             ends_at: [entry.ends_at, [Validators.required]],
             starts_at: [entry.starts_at, [Validators.required]],
             color: [entry.color],
             canEditEntry: [entry?.canEditEntry],
             title: [entry?.title],
             description: [entry?.description],
+            type: [entry?.type],
           })
         );
       });

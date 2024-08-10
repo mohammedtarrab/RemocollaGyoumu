@@ -1,0 +1,21 @@
+<mat-form-field>
+  <span matPrefix> </span>
+  <mat-label>{{ 'filter.search' | translate }}</mat-label>
+  <input
+    #text
+    type="text"
+    matInput
+    [placeholder]="accessTranslation + '.' + placeHolder | translate"
+    [name]="'filter.search' | translate"
+    (keyup.enter)="startSearch(text.value)"
+    (input)="fillControl(text.value)" />
+  <div class="search-bar-prefix" matSuffix *ngIf="!showLoader && !text.value" (click)="startSearch(text.value)">
+    <mat-icon>search</mat-icon>
+  </div>
+  <div class="search-bar-prefix" matSuffix *ngIf="!showLoader && text.value" (click)="clearControl(); text.value = ''">
+    <mat-icon>close</mat-icon>
+  </div>
+  <span matSuffix *ngIf="showLoader">
+    <mat-spinner diameter="20" matSuffix *ngIf="showLoader"></mat-spinner>
+  </span>
+</mat-form-field>

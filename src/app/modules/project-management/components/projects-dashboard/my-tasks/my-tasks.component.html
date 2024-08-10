@@ -1,0 +1,58 @@
+<mat-drawer-container hasBackdrop="true" class="wrapper">
+  <mat-drawer #drawer mode="over" position="end">
+    <app-filter-table
+      [drawer]="drawer"
+      [fields]="listOfInputs"
+      [outFilter]="true"
+      [accessTranslation]="accessTranslation"
+      (paginationConfig)="updateFilter($event)"></app-filter-table>
+    <!-- [gridOptions]="gridOptions" -->
+    <!-- (paginationConfig)="updateFilter($event)" -->
+  </mat-drawer>
+  <mat-drawer-content>
+    <div class="board-header">
+      <ng-content></ng-content>
+      <div class="search-filter">
+        <span class="square" [matTooltip]="(accessTranslation + '.low' | translate) + '(' + priorities?.low + ')'">
+          {{ priorities?.low }}
+        </span>
+        <span
+          class="square"
+          [matTooltip]="(accessTranslation + '.normal' | translate) + '(' + priorities?.normal + ')'">
+          {{ priorities?.normal }}
+        </span>
+        <span class="square" [matTooltip]="(accessTranslation + '.high' | translate) + '(' + priorities?.high + ')'">
+          {{ priorities?.high }}
+        </span>
+      </div>
+      <div class="search-filter">
+        <app-search-bar
+          [searchControl]="searchControl"
+          (searchText)="searchTaskName($event)"
+          [placeHolder]="'type-a-task-name'"
+          [accessTranslation]="accessTranslation"></app-search-bar>
+        <button
+          mat-stroked-button
+          color="save"
+          [matTooltip]="accessTranslation + '.filter-tasks' | translate"
+          (click)="drawer.toggle()">
+          <mat-icon svgIcon="filter"></mat-icon>
+        </button>
+      </div>
+    </div>
+    <section class="dashboard-grid-container" infiniteScroll (scrollPosition)="onScroll($event)">
+      <div class="tasks-grid">
+        <p class="no-data" *ngIf="memberTasks && memberTasks.length === 0">
+          {{ accessTranslation + '.no-tasks-to-show' | translate }}
+        </p>
+        <ng-container *ngFor="let task of memberTasks">
+          <app-task
+            [taskData]="task"
+            (taskId)="catchSelectedTask($event)"
+            [openTaskDetailsFn]="viewTaskDetails"></app-task>
+        </ng-container>
+      </div>
+      <mat-spinner class="loader-spinner" *ngIf="isLoading" diameter="30"></mat-spinner>
+    </section>
+  </mat-drawer-content>
+</mat-drawer-container>

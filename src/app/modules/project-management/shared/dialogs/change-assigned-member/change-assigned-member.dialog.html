@@ -1,0 +1,38 @@
+<app-custom-dialog
+  [headerTemplate]="headerTemplate"
+  [messageTemplate]="section"
+  [footerTemplate]="footerTemplate"
+  [hideClose]="true"></app-custom-dialog>
+
+<ng-template #headerTemplate>
+  <p class="mat-display-1">{{data?.accessTranslation + '.change-assigned-member' | translate}}</p>
+</ng-template>
+<ng-template #section>
+  <div class="mat-typography" [formGroup]="changeAssignedMemberGroup">
+    <app-searchable-dropdown
+      [showProperties]="['name']"
+      [currentValue]="currentMember"
+      [accessTranslation]="data?.accessTranslation"
+      [skipReset]="true"
+      [allUsers]="true"
+      [fControl]="changeAssignedMemberGroup.get('employeeId')"
+      [apiEndpoint]="'project-management/team-member/search-team-members/' + data.taskData.projectName.id"
+      filterOn="employeeName"
+      label="team-member"
+      placeholder="choose-member-assign">
+    </app-searchable-dropdown>
+  </div>
+</ng-template>
+<ng-template #footerTemplate>
+  <button mat-stroked-button color="accent" class="bg-white" (click)="cancel()">
+    {{ 'buttons.cancel' | translate }}
+  </button>
+  <button
+    mat-stroked-button
+    color="primary"
+    class="bg-white"
+    (click)="save()"
+    [disabled]="changeAssignedMemberGroup.invalid">
+    {{ 'buttons.save' | translate }}
+  </button>
+</ng-template>

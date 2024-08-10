@@ -1,0 +1,33 @@
+<mat-button-toggle-group name="fontStyle" [(ngModel)]="currentTab">
+  <mat-button-toggle
+    value="entries"
+    (click)="
+      dashboardService.memberId
+        ? navigate('/dashboard/' + dashboardService.memberId + '/entries')
+        : navigate('/dashboard/entries')
+    ">
+    {{ accessTranslation + '.entries' | translate }}
+    <span class="count" *ngIf="dashboardService.countEntries"> ({{ dashboardService.countEntries }})</span>
+  </mat-button-toggle>
+  <mat-button-toggle
+    value="tasks"
+    (click)="
+      dashboardService.memberId
+        ? navigate('/dashboard/' + dashboardService.memberId + '/tasks')
+        : navigate('/dashboard/tasks')
+    ">
+    {{ accessTranslation + '.tasks' | translate }}
+    <span class="count" *ngIf="dashboardService.countTasks"> ({{ dashboardService.countTasks }})</span>
+  </mat-button-toggle>
+  <mat-button-toggle
+    value="performance"
+    (click)="
+      dashboardService.memberId
+        ? navigate('/dashboard/' + dashboardService.memberId + '/performance')
+        : navigate('/dashboard/performance')
+    ">
+    {{ accessTranslation + '.performance' | translate }}
+  </mat-button-toggle>
+</mat-button-toggle-group>
+
+<router-outlet></router-outlet>

@@ -5,13 +5,11 @@ import { availableRoutes } from 'src/app/core/constants/routes';
 import { TranslateService } from '@ngx-translate/core';
 import { WindowService } from 'src/app/shared/services/window.service';
 import { M23ListsService } from 'src/app/modules/project-management/services/m23-lists.service';
+
 export interface ICustomHeaderParams {
   menuIcon: string;
 }
 
-/**
- * Component for displaying the header actions (exportExcelList) for Company projects list
- */
 @Component({
   selector: 'em-pro-action-list',
   template: `
@@ -19,21 +17,20 @@ export interface ICustomHeaderParams {
       <button mat-icon-button [matMenuTriggerFor]="menu">
         <mat-icon svgIcon="more_icon"></mat-icon>
       </button>
-      <mat-menu #menu="matMenu" class="menu menu-m23">
+      <mat-menu #menu="matMenu" class="menu">
         <button mat-menu-item (click)="exportExcelList()">
           <mat-icon svgIcon="export_excel"></mat-icon>
-          <span>{{ accessTranslation + '.export-company-projects-list' | translate }}</span>
+          <span>{{ accessTranslation + '.export-projects-list' | translate }}</span>
         </button>
+        <!-- <button mat-menu-item (click)="printList()">
+          <mat-icon svgIcon="print"></mat-icon>
+          <span>{{ accessTranslation + '.print' | translate }}</span>
+        </button> -->
       </mat-menu>
     </div>
   `,
   styles: [
     `
-      ::ng-deep {
-        .mat-menu-panel.menu-m23 {
-          min-width: fit-content !important;
-        }
-      }
       .sort-icon {
         height: 10px !important;
         line-height: 10px !important;
@@ -49,14 +46,11 @@ export interface ICustomHeaderParams {
     `,
   ],
 })
-export class projectsListHeaderCell implements IHeaderAngularComp {
+export class ProjectsListHeaderCell implements IHeaderAngularComp {
   public accessTranslation = availableRoutes.projectManagement + '.' + availableRoutes.projectsList;
   public params!: IHeaderParams & ICustomHeaderParams;
 
-  constructor(
-    private translate: TranslateService,
-    public listsService: M23ListsService
-  ) {}
+  constructor(private translate: TranslateService, public listsService: M23ListsService) {}
 
   agInit(params: IHeaderParams & ICustomHeaderParams): void {
     this.params = params;
@@ -66,13 +60,13 @@ export class projectsListHeaderCell implements IHeaderAngularComp {
     return false;
   }
 
-  /** Export Excel List of Company Projects List */
   exportExcelList() {
-    this.listsService.exportCompanyProjectsList().subscribe({
+    this.listsService.exportProjectsList().subscribe({
       next: res => {
         const fileName: string = this.translate.instant(this.accessTranslation + '.title');
         WindowService.exportExcelFile(res, fileName);
       },
     });
   }
+
 }

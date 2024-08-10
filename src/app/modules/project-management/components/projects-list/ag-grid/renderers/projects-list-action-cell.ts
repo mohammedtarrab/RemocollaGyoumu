@@ -6,69 +6,118 @@ import { DeleteDialogComponent } from '../../../../../../shared/components/delet
 import { M23ListsService } from 'src/app/modules/project-management/services/m23-lists.service';
 import { availableRoutes } from 'src/app/core/constants/routes';
 import { projectStatuses } from 'src/app/modules/project-management/shared/constants/project-statuses';
-import { CharterService } from 'src/app/modules/project-management/services/charter.service';
-/**
- * A component contains action (delete) for `Company projects List` row
- */
+
 @Component({
   template: `
-    <button mat-stroked-button color="red" (click)="deleteProject()">
-      <mat-icon svgIcon="delete_bin"></mat-icon>
-    </button>
+    <div class="action-buttons">
+      <button
+        mat-icon-button
+        [matMenuTriggerFor]="menu"
+        *ngIf="cell?.data?.canDeleteProject || cell?.data?.canChangeProjectStatus">
+        <mat-icon class="more-menu-custom">more_vert</mat-icon>
+      </button>
+
+      <mat-menu #menu="matMenu">
+        <button mat-menu-item [matMenuTriggerFor]="status" *ngIf="cell?.data?.canChangeProjectStatus">
+          <span>{{ accessTranslation + '.change-status' | translate }}</span>
+        </button>
+        <button mat-menu-item (click)="deleteProject()" *ngIf="cell?.data?.canDeleteProject" class="delete-action-btn">
+          <mat-icon svgIcon="delete_bin"></mat-icon>
+          <span style="color:var(--statusRed)">{{ 'buttons.delete' | translate }}</span>
+        </button>
+      </mat-menu>
+    </div>
+    <mat-menu #status="matMenu">
+      <ng-container *ngFor="let status of projectStatuses; let i = index">
+        <button
+          class="project-status"
+          mat-menu-item
+          (click)="changeProjectStatus(status)"
+          class="{{ status.id == cell.data['status'] ? 'selected' : '' }}">
+          <mat-icon
+            [svgIcon]="status.icon"
+            [style]="
+              status.id == cell.data['status']
+                ? 'color: var(--primaryColor) !important; scale: 1.5'
+                : 'color: var(--accentColor) !important;scale: 1.5'
+            "
+            color="accent"></mat-icon>
+
+          {{ accessTranslation + '.' + status.name | translate }}
+        </button>
+      </ng-container>
+    </mat-menu>
   `,
+  styles: [
+    `
+      .action-buttons {
+        display: flex;
+      }
+      .selected {
+        background-color: rgba(0, 0, 0, 0.12) !important;
+        color: var(--primaryColor) !important;
+      }
+      .delete-action-btn {
+        &:hover {
+          background-color: #fde9e9 !important;
+        }
+      }
+      .project-status {
+        display: flex;
+        align-items: center;
+      }
+    `,
+  ],
 })
-export class projectsListActionCell implements ICellRendererAngularComp {
+export class ProjectsListActionCell implements ICellRendererAngularComp {
   public cell: ICellRendererParams;
   accessTranslation = availableRoutes.projectManagement + '.' + availableRoutes.projectsList;
   transId: number;
   projectStatuses = projectStatuses;
-
   constructor(
     private dialog: DialogService,
-    public listsService: M23ListsService,
-    public charterService: CharterService
+    public listsService: M23ListsService
   ) {}
 
   agInit(params: ICellRendererParams): void {
     this.cell = params;
+    console.log(this.cell);
+    console.log(this.cell?.data.canDeleteProject);
+    console.log(this.cell?.data?.canChangeProjectStatus);
   }
 
   refresh(params: ICellRendererParams): boolean {
     return false;
   }
-  /**
-   * A confirmation dialog for delete a Company project
-   */
+
   deleteProject() {
     this.dialog
       .openDialog(DeleteDialogComponent, {
         width: '40%',
-        height: '30%',
+        height: '220px',
         data: { title: 'project', nameToDelete: this.cell.data.name, msg: 'delete-msg' },
       })
       .subscribe((result: string) => {
         if (result === 'delete') {
-          this.listsService.deleteCompanyProject(this.cell.data.id).subscribe({
+          this.listsService.deleteProject(this.cell.data.id).subscribe({
             next: () => {
               this.cell.api.applyTransaction({ remove: [this.cell.data] });
-              this.cell.api.refreshCells({ force: true });
             },
           });
         }
       });
   }
 
-  /** Change current status of Company project */
-  changeProjectStatus(selectedStatus: string) {
+  changeProjectStatus(selectedStatus) {
     const index = this.projectStatuses.findIndex(status => {
-      return status === selectedStatus;
+      return status.id === selectedStatus.id;
     });
     if (index !== -1)
       this.listsService.changeProjectStatus(index + 1, this.cell.data.id).subscribe(res => {
-        /** Canceled Project */
-        if (res.data.status === 3) this.cell.api.applyTransaction({ remove: [res.data] });
-        /** Completed Project */ else if (res.data.status === 4) this.cell.api.applyTransaction({ remove: [res.data] });
-        else this.cell.api.applyTransaction({ update: [res.data] });
+        let data = { ...this.cell.data, status: res.data.status };
+        if (res.data.status === 3 || res.data.status === 4) this.cell.api.applyTransaction({ remove: [data] });
+        else this.cell.api.applyTransaction({ update: [data] });
+        this.cell.api.refreshCells({ force: true });
       });
   }
 }

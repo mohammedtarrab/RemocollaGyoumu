@@ -1,0 +1,96 @@
+<div class="task-header" [style.--project-color]="taskData?.projectName.color">
+  <div class="headline">
+    <h3 class="title br" *ngIf="!userShow">{{ taskData?.projectName.name }}</h3>
+    <div *ngIf="userShow" class="user-wrapper">
+      <img [src]="taskData?.employee?.image" width="40px" height="40px" />
+      <h3 class="title br">
+        {{ taskData?.employee | nameJapan }}
+      </h3>
+    </div>
+    <button
+      mat-icon-button
+      [matMenuTriggerFor]="menu"
+      class="more-actions"
+      (click)="showMoreActions($event)"
+      *ngIf="
+        (taskData?.canChangeStatus ||
+          taskData?.canEvaluate ||
+          taskData?.canEditTask ||
+          taskData?.canDeleteTask ||
+          taskData?.canChangeAssignedEmployee) &&
+        !isClosedProject
+      ">
+      <mat-icon>more_vert</mat-icon>
+    </button>
+    <mat-menu #menu="matMenu" class="more-menu-tasks">
+      <button mat-menu-item [matMenuTriggerFor]="changeStatus">
+        {{ accessTranslation + '.change-status' | translate }}
+      </button>
+      <button mat-menu-item (click)="evaluateTask()" *ngIf="taskData?.canEvaluate">
+        {{ accessTranslation + '.evaluate' | translate }}
+      </button>
+      <button mat-menu-item (click)="changeAssignedMember()" *ngIf="taskData?.canChangeAssignedEmployee">
+        {{ accessTranslation + '.change-assigned-member' | translate }}
+      </button>
+      <button mat-menu-item class="delete-entry-btn" (click)="deleteTask()" *ngIf="taskData?.canDeleteTask">
+        <span>{{ accessTranslation + '.delete' | translate }}</span>
+      </button>
+    </mat-menu>
+    <mat-menu #changeStatus="matMenu">
+      <ng-container *ngFor="let status of taskStatuses; let i = index">
+        <button
+          [disabled]="i === 0"
+          mat-menu-item
+          (click)="changeTaskStatus(status)"
+          [style.background]="taskData.status === i + 1 ? '#dbf0e1' : ''"
+          *ngIf="!taskData?.taskStatus[i]?.disable">
+          <mat-icon [svgIcon]="status.icon" [ngClass]="{ 'custom-disabled-button': i === 0 }"></mat-icon>
+          {{ accessTranslation + '.' + status.name | translate }}
+        </button>
+      </ng-container>
+    </mat-menu>
+  </div>
+  <div class="date">
+    <mat-icon svgIcon="pm_calendar_icon"></mat-icon>
+    <h5>
+      {{
+        (taskData?.start | dateTranslate: translate.currentLang) +
+          ' ~ ' +
+          (taskData?.end | dateTranslate: translate.currentLang)
+      }}
+    </h5>
+  </div>
+</div>
+
+<div class="task-body" [style.--project-color]="taskData?.projectName?.color">
+  <div class="task-wrapper">
+    <div class="task">
+      <h3 class="task-name">{{ taskData.name }}</h3>
+      <button type="button" (click)="openTaskDetailsFn(taskData)" class="eye-btn" *ngIf="taskData?.canViewTask">
+        <mat-icon svgIcon="feather_eye_icon" style="scale: 1"></mat-icon>
+      </button>
+    </div>
+    <div class="progress">
+      <h4 class="prop">
+        <mat-icon [svgIcon]="taskStatuses[taskData?.status - 1]?.icon"></mat-icon>
+        {{ accessTranslation + '.' + taskStatuses[taskData?.status - 1]?.name | translate }}
+      </h4>
+      <div class="hours">
+        <span [class]="taskData.totalTimeEntries > taskData.estimatedHours ? 'passed-estimated-hours' : ''">
+          {{ taskData.totalTimeEntries + '/' + taskData.estimatedHours }}
+        </span>
+        <span> {{ accessTranslation + '.hours' | translate }}</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <div class="task-progress">
+      <mat-progress-spinner class="progress" [diameter]="38" [mode]="'determinate'" [value]="taskData?.progress">
+      </mat-progress-spinner>
+      <span class="progress-value">{{ taskData?.progress }}%</span>
+    </div>
+    <span class="task-priorities" [style.--color]="taskPriorities[taskData?.priority - 1].color">
+      {{ accessTranslation + '.' + taskPriorities[taskData?.priority - 1].trName | translate }}
+    </span>
+  </div>
+</div>
