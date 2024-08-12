@@ -71,8 +71,8 @@ export class SearchableDropdownComponent implements OnInit {
       )
       .subscribe({
         next: list => {
-          this.filteredList = this.getArrFromResponse(list) || [];
-          this.res = this.getArrFromResponse(list);
+          this.filteredList = list.data || [];
+          this.res = list.data;
           this.isLoading = false;
           this.fControl.markAsTouched();
           if (this.filteredList.length == 0) {
@@ -110,6 +110,7 @@ export class SearchableDropdownComponent implements OnInit {
   optionSelected(data) {
     const item = this.filteredList.find(el => el.id == data.value);
     this.currentValue = item;
+    this.showProperties = [item.nameFamilyKanji, item.nameKanji];
   }
   // ngOnChanges(changes: SimpleChanges) {
   //    if (changes['required']?.currentValue === true) {
@@ -139,7 +140,7 @@ export class SearchableDropdownComponent implements OnInit {
       //   }
       //   qs.push(`filter[${this.filterOn}]`, `${filterValue}`);
       // }
-      qs.push('page', this.page);
+      // qs.push('page', this.page);
       if (this.allUsers) qs.push(`all`, true);
     });
     this.isLoading = true;
@@ -150,8 +151,8 @@ export class SearchableDropdownComponent implements OnInit {
       .pipe(takeUntil(this.input$))
       .subscribe({
         next: res => {
-          this.filteredList = this.getArrFromResponse(res);
-          this.res = this.getArrFromResponse(res);
+          this.filteredList = res.data;
+          this.res = res.data;
           this.isLoading = false;
         },
         error: error => {
@@ -183,8 +184,8 @@ export class SearchableDropdownComponent implements OnInit {
         })
         .subscribe({
           next: res => {
-            this.filteredList = [...this.filteredList, ...this.getArrFromResponse(res)];
-            this.res = this.getArrFromResponse(res);
+            this.filteredList = [...this.filteredList, ...res.data];
+            this.res = res.data;
             this.isScrolling = false;
           },
           error: error => {
@@ -202,21 +203,22 @@ export class SearchableDropdownComponent implements OnInit {
     this.inputValue = event.target.value;
     // if (!this.skipReset) this.fControl.reset('', { emitEvent: false });
   }
-  getArrFromResponse(res) {
-    if (res?.data) {
-      for (let key in res?.data) {
-        if (res?.data[key] instanceof Array) {
-          return res?.data[key];
-        }
-      }
-    } else {
-      for (let key in res) {
-        if (res[key] instanceof Array) {
-          return res[key];
-        }
-      }
-    }
-  }
+  // getArrFromResponse(res) {
+  //   if (res?.data) {
+  //     for (let key in res?.data) {
+  //       if (res?.data[key] instanceof Array) {
+  //         return res?.data[key];
+  //       }
+  //     }
+  //   } else {
+  //     for (let key in res) {
+  //       if (res[key] instanceof Array) {
+  //         return res[key];
+  //       }
+  //     }
+  //   }
+  // }
+
   /**
    * this method is responsible for getting the control
    */

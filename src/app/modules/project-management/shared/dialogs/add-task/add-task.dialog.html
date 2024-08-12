@@ -29,8 +29,8 @@
         [skipReset]="true"
         [allUsers]="true"
         [fControl]="getFormControl('employeeId')"
-        [apiEndpoint]="'project-management/team-member/search-team-members/' + data.projectId"
-        filterOn="employeeName"
+        [apiEndpoint]="'project-management/project/team-members/' + data.projectId"
+        filterOn="employee_name"
         label="assigned-team-member"
         placeholder="search-for-an-employee">
       </app-searchable-dropdown>
