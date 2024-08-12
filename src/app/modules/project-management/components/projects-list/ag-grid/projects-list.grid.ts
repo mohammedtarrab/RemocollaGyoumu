@@ -37,7 +37,7 @@ export class ProjectsListGrid extends AgGridComponent implements OnInit {
     },
     {
       headerName: 'completed-tasks',
-      field: 'completedTasks',
+      field: 'taskStatuses.completedTasks',
     },
     {
       headerName: 'start-date',

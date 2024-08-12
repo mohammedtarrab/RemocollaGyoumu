@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { AfterViewInit, Component, OnInit, ViewChild } from '@angular/core';
 import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { availableRoutes } from 'src/app/core/constants/routes';
 import { M23ListsService } from '../../../services/m23-lists.service';
@@ -7,6 +7,7 @@ import { projectColors } from '../../../shared/constants/project-colors';
 import { WhiteSpaceValidator } from 'src/app/shared/validators/whiteSpace.validator';
 import { DatePipe, Location } from '@angular/common';
 import { FieldLengthValidator } from 'src/app/shared/validators/must-length-fit.validator';
+import { MultiSelectSearchListComponent } from 'src/app/shared/components/multi-select-search-list/multi-select-search-list.component';
 
 @Component({
   selector: 'app-add-project',
@@ -14,7 +15,9 @@ import { FieldLengthValidator } from 'src/app/shared/validators/must-length-fit.
   styleUrls: ['./add-project.component.scss'],
   providers: [DatePipe],
 })
-export class AddProjectComponent implements OnInit {
+export class AddProjectComponent implements AfterViewInit, OnInit {
+  @ViewChild('multiSelect') multiSelectComponent: MultiSelectSearchListComponent;
+
   accessTranslation = availableRoutes.projectManagement + '.' + availableRoutes.projectsList;
   addProjectFormGroup: UntypedFormGroup;
   members = [];
@@ -27,12 +30,16 @@ export class AddProjectComponent implements OnInit {
     private route: Router,
     private datePipe: DatePipe,
     public location: Location
-  ) {
+  ) {}
+
+  ngOnInit(): void {
+    this.selectedList = [];
     this.initFormGroup();
   }
-
-  ngOnInit(): void {}
-
+  ngAfterViewInit(): void {
+    // Ensure the view and child component are initialized
+    this.multiSelectComponent.selectedList.emit([]);
+  }
   private initFormGroup() {
     this.addProjectFormGroup = this.fb.group({
       name: [
@@ -79,15 +86,23 @@ export class AddProjectComponent implements OnInit {
     });
   }
 
-  onSelectedListChange(selectedList) {
-    const projectManager = this.addProjectFormGroup.get('projectManager');
-    let managerIsSelected = false;
+  onSelectedListChange(selectedList): void {
+    if (!selectedList) return;
+    console.log('selectedList =  ', selectedList);
     this.selectedList = selectedList;
-    let employeeIds = selectedList.map(employee => {
-      if (projectManager.value === employee.id) managerIsSelected = true;
-      return employee.id;
-    });
-    if (!managerIsSelected) projectManager.setValue(null);
-    this.addProjectFormGroup.get('employeeIds').setValue(employeeIds);
+    const projectManagerControl = this.addProjectFormGroup.get('projectManager');
+    const employeeIds = selectedList.map(employee => employee.id);
+    const isManagerSelected = employeeIds.includes(projectManagerControl?.value);
+
+    // Reset project manager if they are no longer in the selected list
+    if (!isManagerSelected) {
+      projectManagerControl?.reset();
+    }
+
+    // Update the employeeIds control with the new list
+    this.addProjectFormGroup.patchValue({ employeeIds });
+
+    // console.log('Updated employee IDs:', employeeIds);
+    console.log('Updated selectedList:', this.selectedList);
   }
 }

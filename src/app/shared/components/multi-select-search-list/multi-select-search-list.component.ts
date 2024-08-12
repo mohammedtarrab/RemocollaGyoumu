@@ -147,8 +147,12 @@ export class MultiSelectSearchListComponent implements OnInit {
     this.m23MembersForm.statusChanges.subscribe((status: string) => {
       this.formValid.emit(status === 'VALID' ? true : false);
     });
+    this.selectedList.emit([])
+    this.mapIds.clear()
   }
-
+  // resetSelectedList(): void {
+  //   this.selectedList.emit([]);
+  // }
   /**
    * Initializes the list by fetching data from the API and filling the data list.
    */
