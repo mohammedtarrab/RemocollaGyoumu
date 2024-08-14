@@ -132,7 +132,7 @@ export class DashboardService {
         } else if (data[key] instanceof Date) {
           qs.push(`filter[${key}]`, `${moment(data[key]).format('YYYY-MM-DD')}`);
         } else {
-          qs.push(`filter[${key}]`, `${data[key]}`);
+          qs.push(`filter[title]`, `${data[key]}`);
         }
       }
     }
