@@ -149,5 +149,12 @@ export const icons = [
   { name: 'not_completed_yet_icon', url: '../../assets/icons/not_completed_yet_icon.svg' },
   { name: 'true', url: '../../assets/icons/true.svg' },
   { name: 'false', url: '../../assets/icons/false.svg' },
+  { name: 'feather_eye_icon', url: '../../assets/icons/feather_eye_icon.svg' },
+  { name: 'shield', url: '../../assets/icons/shield.svg' },
+  { name: 'project_not_started_yet_status_icon', url: '../../assets/icons/project-not-started-yet-status.svg' },
+  { name: 'project_started_status_icon', url: '../../assets/icons/project-started-status.svg' },
+  { name: 'project_canceled_status_icon', url: '../../assets/icons/project-canceled-status.svg' },
+  { name: 'project_completed_status_icon', url: '../../assets/icons/project-completed-status.svg' },
+
   // End Project Management M23 Icon
 ];
