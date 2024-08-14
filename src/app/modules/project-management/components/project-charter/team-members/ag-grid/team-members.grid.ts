@@ -24,7 +24,7 @@ export class TeamMembersGrid extends AgGridComponent implements OnInit {
     { cellRenderer: UserNameCell, field: 'teamMember', headerName: 'team-member', flex: 1 },
     {
       headerName: 'spent-hours',
-      field: 'hours',
+      field: 'spentHours',
       flex: 1,
     },
     {

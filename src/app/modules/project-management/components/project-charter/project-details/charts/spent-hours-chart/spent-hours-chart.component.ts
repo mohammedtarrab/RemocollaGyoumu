@@ -66,7 +66,7 @@ export class SpentHoursChartComponent implements M23Chart {
         plugins: {
           title: {
             display: true,
-            text: this.translate.instant(this.accessTranslation + '.project-spent-hours'),
+            text: this.translate.instant(this.accessTranslation + '.spent-hours'),
           },
         },
         scales: {
