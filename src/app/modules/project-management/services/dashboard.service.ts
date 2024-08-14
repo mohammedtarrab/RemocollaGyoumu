@@ -99,9 +99,25 @@ export class DashboardService {
 
   updateTask(id: number, data) {
     const url = this.apiEndpointsService.createUrlWithPathVariables('project-management', ['task', id]);
+    if (data.datePickerRange.start) {
+      data.datePickerRange.start = this.adjustForTimezone(data.datePickerRange.start);
+  }
+  if (data.datePickerRange.end) {
+      data.datePickerRange.end = this.adjustForTimezone(data.datePickerRange.end);
+  }
     return this.apiHttpService.put(url, data);
   }
+  adjustForTimezone(date: Date): string {
+    const tzOffsetInMilliseconds = date.getTimezoneOffset() * 60000;
+    const localISOTime = new Date(date.getTime() - tzOffsetInMilliseconds).toISOString();
+    return localISOTime;
+}
 
+// adjustForTimezone(date: Date): string {
+//   const offset = date.getTimezoneOffset();
+//   const adjustedDate = new Date(date.getTime() - offset * 60 * 1000);
+//   return adjustedDate.toISOString().split('T')[0];
+// }
   getMemberTasks(projectId: number) {
     const url = this.apiEndpointsService.createUrlWithPathVariables('project-management', [
       'project',
