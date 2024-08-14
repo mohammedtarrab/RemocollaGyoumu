@@ -64,7 +64,7 @@ export class DashboardEntryDialog implements OnInit {
 
   private initFormGroup() {
     this.dashboardEntryFormGroup = this.fb.group({
-      name: ['', [Validators.required]],
+      title: ['', [Validators.required]],
       type: ['', [Validators.required]],
       taskId: ['', [Validators.required]],
       projectId: ['', [Validators.required]],
@@ -78,7 +78,7 @@ export class DashboardEntryDialog implements OnInit {
     });
   }
 
-  getFormControl(name: string): UntypedFormControl {
-    return this.dashboardEntryFormGroup.get(name) as UntypedFormControl;
+  getFormControl(title: string): UntypedFormControl {
+    return this.dashboardEntryFormGroup.get(title) as UntypedFormControl;
   }
 }

@@ -20,8 +20,8 @@
       (ngSubmit)="form.valid ? dialogRef.close(form.value):''">
       <mat-form-field appearance="outline" class="w-100 mb-2">
         <mat-label>{{ accessTranslation + '.entry-name' | translate }}</mat-label>
-        <input autocomplete="off" matInput type="text" formControlName="name" />
-        <mat-error><app-error-viewer [control]="getFormControl('name')"></app-error-viewer></mat-error>
+        <input autocomplete="off" matInput type="text" formControlName="title" />
+        <mat-error><app-error-viewer [control]="getFormControl('title')"></app-error-viewer></mat-error>
       </mat-form-field>
 
       <!-- !Don't Forget From & To Fields -->
@@ -82,7 +82,7 @@
       <tbody>
         <tr class="mb-2">
           <td>{{accessTranslation + '.entry-name'|translate}}:</td>
-          <td>{{entryData.name}}</td>
+          <td>{{entryData.title}}</td>
         </tr>
         <tr class="mb-2">
           <td>{{accessTranslation + '.date'|translate}}:</td>
