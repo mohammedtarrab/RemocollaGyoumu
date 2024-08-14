@@ -41,7 +41,9 @@
           <span>{{ teamMembersControls[i]?.value?.employee | nameJapan }} </span>
         </div>
       </mat-checkbox>
-      <div class="d-flex gap-1" *ngIf="fromM23 && teamMembersControls[i]?.value.selected">
+
+
+      <!-- <div class="d-flex gap-1" *ngIf="fromM23 && teamMembersControls[i]?.value.selected">
         <mat-checkbox (change)="onChangeMemberDetail()" formControlName="tecris" class="tecris" color="primary">{{
           accessTranslation + '.tecris' | translate
         }}</mat-checkbox>
@@ -64,7 +66,8 @@
             <app-error-viewer [control]="teamMembersControls[i].get('responsibilities')"> </app-error-viewer>
           </mat-error>
         </mat-form-field>
-      </div>
+      </div> -->
+
     </div>
   </ng-container>
   <div class="spinner-loader" *ngIf="isLoading">
