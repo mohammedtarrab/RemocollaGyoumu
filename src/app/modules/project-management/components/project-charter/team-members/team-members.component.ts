@@ -14,6 +14,7 @@ export class TeamMembersComponent extends TeamMembersGrid implements OnInit {
   canAddTeamMember = false;
   canDeleteTeamMember = false;
   canChangeTeamMemberStatus = false;
+  projectManger: any;
   rowData = [];
   isClosedProject: boolean = false;
 
@@ -29,6 +30,7 @@ export class TeamMembersComponent extends TeamMembersGrid implements OnInit {
   initAgGrid() {
     this.charterService.getProjectTeamMembers(this.id, false).subscribe(res => {
       this.rowData = res.data.teamMembers;
+      this.projectManger = res.data.projectManager;
       this.isClosedProject = [3, 4].includes(res.data.status);
       this.charterService.isClosedProject = this.isClosedProject;
       this.canAddTeamMember = res.canAddTeamMember;
@@ -43,10 +45,10 @@ export class TeamMembersComponent extends TeamMembersGrid implements OnInit {
     this.initAgGrid();
   }
 
-  updateFilter(e) {
-    this.catchFilterData(e?.formValue);
-    this.initAgGrid();
-  }
+  // updateFilter(e) {
+  //   this.catchFilterData(e?.formValue);
+  //   this.initAgGrid();
+  // }
 
   addTeamMember() {
     this.dialog
@@ -62,9 +64,12 @@ export class TeamMembersComponent extends TeamMembersGrid implements OnInit {
         if (data) {
           this.gridOptions.api.setRowData(data);
           // this.charterService.addProjectTeamMembers(this.id, { employeeIds: data }).subscribe(res => {
-
           // });
         }
       });
+  }
+  updateFilter(e) {
+    this.catchFilterData(e?.formValue);
+    this.initAgGrid();
   }
 }
