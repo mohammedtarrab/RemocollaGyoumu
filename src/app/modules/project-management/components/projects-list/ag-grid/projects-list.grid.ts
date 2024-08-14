@@ -33,7 +33,7 @@ export class ProjectsListGrid extends AgGridComponent implements OnInit {
     },
     {
       headerName: 'hours-spent',
-      field: 'hours',
+      field: 'hoursSpent',
     },
     {
       headerName: 'completed-tasks',
