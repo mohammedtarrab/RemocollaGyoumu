@@ -172,7 +172,8 @@
     "choose-license-class": "Choose License Class",
     "project-manger": "Project Manger",
     "set-company-birthday-date": "Enter Company Birthday",
-    "change-tecris-status": "Change TECRIS Status"
+    "change-tecris-status": "Change TECRIS Status",
+    "task-completed": "Task completed"
   },
   "close": "Close",
   "cancel": "Cancel",
@@ -248,7 +249,14 @@
     "contract-details": "Contract Details",
     "agent": "Agent",
     "payment": "Payment",
-    "calendar": "Calendar"
+    "calendar": "Calendar",
+    "entry": "Entry",
+    "task": "Task",
+    "event": "Event",
+    "file": "File",
+    "evaluate-task": "Evaluate Task",
+    "quality": "Quality",
+    "productivity": "Productivity"
   },
   "dynamic-module-builder": {
     "title": "Dynamic Module Builder",
@@ -1432,7 +1440,7 @@
       "category": "Category",
       "name": "Name",
       "color": "Color",
-      "add-new-category": "Add A New Category",
+      "add-new-category": "Add New Category",
       "export-categories-list": "Export Account Categories List",
       "print": "Print The List"
     },
@@ -1495,6 +1503,12 @@
     "title": "Project Management",
     "projects-dashboard": {
       "title": "Projects Dashboard",
+      "name": "Name",
+      "total": "Total",
+      "task-priority": "Task Priority",
+      "task-status": "Task Status",
+      "duration": "Duration",
+      "link": "Link",
       "my-entries": "My Entries",
       "my-tasks": "My Tasks",
       "tasks": "Tasks",
@@ -1526,8 +1540,8 @@
       "completed": "Completed",
       "accepted": "Accepted",
       "canceled": "Canceled",
-      "no-entries-to-show": "There is no Entries to show!",
-      "no-tasks-to-show": "There is no Tasks to show!",
+      "no-entries-to-show": "There are no Entries to show!",
+      "no-tasks-to-show": "There are no Tasks to show!",
       "hours-added": "Hours Added",
       "edit": "Edit",
       "delete": "Delete",
@@ -1535,8 +1549,6 @@
       "normal": "Normal",
       "low": "Low",
       "change-status": "Change Status",
-      "entry-link": "Entry Link",
-
       "type-an-entry-name": "Type an Entry name...",
       "type-a-task-name": "Type a Task name...",
       "entry-details": "Entry Details",
@@ -1546,14 +1558,22 @@
       "task": "Task",
       "project": "Project",
       "date": "Date",
-      "progress": "Progress",
+      "task-progress": "Task Progress",
       "hours": "Hours",
       "no-links-to-show": "No links to show",
       "estimated-hours": "Estimated Hours",
       "start-end-date": "Start-End date",
       "from": "From",
       "to": "To",
-      "evaluate": "Evaluate Task"
+      "evaluate": "Evaluate Task",
+      "entry-link": "Entry Link",
+      "priority": "Priority",
+      "change-assigned-member": "Change Assigned Member",
+      "choose-member-assign": "Choose a Member to Assign",
+      "assigned-member": "Assigned Member",
+      "not-rated-yet": "Not rated yet",
+      "team-member": "Team Member",
+      "entries-list": "Entries List"
     },
     "projects-list": {
       "id": "ID",
@@ -1608,7 +1628,8 @@
       "phone-number": "Phone Number",
       "email": "Email",
       "comments": "Comments",
-      "export-projects-list": "Export Projects List"
+      "export-projects-list": "Export Projects List",
+      "hr": "h"
     },
     "closed-projects-list": {
       "id": "ID",
@@ -1632,6 +1653,7 @@
       "date": "Date",
       "date-range": "Date Range",
       "export-company-closed-project-list": "Export Closed Company Projects List",
+      "export-closed-project-list": "Export Closed Projects List",
       "export-customer-closed-project-list": "Export Closed Customer Projects List",
       "sale-name": "Sale Name",
       "active": "Active",
@@ -1651,6 +1673,8 @@
     },
     "project-charter": {
       "spent-hours": "Spent Hours",
+      "hr": "h",
+      "task-statuses": "Task Statuses",
       "no-delete": "Unable to delete. This Team Member have added entries",
       "title": "Project Charter",
       "charter": "Project Charter",
@@ -1666,7 +1690,7 @@
       "categories-filter": "Categories Filter",
       "hours": "Hours",
       "team-member": "Team Member",
-      "add-new-category": "Add A New Category",
+      "add-new-category": "Add New Category",
       "category-name": "Category Name",
       "add-new-task": "Add New Task",
       "task-name": "Task Name",
@@ -1751,7 +1775,10 @@
       "sure-change-tecris": "Are you sure you want to change TECRIS for this team member?",
       "export-list": "export project",
       "active": "Active",
-      "inactive": "InActive"
+      "inactive": "InActive",
+      "no-categories-msg": "There are no categories to show!",
+      "edit-new-category": "Edit Category",
+      "select-project-manager": "Select Project Manager"
 
     }
   },

@@ -172,7 +172,8 @@
     "choose-license-class": "免許種類を選択してください",
     "project-manger": "プロジェクト管理者",
     "set-company-birthday-date": "会社年月日を入力してください",
-    "change-tecris-status": "テクリスのステータスを変更"
+    "change-tecris-status": "テクリスのステータスを変更",
+    "task-completed": "完了されました"
   },
   "yes": "有",
   "no": "無",
@@ -271,7 +272,14 @@
     "download": "ダウンロード",
     "apply": "適用",
     "folder": "フォルダー",
-    "night-shift": "夜間勤務手当"
+    "night-shift": "夜間勤務手当",
+    "event": "予定",
+    "file": "ファイル",
+    "task": "タスク",
+    "evaluate-task": "タスク評価",
+    "quality": "クオリティ",
+    "productivity": "生産性"
+
   },
   "dynamic-module-builder": {
     "title": "Dynamic Module Builder",
@@ -1543,7 +1551,7 @@
       "completed-tasks": "完了済みタスク",
       "quality": "クオリティ",
       "average-working-hours": "平均勤務時間",
-      "in-progress-tasks": "作業中タスク",
+      "in-progress-tasks": "実行中タスク",
       "productivity": "生産性",
       "scheduled-working-hours": "予定勤務時間",
       "task-name": "タスク名",
@@ -1559,7 +1567,7 @@
       "filter-tasks": "タスクフィルター",
       "filter-entries": "エントリーフィルター",
       "initiated": "未着手",
-      "in-progress": "作業中",
+      "in-progress": "実行中",
       "pending": "ペンディング",
       "completed": "完了済",
       "accepted": "承認済",
@@ -1588,7 +1596,20 @@
       "estimated-hours": "予定時間",
       "start-end-date": "期間",
       "evaluate": "タスク評価",
-      "entry-link": "エントリーリンク"
+      "priority": "優先度",
+      "entry-link": "エントリーリンク",
+      "not-rated-yet": "評価されていません",
+      "task-progress": "タスク進行",
+      "duration": "エントリー時間",
+      "name": "エントリー名",
+      "link": "リンク",
+      "total": "時間合計",
+      "change-assigned-member": "割当チームメンバー変更",
+      "choose-member-assign": "チームメンバーを選択",
+      "task-priority": "優先度",
+      "task-status": "タスクステータス",
+      "team-member": "チームメンバー",
+      "entries-list": "エントリー覧"
     },
     "projects-list": {
       "id": "ID",
@@ -1643,7 +1664,8 @@
       "email": "メールパスワード",
       "comments": "コメント",
       "search-for-employee": "従業員を検索",
-      "export-projects-list": "一覧をエクスポートする"
+      "export-projects-list": "一覧をエクスポートする",
+      "hr": "時間"
     },
     "closed-projects-list": {
       "id": "ID",
@@ -1671,6 +1693,7 @@
       "inactive": "停止中",
       "not-created": "未作成",
       "export-company-closed-project-list": "一覧をエクスポートする",
+      "export-closed-project-list": "一覧をエクスポートする",
       "export-customer-closed-project-list": "一覧をエクスポートする",
       "number": "No."
     },
@@ -1686,6 +1709,8 @@
     },
     "project-charter": {
       "hours-spent": "勤務時間",
+      "hr": "時間",
+      "task-status": "タスクステータス",
       "no-delete": "削除できません。このチーム メンバーはエントリを追加しました",
       "title": "プロジェクト憲章",
       "charter": "プロジェクト憲章",
@@ -1783,7 +1808,11 @@
       "total-hours": "時間合計",
       "change-tecris-status": "テクリスのステータスを変更",
       "sure-change-tecris": "チームメンバーのテクリスのステータスを変更しますか?",
-      "export-list": "一覧をエクスポートする"
+      "export-list": "一覧をエクスポートする",
+      "no-categories-msg": "カテゴリ無し",
+      "edit-new-category": "カテゴリを編集する",
+      "select-project-manager": "プロジェクト管理者を選択"
+
     }
   },
   "vehicles-management": {
