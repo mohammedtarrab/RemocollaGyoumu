@@ -161,7 +161,7 @@ export const permissions = {
   m23_view_list_project_performance: 'm23_view_list_project_performance',
   m23_view_team_member_performance: 'm23_view_team_member_performance',
   m23_evaluated_task: 'm23_evaluated_task',
-  m23_view_closed_project: 'm23_view_closed_project',
+  m23_view_closed_project: 'm23_view_closed_project_list',
 
   // M31 Accounts Management
 
