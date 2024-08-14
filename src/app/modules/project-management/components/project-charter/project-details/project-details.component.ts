@@ -72,8 +72,8 @@ export class ProjectDetailsComponent implements OnInit {
   getProjectCharter() {
     this.charterService.getProjectCharter(this.id).subscribe(res => {
       this.currentManager = {
-        ...res.data.projectManager,
-        name: res.data.projectManager.nameFamilyKanji + ' ' + res.data.projectManager.nameKanji,
+        ...res.data?.projectManager,
+        name: res.data.projectManager?.nameFamilyKanji + ' ' + res.data.projectManager?.nameKanji,
       };
       this.projectDetails = res.data;
       if (this.projectDetails.hours == null || !this.projectDetails.hours) this.projectDetails.hours = 0;
@@ -96,7 +96,7 @@ export class ProjectDetailsComponent implements OnInit {
       name: this.projectDetails.name,
       description: this.projectDetails.description,
       color: this.projectDetails.color,
-      projectManager: this.projectDetails.projectManager.id,
+      projectManager: this.projectDetails.projectManager?.id,
       status: this.projectDetails.status,
       start: this.projectDetails.start,
       end: this.projectDetails.end,
