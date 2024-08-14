@@ -65,7 +65,7 @@ export class AddEntryComponent implements OnInit, OnDestroy {
     this.entryTypes = this.data.entryTypes;
     this.getCurrentSlotValues();
     this.initialize();
-    if (!this.timeSlotForm.get('model').value) {
+    if (!this.timeSlotForm.get('model').value || this.timeSlotForm.get('model').value === 'project') {
       this.timeSlotForm.get('model').setValue('task');
     }
     this.sub$ = this.timeSlotForm.get('model').valueChanges.subscribe(data => {
@@ -80,6 +80,8 @@ export class AddEntryComponent implements OnInit, OnDestroy {
     if (typeof this.data.timeSlotIndex !== 'number') {
       this.timeSlotForm.get('starts_at').reset(null);
       this.timeSlotForm.get('ends_at').reset(null);
+      this.timeSlotForm.get('title').reset(null);
+      this.timeSlotForm.get('description').reset(null);
     }
   }
 
@@ -121,7 +123,6 @@ export class AddEntryComponent implements OnInit, OnDestroy {
       this.tasks.push(this.selectedTimeSlot?.model_object);
       this.projectConrtol.patchValue(this.selectedTimeSlot?.model_object?.project?.id);
     }
-
     this.timeSlotForm = this.fb.group(
       {
         /** model_id=Task || break */
@@ -154,7 +155,7 @@ export class AddEntryComponent implements OnInit, OnDestroy {
         validator: this.valid.applyValid('starts_at', 'ends_at', true, true),
       } as AbstractControlOptions
     );
-    this.updateValidatorsBasedOnMode(this.timeSlotForm.get('model')?.value);
+    // this.updateValidatorsBasedOnMode(this.timeSlotForm.get('model')?.value);
 
     this.timeSlotForm.get('model')?.valueChanges.subscribe(mode => {
       this.updateValidatorsBasedOnMode(mode);
@@ -167,15 +168,12 @@ export class AddEntryComponent implements OnInit, OnDestroy {
       });
     }
   }
-  updateValidatorsBasedOnMode(mode: string) {
+  updateValidatorsBasedOnMode(mode: string): void {
     if (mode === 'task') {
-      this.timeSlotForm.get('title')?.setValidators([Validators.required, WhiteSpaceValidator.noWhiteSpace]);
       this.timeSlotForm.get('model_id')?.setValidators([Validators.required]);
     } else if (mode === 'break') {
-      this.timeSlotForm.get('title')?.clearValidators();
       this.timeSlotForm.get('model_id')?.clearValidators();
     }
-    this.timeSlotForm.get('title')?.updateValueAndValidity();
     this.timeSlotForm.get('model_id')?.updateValueAndValidity();
   }
 
@@ -228,7 +226,7 @@ export class AddEntryComponent implements OnInit, OnDestroy {
       type: this.getControl('type').value,
       entry_link: this.getControl('entry_link').value,
       description: this.getControl('description').value,
-      canEditEntry: [true],
+      // canEditEntry: [true],
     });
     this.data.entryTypesForm.push(group);
   }
@@ -254,7 +252,7 @@ export class AddEntryComponent implements OnInit, OnDestroy {
       color: model.color,
       entry_link: this.getControl('entry_link').value,
       description: this.getControl('description').value,
-      canEditEntry: [true],
+      // canEditEntry: [true],
     });
   }
 
