@@ -34,7 +34,7 @@ export class EntryComponent implements OnInit {
       .openDialog(DeleteDialogComponent, {
         width: '40%',
         height: '30%',
-        data: { title: 'entry', nameToDelete: this.entryData.name, msg: 'delete-msg' },
+        data: { title: 'entry', nameToDelete: this.entryData.title, msg: 'delete-msg' },
       })
       .subscribe((result: string) => {
         if (result === 'delete') {

@@ -198,8 +198,8 @@ export class FillInDayReportComponent implements OnInit, CanComponentDeactivate,
       this.dayTypes = res.data.overTimeSetting.day_types;
       this.entryTypes = res.data.report_entries;
       this.attendanceTypes = res.attendanceTypes;
-      const projects = (res.data?.report_entries['entries'] ) || [];
-      const breaks = (res.data['report_entries'].breaks as EntryType[]) || [];
+      const projects = res.data?.report_entries['entries'] || [];
+      // const breaks = (res.data['report_entries'].breaks as EntryType[]) || [];
       this.dayReportForm.patchValue({
         report_time_date: res.data['report_time_date'],
         report_types: {
@@ -214,7 +214,8 @@ export class FillInDayReportComponent implements OnInit, CanComponentDeactivate,
         },
         report_notes: res.data['report_notes'],
       });
-      let entries = [...projects, ...breaks];
+      // let entries = [...projects, ...breaks];
+      let entries = [...projects];
       entries.sort((a: any, b: any) => {
         return a.starts_at - b.starts_at;
       });

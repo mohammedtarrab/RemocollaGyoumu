@@ -46,12 +46,13 @@ export class EntryDetailsSummaryComponent implements OnInit, OnChanges {
   initTimelineValues(value) {
     if (this.config.overTimeSetting) {
       this.config.entries = [];
-      value?.report_entries?.projects?.forEach(entry => {
+      value?.report_entries?.entries?.forEach(entry => {
         this.config.entries.push(entry);
       });
-      value?.report_entries?.breaks?.forEach(entry => {
-        this.config.entries.push(entry);
-      });
+
+      // value?.report_entries?.breaks?.forEach(entry => {
+      //   this.config.entries.push(entry);
+      // });
       this.config.entries.sort((a: any, b: any) => {
         return a.starts_at - b.starts_at;
       });

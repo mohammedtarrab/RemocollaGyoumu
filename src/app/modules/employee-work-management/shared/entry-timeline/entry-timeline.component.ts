@@ -349,12 +349,12 @@ export class EntryTimelineComponent implements OnInit, OnDestroy {
     els.forEach((e, i) => {
       if (!this.dayTimeLineConfig.editable) {
         // Display disabled button for non-editable timeline
-        e.innerHTML = `<div class="title"><button id="${i}" class="disabled" title="${this.dayTimeLineConfig.entry_types[i].name}">
-        ${this.dayTimeLineConfig.entry_types[i].name} </button></div>`;
+        e.innerHTML = `<div class="title"><button id="${i}" class="disabled" title="${this.dayTimeLineConfig.entry_types[i].title}">
+        ${this.dayTimeLineConfig.entry_types[i].title} </button></div>`;
       } else {
         // Display editable button for editable timeline
-        e.innerHTML = `<div class="title"><button id="${i}" class="editBtn" title="${this.dayTimeLineConfig.entry_types[i].name}">
-          ${this.dayTimeLineConfig.entry_types[i].name} </button></div>`;
+        e.innerHTML = `<div class="title"><button id="${i}" class="editBtn" title="${this.dayTimeLineConfig.entry_types[i].title}">
+          ${this.dayTimeLineConfig.entry_types[i].title} </button></div>`;
       }
     });
 

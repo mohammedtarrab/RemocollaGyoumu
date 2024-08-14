@@ -484,6 +484,7 @@ export const routes: IRoute[] = [
         name: availableRoutes.closedProjectsList + '.title',
         url: '/' + availableRoutes.closedProjectsList,
         icon: '',
+        needed_permission: [permissions.m23_view_closed_project],
       },
       // {
       //   name: availableRoutes.closedProjectsList + '.customer-title',
