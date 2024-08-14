@@ -52,7 +52,6 @@ export class ProjectsListComponent extends ProjectsListGrid implements OnInit {
       .subscribe(res => {
         this.paginationConfig = { ...this.paginationConfig, last_page: res.meta.last_page };
         this.gridOptions.api.setRowData(res.data);
-        console.log(res);
         this.canAddProject = res.canAddProject;
         this.canDeleteProject = res.canAddProject;
         this.canChangeProjectStatus = res.canAddProject;

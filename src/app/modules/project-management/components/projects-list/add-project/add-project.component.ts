@@ -47,13 +47,13 @@ export class AddProjectComponent implements AfterViewInit, OnInit {
         [
           Validators.required,
           WhiteSpaceValidator.noWhiteSpace,
-          control => FieldLengthValidator.maxNotRequired(control, 30),
+          control => FieldLengthValidator.maxNotRequired(control, 50),
         ],
       ],
       color: [''],
       start: [null, [Validators.required]],
       end: [null, [Validators.required]],
-      description: [null, [control => FieldLengthValidator.maxNotRequired(control, 50)]],
+      description: [null, [control => FieldLengthValidator.maxNotRequired(control, 200)]],
       projectManager: [null],
       employeeIds: [[], [Validators.required]],
     });
@@ -87,8 +87,6 @@ export class AddProjectComponent implements AfterViewInit, OnInit {
   }
 
   onSelectedListChange(selectedList): void {
-    if (!selectedList) return;
-    console.log('selectedList =  ', selectedList);
     this.selectedList = selectedList;
     const projectManagerControl = this.addProjectFormGroup.get('projectManager');
     const employeeIds = selectedList.map(employee => employee.id);
@@ -101,8 +99,5 @@ export class AddProjectComponent implements AfterViewInit, OnInit {
 
     // Update the employeeIds control with the new list
     this.addProjectFormGroup.patchValue({ employeeIds });
-
-    // console.log('Updated employee IDs:', employeeIds);
-    console.log('Updated selectedList:', this.selectedList);
   }
 }

@@ -57,10 +57,10 @@ export class ProjectDetailsComponent implements OnInit {
         [
           Validators.required,
           WhiteSpaceValidator.noWhiteSpace,
-          control => FieldLengthValidator.maxNotRequired(control, 30),
+          control => FieldLengthValidator.maxNotRequired(control, 50),
         ],
       ],
-      description: [null, [control => FieldLengthValidator.maxNotRequired(control, 50)]],
+      description: [null, [control => FieldLengthValidator.maxNotRequired(control, 200)]],
       color: [null, Validators.required],
       projectManager: [null, Validators.required],
       status: [null, Validators.required],
@@ -76,6 +76,7 @@ export class ProjectDetailsComponent implements OnInit {
         name: res.data.projectManager.nameFamilyKanji + ' ' + res.data.projectManager.nameKanji,
       };
       this.projectDetails = res.data;
+      if (this.projectDetails.hours == null || !this.projectDetails.hours) this.projectDetails.hours = 0;
       this.isClosedProject = [3, 4].includes(this.projectDetails.status);
       this.canEditProject = res.canEditProject;
       this.fillFormValues();
