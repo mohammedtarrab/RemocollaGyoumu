@@ -147,8 +147,8 @@ export class MultiSelectSearchListComponent implements OnInit {
     this.m23MembersForm.statusChanges.subscribe((status: string) => {
       this.formValid.emit(status === 'VALID' ? true : false);
     });
-    this.selectedList.emit([])
-    this.mapIds.clear()
+    this.selectedList.emit([]);
+    this.mapIds.clear();
   }
   // resetSelectedList(): void {
   //   this.selectedList.emit([]);
@@ -159,9 +159,9 @@ export class MultiSelectSearchListComponent implements OnInit {
   private initList(): void {
     this.getList().subscribe({
       next: res => {
-        this.dataList = res.data.employee;
+        this.dataList = res.data;
         this.fillDataList(this.dataList);
-        this.receivedData = res.data.employee;
+        this.receivedData = res.data;
       },
       error: error => {},
     });
@@ -179,29 +179,29 @@ export class MultiSelectSearchListComponent implements OnInit {
           selected: [this.memberArray?.controls[i]?.value?.selected ? true : e.selected?.selected ? true : false],
           number: [e.number],
           id: [e.id],
-          role: [
-            this.memberArray?.controls[i]?.value?.role
-              ? this.memberArray?.controls[i]?.value?.role
-              : e.selected?.role
-                ? e.selected.role
-                : null,
-            [(control: AbstractControl) => FieldLengthValidator.maxNotRequired(control, 20)],
-          ],
-          tecris: [
-            this.memberArray?.controls[i]?.value?.tecris
-              ? this.memberArray?.controls[i]?.value?.tecris
-              : e.selected?.tecris
-                ? e.selected.tecris
-                : false,
-          ],
-          responsibilities: [
-            this.memberArray?.controls[i]?.value?.responsibilities
-              ? this.memberArray?.controls[i]?.value?.responsibilities
-              : e.selected?.responsibilities
-                ? e.selected.responsibilities
-                : null,
-            [(control: AbstractControl) => FieldLengthValidator.maxNotRequired(control, 100)],
-          ],
+          // role: [
+          //   this.memberArray?.controls[i]?.value?.role
+          //     ? this.memberArray?.controls[i]?.value?.role
+          //     : e.selected?.role
+          //       ? e.selected.role
+          //       : null,
+          //   [(control: AbstractControl) => FieldLengthValidator.maxNotRequired(control, 20)],
+          // ],
+          // tecris: [
+          //   this.memberArray?.controls[i]?.value?.tecris
+          //     ? this.memberArray?.controls[i]?.value?.tecris
+          //     : e.selected?.tecris
+          //       ? e.selected.tecris
+          //       : false,
+          // ],
+          // responsibilities: [
+          //   this.memberArray?.controls[i]?.value?.responsibilities
+          //     ? this.memberArray?.controls[i]?.value?.responsibilities
+          //     : e.selected?.responsibilities
+          //       ? e.selected.responsibilities
+          //       : null,
+          //   [(control: AbstractControl) => FieldLengthValidator.maxNotRequired(control, 100)],
+          // ],
           employee: [
             {
               image: e?.image || e?.personalDetail?.image || e?.personalDetails?.image,
@@ -248,7 +248,6 @@ export class MultiSelectSearchListComponent implements OnInit {
    */
   flipStatus(e, item, i) {
     if (!this.mapIds) {
-      console.error('mapIds is undefined');
       return;
     }
     if (e.checked) {
@@ -272,24 +271,24 @@ export class MultiSelectSearchListComponent implements OnInit {
   /**
    * Handles the change in member details by updating the map of member IDs.
    */
-  onChangeMemberDetail() {
-    this.m23MembersForm.get('members').value.forEach(e => {
-      if (this.mapIds.has(e.id)) {
-        this.mapIds.set(e.id, {
-          selected: true,
-          role: e.role,
-          responsibilities: e.responsibilities,
-          tecris: e.tecris,
-          number: e.number,
-          id: e.id,
-          employee: {
-            ...e?.employee,
-          },
-        });
-      }
-    });
-    this.selectedList.emit(this.getSelectedMembers());
-  }
+  // onChangeMemberDetail() {
+  //   this.m23MembersForm.get('members').value.forEach(e => {
+  //     if (this.mapIds.has(e.id)) {
+  //       this.mapIds.set(e.id, {
+  //         selected: true,
+  //         role: e.role,
+  //         responsibilities: e.responsibilities,
+  //         tecris: e.tecris,
+  //         number: e.number,
+  //         id: e.id,
+  //         employee: {
+  //           ...e?.employee,
+  //         },
+  //       });
+  //     }
+  //   });
+  //   this.selectedList.emit(this.getSelectedMembers());
+  // }
 
   /**
    * Retrieves the list of selected members based on the map of member IDs.
@@ -316,7 +315,7 @@ export class MultiSelectSearchListComponent implements OnInit {
       this.getList(true)
         .pipe(
           map(res => {
-            const employees = res.data.employee;
+            const employees = res.data;
             employees.forEach(emp => {
               emp.selected = this.mapIds.get(emp.id);
             });
@@ -405,7 +404,7 @@ export class MultiSelectSearchListComponent implements OnInit {
           return this.getList(true, query);
         }),
         map(res => {
-          const employees = res.data.employee;
+          const employees = res.data;
           employees.forEach(emp => {
             emp.selected = this.mapIds.get(emp.id);
           });
