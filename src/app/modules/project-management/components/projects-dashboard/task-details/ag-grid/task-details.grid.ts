@@ -25,7 +25,7 @@ export class TaskDetailsGridComponent extends AgGridComponent {
     this.columnDefs = [
       {
         headerName: 'name',
-        field: 'name',
+        field: 'title',
         cellRenderer: TotalCell,
         flex: 1,
       },
