@@ -159,7 +159,8 @@ export class MultiSelectSearchListComponent implements OnInit {
   private initList(): void {
     this.getList().subscribe({
       next: res => {
-        this.dataList = res.data;
+        if (!res.data.employee) this.dataList = res.data;
+        else this.dataList = res.data?.employee;
         this.fillDataList(this.dataList);
         this.receivedData = res.data;
       },
