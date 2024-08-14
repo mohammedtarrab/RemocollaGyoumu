@@ -41,7 +41,7 @@ export class CategoriesComponent implements OnInit {
   listOfInputs = {
     nameTask: { name: 'task-name', type: 'input', control: 'nameTask' },
     status: {
-      name: 'task-status',
+      name: 'status',
       type: 'enum',
       control: 'status',
       data: [
