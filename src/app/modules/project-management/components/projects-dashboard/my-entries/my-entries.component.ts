@@ -149,7 +149,7 @@ export class MyEntriesComponent implements OnInit, OnChanges, OnDestroy {
               );
           }
         } else if (this.searchControl.value) {
-          qs.push('filter[name]', this.searchControl.value);
+          qs.push('filter[title]', this.searchControl.value);
         }
       }
     );
