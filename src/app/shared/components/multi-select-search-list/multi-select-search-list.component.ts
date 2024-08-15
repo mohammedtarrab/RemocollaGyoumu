@@ -338,57 +338,12 @@ export class MultiSelectSearchListComponent implements OnInit {
   }
 
   /**
-   * Fetches the list of items from the API based on the current page and optional query.
-   * @param {boolean} skipHeaders - Indicates whether to skip headers in the request.
-   * @param {string} query - Optional search query.
-   * @returns {Observable<any>} - An observable containing the API response.
-   */
-  getList(skipHeaders?, query?) {
-    this.page++;
-    let url = this.apiEndpointsService.createUrl(`${this.apiEndpoint}?page=${this.page}`);
-    if (query) {
-      url += `&filter[${this.filterOn}]=${query}`;
-      url = this.apiEndpointsService.createUrl(
-        `${this.apiEndpoint}?filter[${this.filterOn}]=${query}&page=${this.page}`
-      );
-      return this.apiHttpService
-        .get(url, {
-          headers: { skip: 'true' },
-        })
-        .pipe(
-          map(res => {
-            const key = Object.keys(res)[Object.keys(res).length - 1];
-            return { data: res[key] };
-          })
-        );
-    } else if (skipHeaders)
-      return this.apiHttpService
-        .get(url, {
-          headers: { skip: 'true' },
-        })
-        .pipe(
-          map(res => {
-            const key = Object.keys(res)[Object.keys(res).length - 1];
-            return { data: res[key] };
-          })
-        );
-    else
-      return this.apiHttpService.get(url).pipe(
-        map(res => {
-          const key = Object.keys(res)[Object.keys(res).length - 1];
-          return { data: res[key] };
-        })
-      );
-  }
-
-  /**
    * Handles the input event by initiating a search with a debounce.
    * @param {Event} event - The input event.
    */
   onInput(event) {
     const containerElement = this.rowsWrapper.nativeElement;
     containerElement.scrollTop = 0;
-    this.searchLoader = true;
     this.searchText$.next(event.target.value);
   }
 
@@ -401,6 +356,7 @@ export class MultiSelectSearchListComponent implements OnInit {
         debounceTime(500),
         distinctUntilChanged(),
         switchMap(query => {
+          this.searchLoader = true;
           this.page = 0;
           return this.getList(true, query);
         }),
@@ -423,6 +379,58 @@ export class MultiSelectSearchListComponent implements OnInit {
           this.searchLoader = false;
         },
       });
+  }
+
+  /**
+   * Fetches the list of items from the API based on the current page and optional query.
+   * @param {boolean} skipHeaders - Indicates whether to skip headers in the request.
+   * @param {string} query - Optional search query.
+   * @returns {Observable<any>} - An observable containing the API response.
+   */
+  getList(skipHeaders?, query?) {
+    this.page++;
+    let url = this.apiEndpointsService.createUrl(`${this.apiEndpoint}?page=${this.page}`);
+    if (query) {
+      url += `&filter[${this.filterOn}]=${query}`;
+      url = this.apiEndpointsService.createUrl(
+        `${this.apiEndpoint}?filter[${this.filterOn}]=${query}&page=${this.page}`
+      );
+      return this.apiHttpService
+        .get(url, {
+          headers: { skip: 'true' },
+        })
+        .pipe(
+          map(res => {
+            if (res.data) {
+              const key = Object.keys(res?.data)[Object.keys(res?.data).length - 1];
+              return { data: res.data[key] };
+            }
+            const key = Object.keys(res)[Object.keys(res).length - 1];
+            return { data: res[key] };
+          })
+        );
+    } else if (skipHeaders)
+      return this.apiHttpService
+        .get(url, {
+          headers: { skip: 'true' },
+        })
+        .pipe(
+          map(res => {
+            if (res.data) {
+              const key = Object.keys(res?.data)[Object.keys(res?.data).length - 1];
+              return { data: res.data[key] };
+            }
+            const key = Object.keys(res)[Object.keys(res).length - 1];
+            return { data: res[key] };
+          })
+        );
+    else
+      return this.apiHttpService.get(url).pipe(
+        map(res => {
+          const key = Object.keys(res)[Object.keys(res).length - 1];
+          return { data: res[key] };
+        })
+      );
   }
 
   /**
