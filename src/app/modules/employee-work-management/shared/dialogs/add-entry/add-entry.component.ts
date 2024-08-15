@@ -34,7 +34,7 @@ export class AddEntryComponent implements OnInit, OnDestroy {
   translationAccess: string = availableRoutes.employeeTimeManagement + '.' + availableRoutes.overtimeSettings;
   m4translationAccess = availableRoutes.employeeTimeManagement + '.' + availableRoutes.fillInDayReport;
   m23AccessTranslation = availableRoutes.projectManagement + '.' + availableRoutes.projectsDashboard;
-  projectConrtol: UntypedFormControl;
+  projectControl: UntypedFormControl;
   model = 'task';
   optionSelectedOfEntry: Project | Break;
   sub$: Subscription;
@@ -58,7 +58,7 @@ export class AddEntryComponent implements OnInit, OnDestroy {
     private translate: TranslateService,
     private valid: RangValidator
   ) {
-    this.projectConrtol = fb.control('', []);
+    this.projectControl = fb.control('', []);
   }
 
   ngOnInit(): void {
@@ -121,7 +121,7 @@ export class AddEntryComponent implements OnInit, OnDestroy {
   initialize() {
     if (this.selectedTimeSlot?.model_object) {
       this.tasks.push(this.selectedTimeSlot?.model_object);
-      this.projectConrtol.patchValue(this.selectedTimeSlot?.model_object?.project?.id);
+      this.projectControl.patchValue(this.selectedTimeSlot?.model_object?.project?.id);
     }
     this.timeSlotForm = this.fb.group(
       {
@@ -186,15 +186,15 @@ export class AddEntryComponent implements OnInit, OnDestroy {
   }
 
   saveTimeSlot() {
-    const exist: boolean = this.selectedTimeSlot === undefined ? true : false;
+    const newEntry: boolean = this.selectedTimeSlot === undefined ? true : false;
     const copyEntryTypesArray = JSON.parse(JSON.stringify(this.data.entryTypesForm.value));
-    if (exist) copyEntryTypesArray.push(this.timeSlotForm.value);
-    if (!exist) copyEntryTypesArray[this.data.timeSlotIndex] = this.timeSlotForm.value;
+    if (newEntry) copyEntryTypesArray.push(this.timeSlotForm.value);
+    if (!newEntry) copyEntryTypesArray[this.data.timeSlotIndex] = this.timeSlotForm.value;
     if (!this.fillInReportService.validateTimeSlot(copyEntryTypesArray, this.data.unAvailableTimes, this.data.pins)) {
       this.notify.showNotification(this.translate.instant(`input-validation.invalid-action`));
       return;
     }
-    exist ? this.pushNewSlot() : this.patchSlot();
+    newEntry ? this.pushNewSlot() : this.patchSlot();
     this.sort();
     this.closeDialog();
   }
@@ -239,7 +239,6 @@ export class AddEntryComponent implements OnInit, OnDestroy {
       typeof this.getControl('model_id').value == 'number'
         ? this.findTask(this.getControl('model_id').value)
         : this.getControl('model_id').value;
-
     this.getEntryTypesFormGroup().patchValue({
       model_id: model.id,
       model_object: model,

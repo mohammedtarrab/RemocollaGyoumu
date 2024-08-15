@@ -18,6 +18,6 @@ export interface TimeSlot {
   extra_percentage?: number;
   work_type?: number;
   signatures: number;
-  entry_link?: string;
+  entry_link?: any;
   type?: number;
 }
