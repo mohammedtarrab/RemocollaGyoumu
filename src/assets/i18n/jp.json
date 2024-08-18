@@ -869,7 +869,8 @@
     "work-details": {
       "project-name": "業務名",
       "time-required": "所要時間",
-      "entry-title": "業務名"
+      "entry-title": "業務名",
+      "task-title": "タスク"
     },
     "day-reports": {
       "title": "⽇報⼀覧",
@@ -1613,7 +1614,9 @@
     },
     "projects-list": {
       "id": "ID",
-      "title": "会社プロジェクト一覧",
+      "title": "Company Projects List",
+      "title-file-excel": "Company Projects List",
+      "title-file-excel-details": "Company Projects List Detail",
       "customer-title": "顧客プロジェクト一覧",
       "new-project": "新規プロジェクト",
       "new-team-members": "新規チームメンバー",
@@ -1812,8 +1815,8 @@
       "export-list": "一覧をエクスポートする",
       "no-categories-msg": "カテゴリ無し",
       "edit-new-category": "カテゴリを編集する",
-      "select-project-manager": "プロジェクト管理者を選択"
-
+      "select-project-manager": "プロジェクト管理者を選択",
+      "export-project-details": "一覧をエクスポートする"
     }
   },
   "vehicles-management": {
@@ -2087,7 +2090,8 @@
     "add-project": "新規プロジェクト",
     "annual-reports": "年報",
     "work-settings": "就労設定",
-    "week-reports": "週報"
+    "week-reports": "週報",
+    "task": "タスク"
   },
   "calendar": {
     "title": "カレンダー",

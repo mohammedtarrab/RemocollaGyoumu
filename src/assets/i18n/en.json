@@ -925,6 +925,7 @@
       "time-required": "Time Required",
       "meetings-count": "Meetings Count",
       "special-work-count": "Special Works Count",
+      "task-title": "Task Title",
       "type-of-trip": {
         "same-trip": "Same Prefecture Trip",
         "near-trip": "Near Prefecture Trip",
@@ -941,7 +942,7 @@
         "nothing": ""
       },
       "month-report-is-either-approved-or-confirmed": "The month report is either approved or confirmed.",
-      "not-fill-in":"You can not fillin this day report",
+      "not-fill-in": "You can not fillin this day report",
       "night-shift": "Night Shift Allowance"
     },
     "fill-in-day-report": {
@@ -1021,7 +1022,8 @@
     "work-details": {
       "project-name": "Project Name",
       "time-required": "Time Required",
-      "entry-title": "Entry Title"
+      "entry-title": "Entry Title",
+      "task-title": "Task Title"
     },
     "day-reports": {
       "title": "Day Reports",
@@ -1109,7 +1111,6 @@
       "night-shift": "Night Shift Allowance",
       "holiday-day-type": "[Holiday Day Type]",
       "warning-for-export-file": "For more information about the overtime, export an Excel file for this report."
-
     },
     "work-instructions": {
       "no-employees": "No Employees to show",
@@ -1216,7 +1217,6 @@
       "other-projects": "Other Projects",
       "is-holiday": "No Working Day",
       "prevent-update": "This type is used to confirm or approve the  month report"
-
     },
     "month-reports": {
       "title": "Month Reports",
@@ -1573,11 +1573,15 @@
       "assigned-member": "Assigned Member",
       "not-rated-yet": "Not rated yet",
       "team-member": "Team Member",
-      "entries-list": "Entries List"
+      "entries-list": "Entries List",
+      "chose-task": "Chose Tasks ",
+      "change-task": "Change Tasks "
     },
     "projects-list": {
       "id": "ID",
       "title": "Company Projects List",
+      "title-file-excel": "Company Projects List",
+      "title-file-excel-details": "Company Projects List Summary",
       "customer-title": "Customer Projects List",
       "new-project": "New Project",
       "new-team-members": "New Team Members",
@@ -1629,6 +1633,7 @@
       "email": "Email",
       "comments": "Comments",
       "export-projects-list": "Export Projects List",
+      "export-projects-list-summary": "Export Projects List Summary",
       "hr": "h"
     },
     "closed-projects-list": {
@@ -1636,7 +1641,7 @@
       "title": "Closed Company Projects List",
       "customer-title": "Closed Customer Projects List",
       "project-name": "Project Name",
-      "completed-tasks": "Completed Task",
+      "completed-tasks": "Completed Tasks",
       "start-date": "Start Date",
       "end-date": "End Date",
       "hours-spent": "Hours Spent",
@@ -1779,8 +1784,8 @@
       "inactive": "InActive",
       "no-categories-msg": "There are no categories to show!",
       "edit-new-category": "Edit Category",
-      "select-project-manager": "Select Project Manager"
-
+      "select-project-manager": "Select Project Manager",
+      "export-project-details": "Export Project Details"
     }
   },
   "language": "Language",
@@ -2004,7 +2009,8 @@
     "team-members": "Team Members",
     "dashboard": "Dashboard",
     "annual-reports": "Annual Reports",
-    "work-settings": "Work Settings"
+    "work-settings": "Work Settings",
+    "task": "Task"
   },
   "calendar": {
     "title": "Calendar",
