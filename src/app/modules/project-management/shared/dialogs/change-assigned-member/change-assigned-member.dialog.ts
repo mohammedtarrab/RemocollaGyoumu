@@ -24,7 +24,7 @@ export class ChangeAssignedMemberDialog implements OnInit {
   ngOnInit(): void {
     this.initFormGroup();
     this.updateFormControl();
-
+    
   }
 
   cancel() {

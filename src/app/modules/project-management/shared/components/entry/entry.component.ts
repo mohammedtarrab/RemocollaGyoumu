@@ -8,6 +8,7 @@ import { DashboardEntryDialog } from '../../dialogs/dashboard-entry/dashboard-en
 import { Task } from '../../../interfaces/task.interface';
 import * as moment from 'moment';
 import { TranslateService } from '@ngx-translate/core';
+import { ChangeTaskComponent } from '../../dialogs/change-task/change-task.component';
 
 @Component({
   selector: 'app-entry',
@@ -18,6 +19,7 @@ export class EntryComponent implements OnInit {
   @Input('entryData') entryData: Entry;
   @Input('tasks') tasks: Task[];
   @Input('projects') projects: any[];
+  canChangeTask: boolean = true;
   accessTranslation = availableRoutes.projectManagement + '.' + availableRoutes.projectsDashboard;
   entryStatus = ['administration', 'research', 'development'];
 
@@ -27,7 +29,9 @@ export class EntryComponent implements OnInit {
     private translate: TranslateService
   ) {}
 
-  ngOnInit(): void {}
+  ngOnInit(): void {
+    console.log(this.entryData);
+  }
 
   deleteEntry() {
     this.dialog
@@ -86,5 +90,27 @@ export class EntryComponent implements OnInit {
       moment.locale('en');
     }
     return formattedDate;
+  }
+  showActionChangeTask($event) {
+    $event.stopPropagation();
+    $event.preventDefault();
+  }
+  changeTask() {
+    this.dialog
+      .openDialog(ChangeTaskComponent, {
+        width: '400px',
+        height: '220px',
+        data: {
+          accessTranslation: this.accessTranslation,
+          projectId: this.entryData.project.id,
+          taskId: this.entryData.task.id,
+          entryId: this.entryData.id,
+          entryData: this.entryData,
+        },
+      })
+      .subscribe(res => {
+        this.entryData.task = res.task;
+        this.canChangeTask = res.can_change_task;
+      });
   }
 }

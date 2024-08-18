@@ -42,6 +42,7 @@ import { TaskStatusChartComponent } from './components/project-charter/project-d
 import { SpentHoursChartComponent } from './components/project-charter/project-details/charts/spent-hours-chart/spent-hours-chart.component';
 import { TotalCell } from './shared/cell-renderer/total-cell';
 import { ShieldCell } from './components/project-charter/team-members/ag-grid/cell-renderers/shiled-cell';
+import { ChangeTaskComponent } from './shared/dialogs/change-task/change-task.component';
 @NgModule({
   declarations: [
     TotalCell,
@@ -84,7 +85,8 @@ import { ShieldCell } from './components/project-charter/team-members/ag-grid/ce
     DurationCellComponent,
     TaskStatusChartComponent,
     SpentHoursChartComponent,
-    ShieldCell
+    ShieldCell,
+    ChangeTaskComponent
   ],
   imports: [SharedModule, ProjectManagementRoutingModule],
 })

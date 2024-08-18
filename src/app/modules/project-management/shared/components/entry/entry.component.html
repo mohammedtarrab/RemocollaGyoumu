@@ -31,6 +31,16 @@
     <mat-icon svgIcon="clock_icon"></mat-icon>
     <span class="total-hours">{{ entryData.actual }}</span>
     <span>/{{ entryData.from + '~' + entryData.to }}</span>
+    <div *ngIf="canChangeTask" class="change-task-menu">
+      <button mat-icon-button [matMenuTriggerFor]="task" (click)="showActionChangeTask($event)">
+        <mat-icon>more_vert</mat-icon>
+      </button>
+      <mat-menu #task>
+        <button mat-menu-item (click)="changeTask()">
+          {{ accessTranslation + '.change-task' | translate }}
+        </button>
+      </mat-menu>
+    </div>
   </div>
   <div class="entry-details">
     <h4 class="prop">{{ accessTranslation + '.entry-name' | translate }}:</h4>
