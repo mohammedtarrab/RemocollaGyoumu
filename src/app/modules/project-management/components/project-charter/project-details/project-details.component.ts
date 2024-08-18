@@ -12,6 +12,7 @@ import { TaskStatusChartComponent } from './charts/task-status-chart/task-status
 import { SpentHoursChartComponent } from './charts/spent-hours-chart/spent-hours-chart.component';
 import { WhiteSpaceValidator } from 'src/app/shared/validators/whiteSpace.validator';
 import { DatePipe } from '@angular/common';
+import { WindowService } from 'src/app/shared/services/window.service';
 
 @Component({
   selector: 'project-details',
@@ -136,5 +137,13 @@ export class ProjectDetailsComponent implements OnInit {
   switchEditMode() {
     if (!this.canEditProject) return;
     this.editMode = !this.editMode;
+  }
+  exportExcelProjectDetails() {
+    this.charterService.exportProjectDetails(this.id).subscribe({
+      next: res => {
+        const fileName: string = this.translate.instant(this.accessTranslation + '.export-project-details');
+        WindowService.exportExcelFile(res, fileName);
+      },
+    });
   }
 }

@@ -22,6 +22,10 @@ export interface ICustomHeaderParams {
           <mat-icon svgIcon="export_excel"></mat-icon>
           <span>{{ accessTranslation + '.export-projects-list' | translate }}</span>
         </button>
+        <button mat-menu-item (click)="exportExcelListSummary()">
+          <mat-icon svgIcon="export_excel"></mat-icon>
+          <span>{{ accessTranslation + '.export-projects-list-summary' | translate }}</span>
+        </button>
         <!-- <button mat-menu-item (click)="printList()">
           <mat-icon svgIcon="print"></mat-icon>
           <span>{{ accessTranslation + '.print' | translate }}</span>
@@ -63,10 +67,17 @@ export class ProjectsListHeaderCell implements IHeaderAngularComp {
   exportExcelList() {
     this.listsService.exportProjectsList().subscribe({
       next: res => {
-        const fileName: string = this.translate.instant(this.accessTranslation + '.title');
+        const fileName: string = this.translate.instant(this.accessTranslation + '.title-file-excel');
         WindowService.exportExcelFile(res, fileName);
       },
     });
   }
-
+  exportExcelListSummary() {
+    this.listsService.exportProjectsList().subscribe({
+      next: res => {
+        const fileName: string = this.translate.instant(this.accessTranslation + '.title-file-excel-details');
+        WindowService.exportExcelFile(res, fileName);
+      },
+    });
+  }
 }

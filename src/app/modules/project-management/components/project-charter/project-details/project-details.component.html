@@ -6,6 +6,15 @@
     *ngIf="canEditProject && !editMode && !isClosedProject">
     <mat-icon svgIcon="edit_list"> </mat-icon>
   </button>
+  <button
+    class="export"
+    mat-stroked-button
+    matTooltip="{{ accessTranslation + '.export-project-details' | translate }}"
+    (click)="exportExcelProjectDetails()"
+    *ngIf="canEditProject && !editMode && !isClosedProject">
+    <mat-icon svgIcon="export_excel"> </mat-icon>
+  </button>
+
   <button mat-stroked-button color="gray" (click)="switchEditMode(); fillFormValues()" *ngIf="editMode">
     <mat-icon svgIcon="close"> </mat-icon>
   </button>
