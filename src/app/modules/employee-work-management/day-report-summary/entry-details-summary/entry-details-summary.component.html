@@ -16,6 +16,7 @@
         <table class="entries-table">
           <thead>
             <th class="green">{{ accessTranslation + '.entry-title' | translate }}</th>
+            <th class="green">{{ accessTranslation + '.task-title' | translate }}</th>
             <th class="green">{{ accessTranslation + '.project-name' | translate }}</th>
             <th class="green">{{ accessTranslation + '.time-required' | translate }}</th>
           </thead>
@@ -27,7 +28,10 @@
             </tr>
             <tr *ngFor="let entry of dayReport?.report_entries?.entries">
               <td class="mat-body-2 et">{{ entry.title }}</td>
-              <td class="mat-body-2 et">{{ entry.model_object.name }}</td>
+              <td class="mat-body-2 et">{{ entry.model_type == 'break' ? '-' : entry?.model_object?.name }}</td>
+              <td class="mat-body-2 et">
+                {{ entry.model_type == 'break' ? entry?.model_object?.name : entry?.model_object.project?.name }}
+              </td>
               <td class="mat-body-2 tr">
                 {{ (entry.starts_at | floatToTime) + '~' + (entry.ends_at | floatToTime) }}
               </td>

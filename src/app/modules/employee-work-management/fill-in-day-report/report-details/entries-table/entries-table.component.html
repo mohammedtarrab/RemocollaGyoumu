@@ -6,6 +6,9 @@
           {{ translationAccessWork + '.entry-title' | translate }}
         </span>
         <span class="mat-display-1 green">
+          {{ translationAccessWork + '.task-title' | translate }}
+        </span>
+        <span class="mat-display-1 green">
           {{ 'Project Name' }}
         </span>
         <span class="mat-display-1 green">
@@ -16,16 +19,10 @@
     <div formArrayName="entries" class="business-details">
       <div class="grid-def-column" *ngFor="let entry of getEntriesControls(); let i = index" [formGroupName]="i">
         <div class="row-actions">
-          <button
-            mat-icon-button
-            class="action-icon"
-            (click)="deleteEntry(i, entry)">
+          <button mat-icon-button class="action-icon" (click)="deleteEntry(i, entry)">
             <mat-icon svgIcon="delete"></mat-icon>
           </button>
-          <button
-            mat-icon-button
-            class="action-icon"
-            (click)="editEntry(i)">
+          <button mat-icon-button class="action-icon" (click)="editEntry(i)">
             <mat-icon svgIcon="edit_list"></mat-icon>
           </button>
           <!-- <button
@@ -54,6 +51,9 @@
 
         <div class="columns">
           <div class="br">{{ entry.controls['title']?.value }}</div>
+          <div class="br">
+            {{ entry?.controls['model']?.value == 'break' ? '_' : entry.controls['model_object']?.value.name }}
+          </div>
           <div class="br">
             {{
               entry?.controls['project_type']?.value === 'task' ||
