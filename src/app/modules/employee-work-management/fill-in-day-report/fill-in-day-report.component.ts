@@ -362,6 +362,9 @@ export class FillInDayReportComponent implements OnInit, CanComponentDeactivate,
    */
   equipToPost() {
     const report: ReportForm = this.dayReportForm.getRawValue();
+    report.report_entries.entries.forEach(e => {
+      if (e.model === 'break') delete e.entry_link;
+    });
     let reportObj = {
       note: report.report_notes.note,
       entries: report.report_entries.entries,
