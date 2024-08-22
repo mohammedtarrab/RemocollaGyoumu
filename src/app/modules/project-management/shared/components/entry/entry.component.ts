@@ -29,9 +29,7 @@ export class EntryComponent implements OnInit {
     private translate: TranslateService
   ) {}
 
-  ngOnInit(): void {
-    console.log(this.entryData);
-  }
+  ngOnInit(): void {}
 
   deleteEntry() {
     this.dialog
@@ -109,8 +107,7 @@ export class EntryComponent implements OnInit {
         },
       })
       .subscribe(res => {
-        this.entryData.task = res.task;
-        this.canChangeTask = res.can_change_task;
+        this.entryData.task = res.data;
       });
   }
 }

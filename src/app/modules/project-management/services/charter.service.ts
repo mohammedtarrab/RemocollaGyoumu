@@ -126,8 +126,18 @@ export class CharterService {
     ]);
     return this.apiHttpService.post(url, employee);
   }
-  exportProjectDetails(id: number) {
+  exportProjectDetails(id: number, start, end) {
     const options = { observe: 'response', responseType: 'blob' };
+    if (start && end) {
+      const url = this.apiEndpointsService.createUrlWithQueryParameters(
+        `project-management/project/export-project-details/${id}`,
+        (qs: QueryStringParameters) => {
+          qs.push('startDate', start);
+          qs.push('endDate', end);
+        }
+      );
+      return this.apiHttpService.get(url, options);
+    }
     const url = this.apiEndpointsService.createUrlWithPathVariables('project-management', [
       'project',
       'export-project-details',
