@@ -11,7 +11,8 @@ import { availableRoutes } from 'src/app/core/constants/routes';
   template: `
     <mat-slide-toggle
       #template
-      [disabled]="cell.data?.isManager"
+      [disabled]="isProjectManager"
+      [matTooltip]="isProjectManager ? 'cant deActivate project manager' : ''"
       [checked]="cell.data.status === 1"
       color="primary"
       (change)="changeStatus($event)"
@@ -42,6 +43,8 @@ export class StatusCell implements ICellRendererAngularComp {
   status = false;
   havePermission = false;
   accessTranslation = availableRoutes.projectManagement + '.' + availableRoutes.projectCharter;
+  projectManagerId: any;
+  isProjectManager: boolean;
 
   constructor(
     private dialogService: DialogService,
@@ -62,6 +65,8 @@ export class StatusCell implements ICellRendererAngularComp {
   agInit(params: ICellRendererParams): void {
     this.cell = params;
     this.status = this.checkStatus() === 'active' ? true : false;
+    this.projectManagerId = this.cell?.context.componentParent.projectManger?.id;
+    this.isProjectManager = this.cell?.data?.id === this.projectManagerId;
   }
 
   refresh(params: ICellRendererParams): boolean {
