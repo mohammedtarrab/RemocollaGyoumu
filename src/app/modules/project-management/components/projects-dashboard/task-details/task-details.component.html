@@ -64,7 +64,8 @@
         *ngIf="!editMode && data?.canEditTask"
         mat-stroked-button
         color="yellow"
-        [matTooltip]="data?.status >= 4 ? ('tooltip.task-completed' | translate) : ('buttons.edit' | translate)"
+        [matTooltip]="getTooltip"
+        [disabled]="data?.projectName?.status === 3 || data?.projectName?.status === 4 || data?.status >= 4"
         [ngClass]="{ 'custom-disabled-button': data?.status >= 4 }"
         (click)="data?.status < 4 ? openEdit() : ''">
         <mat-icon svgIcon="edit_list"></mat-icon>

@@ -199,4 +199,14 @@ export class TaskDetailsComponent extends TaskDetailsGridComponent implements On
     this.getTaskDetails();
     this.catchProgress();
   }
+   get getTooltip(): string {
+    const status = this.data?.status;
+    const projectStatus = this.data?.projectName?.status;
+
+    if (projectStatus === 3 || projectStatus === 4) {
+      return this.translate.instant('tooltip.project-closed');
+    }
+
+    return status >= 4 ? this.translate.instant('tooltip.task-completed') : this.translate.instant('buttons.edit');
+  }
 }
