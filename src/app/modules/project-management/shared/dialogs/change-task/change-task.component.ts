@@ -43,12 +43,9 @@ export class ChangeTaskComponent implements OnInit {
     return this.apiHttpService.put(url);
   }
   save() {
-    console.log("taskId = ",this.changeTaskIdFormGroup.value.taskId);
-    console.log("entryId = ",this.data.entryId);
-    // this.changeTask().subscribe(res => {
-    //   console.log(res);
-    //   this.dialogRef.close(res);
-    // });
+    this.changeTask().subscribe(res => {
+      this.dialogRef.close(res);
+    });
   }
   cancel() {
     this.dialogRef.close();

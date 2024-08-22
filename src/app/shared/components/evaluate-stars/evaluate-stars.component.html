@@ -4,20 +4,23 @@
   <ng-container *ngFor="let rate of [5, 4, 3, 2, 1]">
     <input
       type="radio"
-      [name]="'quality-' + rate['quality']"
+      [name]="'quality-' + rate"
       [id]="'quality-' + rate"
+      [checked]="rate === this.rates.quality"
       (click)="setRate('quality', rate)" />
     <label [for]="'quality-' + rate"></label>
   </ng-container>
 </div>
+
 <p>{{ 'dialog.productivity' | translate }}</p>
 <br />
 <div class="rating">
   <ng-container *ngFor="let rate of [5, 4, 3, 2, 1]">
     <input
       type="radio"
-      [name]="'productivity-' + rate['productivity']"
+      [name]="'productivity-' + rate"
       [id]="'productivity-' + rate"
+      [checked]="rate === this.rates.productivity"
       (click)="setRate('productivity', rate)" />
     <label [for]="'productivity-' + rate"></label>
   </ng-container>

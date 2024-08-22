@@ -9,7 +9,10 @@
 </ng-template>
 <ng-template #section>
   <div class="mat-typography">
-    <app-evaluate-stars (rateValue)="getRate($event)"></app-evaluate-stars>
+    <app-evaluate-stars
+      (rateValue)="getRate($event)"
+      [taskData]="data.taskData"
+      ></app-evaluate-stars>
   </div>
 </ng-template>
 <ng-template #footerTemplate>

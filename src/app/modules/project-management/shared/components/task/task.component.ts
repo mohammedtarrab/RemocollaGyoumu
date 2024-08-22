@@ -1,8 +1,7 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { AfterViewInit, Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { availableRoutes } from 'src/app/core/constants/routes';
 import { DeleteDialogComponent } from 'src/app/shared/components/delete-dialog/delete-dialog.component';
 import { DialogService } from 'src/app/shared/services/dialog.service';
-import { Task } from '../../../interfaces/task.interface';
 import { DashboardService } from '../../../services/dashboard.service';
 import { M23SharedService } from '../../../services/m23-shared.service';
 import { taskStatuses } from '../../constants/task-statuses';
@@ -12,6 +11,7 @@ import { TaskPriorities } from '../../constants/task-priorities';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ChangeAssignedMemberDialog } from '../../dialogs/change-assigned-member/change-assigned-member.dialog';
 import { TranslateService } from '@ngx-translate/core';
+import { FormBuilder, FormGroup } from '@angular/forms';
 
 @Component({
   selector: 'app-task',
@@ -24,13 +24,13 @@ export class TaskComponent implements OnInit {
   @Input('openTaskDetailsFn') openTaskDetailsFn;
   @Input('isClosedProject') isClosedProject: boolean;
   @Output('taskId') taskId = new EventEmitter<{ id: number; type: string }>();
-  @Input('taskData')
-  taskData: Task;
+  @Input('taskData') taskData: any;
   isDashboardPage = false;
   taskPriorities = TaskPriorities;
   accessTranslation = availableRoutes.projectManagement + '.' + availableRoutes.projectsDashboard;
   taskStatuses = taskStatuses;
   isNotDashboardPage = false;
+  rateForm: FormGroup;
 
   constructor(
     private dialog: DialogService,
@@ -39,19 +39,18 @@ export class TaskComponent implements OnInit {
     public charterService: CharterService,
     private route: ActivatedRoute,
     private router: Router,
-    public translate: TranslateService
+    public translate: TranslateService,
+    public fb: FormBuilder
   ) {
     this.isNotDashboardPage = route.snapshot.url.toString() ? true : false;
     this.translate.currentLang;
   }
 
   ngOnInit(): void {}
-
   showMoreActions(event: Event) {
     event.stopPropagation();
     event.preventDefault();
   }
-
   deleteTask() {
     this.dialog
       .openDialog(DeleteDialogComponent, {
@@ -87,10 +86,14 @@ export class TaskComponent implements OnInit {
       .openDialog(EvaluateTaskDialog, {
         width: '40%',
         height: '50%',
+        data: { taskData: this.taskData },
       })
       .subscribe((evaluatingValue: { quality: number; productivity: number }) => {
         if (evaluatingValue?.quality && evaluatingValue?.productivity) {
-          this.m23SharedService.evaluateTask(this.taskData.id, evaluatingValue).subscribe();
+          this.m23SharedService.evaluateTask(this.taskData.id, evaluatingValue).subscribe(res => {
+            this.taskData.quality = res.data.quality;
+            this.taskData.productivity = res.data.productivity;
+          });
         }
       });
   }
