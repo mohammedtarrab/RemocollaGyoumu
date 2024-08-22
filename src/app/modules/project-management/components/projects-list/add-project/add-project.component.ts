@@ -59,7 +59,8 @@ export class AddProjectComponent implements AfterViewInit, OnInit {
     });
 
     this.addProjectFormGroup.get('employeeIds').valueChanges.subscribe(v => {
-      const applyRequired = v.length > 0 ? true : false;
+      const applyRequired =
+        v.length > 0 || this.addProjectFormGroup.get('projectManager').value === null ? true : false;
       if (applyRequired) this.addProjectFormGroup.get('projectManager').addValidators([Validators.required]);
       else {
         this.addProjectFormGroup.get('projectManager').removeValidators([Validators.required]);
