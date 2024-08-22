@@ -7,11 +7,11 @@
     <mat-icon svgIcon="edit_list"> </mat-icon>
   </button>
   <button
-    class="export"
+  class="export"
+  *ngIf="!editMode"
     mat-stroked-button
     matTooltip="{{ accessTranslation + '.export-project-details' | translate }}"
-    (click)="exportExcelProjectDetails()"
-    *ngIf="canEditProject && !editMode && !isClosedProject">
+    (click)="exportExcelProjectDetails()">
     <mat-icon svgIcon="export_excel"> </mat-icon>
   </button>
 
@@ -102,7 +102,7 @@
           [fControl]="charterFormGroup.get('projectManager')"
           [apiEndpoint]="'project-management/project/team-members/' + id"
           filterOn="employeeName"
-          label="team-member"
+          label="project-manager"
           placeholder="select-project-manager">
         </app-searchable-dropdown>
         <!-- <mat-form-field appearance="outline" class="w-100">
@@ -141,4 +141,4 @@
   </div>
 </div>
 <m23-task-status-chart [accessTranslation]="accessTranslation"></m23-task-status-chart>
-<m23-spent-hours-chart [accessTranslation]="accessTranslation"></m23-spent-hours-chart>
+<m23-spent-hours-chart [accessTranslation]="accessTranslation" (dateRange)="getDate($event)"></m23-spent-hours-chart>
