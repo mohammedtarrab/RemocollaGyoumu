@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
 import { UntypedFormGroup, UntypedFormBuilder, Validators } from '@angular/forms';
 import { TranslateService } from '@ngx-translate/core';
 import { availableRoutes } from 'src/app/core/constants/routes';
@@ -36,7 +36,8 @@ export class ProjectDetailsComponent implements OnInit {
   canEditProject = false;
   isClosedProject = false;
   currentManager: any;
-
+  startDate: string = '';
+  endDate: string = '';
   constructor(
     private fb: UntypedFormBuilder,
     public translate: TranslateService,
@@ -139,11 +140,34 @@ export class ProjectDetailsComponent implements OnInit {
     this.editMode = !this.editMode;
   }
   exportExcelProjectDetails() {
-    this.charterService.exportProjectDetails(this.id).subscribe({
+    this.charterService.exportProjectDetails(this.id, this.startDate, this.endDate).subscribe({
       next: res => {
         const fileName: string = this.translate.instant(this.accessTranslation + '.export-project-details');
         WindowService.exportExcelFile(res, fileName);
       },
     });
+  }
+  getDate(date: any) {
+    if (date === null)
+      {this.startDate= null;
+        this.endDate = null
+      }
+    else {
+      if (date.start) {
+        if (typeof date.start === 'object' && date.start.year && date.start.month) {
+          this.startDate = `${date.start.year}-${String(date.start.month)}-${date.start.day}`;
+        } else {
+          this.startDate = date.start;
+        }
+      }
+
+      if (date.end) {
+        if (typeof date.end === 'object' && date.end.year && date.end.month) {
+          this.endDate = `${date.end.year}-${String(date.end.month)}-${date.end.day}`;
+        } else {
+          this.endDate = date.end;
+        }
+      }
+    }
   }
 }
