@@ -2,7 +2,7 @@
   <div class="headline">
     <h3 class="title br" *ngIf="!userShow">{{ taskData?.projectName.name }}</h3>
     <div *ngIf="userShow" class="user-wrapper">
-      <img [src]="taskData?.employee?.image" width="40px" height="40px" />
+      <img [src]="taskData?.employee?.image" width="40px" height="40px"/>
       <h3 class="title br">
         {{ taskData?.employee | nameJapan }}
       </h3>
@@ -29,7 +29,12 @@
       <button mat-menu-item (click)="evaluateTask()" *ngIf="taskData?.canEvaluate">
         {{ accessTranslation + '.evaluate' | translate }}
       </button>
-      <button mat-menu-item (click)="changeAssignedMember()" *ngIf="taskData?.canChangeAssignedEmployee">
+      <button
+        [disabled]="taskData.entries && taskData.entries.length !==0"
+        [matTooltip]="taskData.entries && taskData.entries.length !== 0 ? 'this task contain Entries' : ''"
+        mat-menu-item
+        (click)="changeAssignedMember()"
+        *ngIf="taskData?.canChangeAssignedEmployee">
         {{ accessTranslation + '.change-assigned-member' | translate }}
       </button>
       <button mat-menu-item class="delete-entry-btn" (click)="deleteTask()" *ngIf="taskData?.canDeleteTask">
