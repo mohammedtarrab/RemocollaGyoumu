@@ -12,8 +12,6 @@ export class ClosedProjectsListComponent extends ClosedProjectsListGrid implemen
       .subscribe(res => {
         this.paginationConfig = { ...this.paginationConfig, last_page: res.meta.last_page };
         this.gridOptions.api.setRowData(res.data);
-        this.charterService.canChangeProjectStatus = res.canChangeProjectStatus;
-        this.charterService.canDeleteProject = res.canDeleteProject;
       });
   }
 

@@ -11,15 +11,12 @@ import { DeleteDialogComponent } from 'src/app/shared/components/delete-dialog/d
 @Component({
   template: `
     <div class="action-buttons">
-      <button
-        mat-icon-button
-        [matMenuTriggerFor]="menu"
-        *ngIf="cell?.data?.canDeleteProject || cell?.data?.canChangeProjectStatus">
+      <button mat-icon-button [matMenuTriggerFor]="menu">
         <mat-icon class="more-menu-custom">more_vert</mat-icon>
       </button>
 
       <mat-menu #menu="matMenu">
-        <button mat-menu-item [matMenuTriggerFor]="status" *ngIf="cell?.data?.canChangeProjectStatus">
+        <button mat-menu-item [matMenuTriggerFor]="status">
           <span>{{ accessTranslation + '.change-status' | translate }}</span>
         </button>
       </mat-menu>
