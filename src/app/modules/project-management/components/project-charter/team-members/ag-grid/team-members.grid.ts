@@ -54,7 +54,7 @@ export class TeamMembersGrid extends AgGridComponent implements OnInit {
     {
       field: 'action',
       cellRenderer: ShieldCell,
-      width: 60,
+      width: 100,
     },
   ];
 

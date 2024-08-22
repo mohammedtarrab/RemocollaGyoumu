@@ -13,7 +13,7 @@ export interface ICustomHeaderParams {
 @Component({
   selector: 'em-pro-action-list',
   template: `
-    <div class="header-excel" *ngIf="!this.params.displayName">
+    <div class="header-excel">
       <button mat-icon-button [matMenuTriggerFor]="menu">
         <mat-icon svgIcon="more_icon"></mat-icon>
       </button>
@@ -54,7 +54,10 @@ export class ProjectsListHeaderCell implements IHeaderAngularComp {
   public accessTranslation = availableRoutes.projectManagement + '.' + availableRoutes.projectsList;
   public params!: IHeaderParams & ICustomHeaderParams;
 
-  constructor(private translate: TranslateService, public listsService: M23ListsService) {}
+  constructor(
+    private translate: TranslateService,
+    public listsService: M23ListsService
+  ) {}
 
   agInit(params: IHeaderParams & ICustomHeaderParams): void {
     this.params = params;

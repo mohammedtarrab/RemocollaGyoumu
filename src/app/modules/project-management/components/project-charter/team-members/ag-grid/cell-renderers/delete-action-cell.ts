@@ -8,21 +8,35 @@ import { NameJapanPipe } from 'src/app/shared/pipes/name-japan.pipe';
 
 @Component({
   template: `
-    <button
-      mat-stroked-button
-      color="red"
-      (click)="deleteTeamMember()"
-      matTooltipPosition="above"
-      *ngIf="charterService.canDeleteTeamMember && !charterService.isClosedProject && !cell.data?.isManager">
-      <mat-icon svgIcon="delete_bin"></mat-icon>
-    </button>
+    <div class="content">
+      <button
+        [ngClass]="{ padding: isProjectManager }"
+        mat-stroked-button
+        [disabled]="isProjectManager"
+        [matTooltip]="isProjectManager ? 'cant delete project manager' : ''"
+        color="red"
+        (click)="deleteTeamMember()"
+        matTooltipPosition="above"
+        *ngIf="charterService.canDeleteTeamMember && !charterService.isClosedProject && !cell.data?.isManager">
+        <mat-icon svgIcon="delete_bin"></mat-icon>
+      </button>
+    </div>
   `,
-  styles: [``],
+  styles: [
+    `
+      .content {
+        .padding {
+        }
+      }
+    `,
+  ],
   providers: [NameJapanPipe],
 })
 export class DeleteActionCell implements ICellRendererAngularComp {
   public cell: ICellRendererParams;
   transId: number;
+  isProjectManager: boolean;
+  projectManagerId: any;
 
   constructor(
     private dialog: DialogService,
@@ -32,6 +46,8 @@ export class DeleteActionCell implements ICellRendererAngularComp {
 
   agInit(params: ICellRendererParams): void {
     this.cell = params;
+    this.projectManagerId = this.cell?.context.componentParent.projectManger?.id;
+    this.isProjectManager = this.cell?.data?.id === this.projectManagerId;
   }
 
   refresh(params: ICellRendererParams): boolean {
