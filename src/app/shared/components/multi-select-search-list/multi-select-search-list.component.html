@@ -21,7 +21,7 @@
     (input)="onInput($event)" />
   <mat-spinner [diameter]="20" class="input-spinner" matSuffix *ngIf="searchLoader"></mat-spinner>
 </mat-form-field>
-<p class="text-center" *ngIf="dataList.length === 0">
+<p class="text-center" *ngIf="dataList?.length === 0">
   {{ accessTranslation + '.no-data-to-choose' | translate }}
 </p>
 <div class="items" infiniteScroll (scrollPosition)="onScrollEnd($event)" [formGroup]="m23MembersForm" #rowsWrapper>
@@ -41,7 +41,9 @@
           <span>{{ teamMembersControls[i]?.value?.employee | nameJapan }} </span>
         </div>
       </mat-checkbox>
-      <div class="d-flex gap-1" *ngIf="fromM23 && teamMembersControls[i]?.value.selected">
+
+
+      <!-- <div class="d-flex gap-1" *ngIf="fromM23 && teamMembersControls[i]?.value.selected">
         <mat-checkbox (change)="onChangeMemberDetail()" formControlName="tecris" class="tecris" color="primary">{{
           accessTranslation + '.tecris' | translate
         }}</mat-checkbox>
@@ -64,7 +66,8 @@
             <app-error-viewer [control]="teamMembersControls[i].get('responsibilities')"> </app-error-viewer>
           </mat-error>
         </mat-form-field>
-      </div>
+      </div> -->
+
     </div>
   </ng-container>
   <div class="spinner-loader" *ngIf="isLoading">

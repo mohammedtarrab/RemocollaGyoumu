@@ -1,0 +1,46 @@
+<mat-drawer-container hasBackdrop="true" class="wrapper">
+  <mat-drawer #drawer mode="over" position="end">
+    <app-filter-table
+      [drawer]="drawer"
+      [fields]="listOfInputs"
+      [outFilter]="true"
+      [accessTranslation]="accessTranslation"
+      (paginationConfig)="updateFilter($event)"></app-filter-table>
+    <!-- [gridOptions]="gridOptions" -->
+  </mat-drawer>
+  <mat-drawer-content>
+    <div class="board-header">
+      <ng-content></ng-content>
+      <span></span>
+      <div class="search-filter">
+        <app-search-bar
+          *ngIf="isFilter"
+          [searchControl]="searchControl"
+          (searchText)="searchEntryName($event)"
+          [placeHolder]="'type-an-entry-name'"
+          [accessTranslation]="accessTranslation"></app-search-bar>
+        <button
+          mat-stroked-button
+          color="save"
+          [matTooltip]="accessTranslation + '.filter-entries' | translate"
+          *ngIf="isFilter"
+          (click)="drawer.toggle()">
+          <mat-icon svgIcon="filter"></mat-icon>
+        </button>
+      </div>
+    </div>
+    <section class="dashboard-grid-container" infiniteScroll (scrollPosition)="onScroll($event)">
+      <div class="entries-grid">
+        <p class="no-data" *ngIf="memberEntries && memberEntries.length === 0">
+          {{ accessTranslation + '.no-entries-to-show' | translate }}
+        </p>
+        <app-entry
+          *ngFor="let entry of memberEntries"
+          [entryData]="entry"
+          [tasks]="tasks"
+          [projects]="projects"></app-entry>
+      </div>
+      <mat-spinner class="loader-spinner" *ngIf="isLoading" diameter="30"></mat-spinner>
+    </section>
+  </mat-drawer-content>
+</mat-drawer-container>

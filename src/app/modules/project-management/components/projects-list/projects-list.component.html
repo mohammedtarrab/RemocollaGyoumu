@@ -9,27 +9,26 @@
       [accessTranslation]="accessTranslation"></app-filter-table>
   </mat-drawer>
   <mat-drawer-content>
-    <div class="list-wrapper">
-      <div class="control-buttons">
-        <button
-          mat-stroked-button
-          color="primary"
-          class="btn-icon bg-white"
-          (click)="addProject()"
-          [matTooltip]="'tooltip.click-to-add-a-new-project' | translate">
-          <!-- [matTooltip]="!accountsService.isAccountDirector() ? ('permission-needed' | translate) : null"
-         [ngClass]="{ 'custom-disabled-button': !accountsService.isAccountDirector() }" -->
-          <mat-icon svgIcon="add" class="mr-05"></mat-icon>
-          {{ accessTranslation + '.new-project' | translate }}
-        </button>
-        <button
-          mat-stroked-button
-          color="primary"
-          class="filter"
-          (click)="drawer.toggle()"
-          [matTooltipPosition]="'left'"
-          [matTooltip]="'tooltip.select-how-to-filter-the-table' | translate">
-          <mat-icon svgIcon="filter" class="mr-05 mb-05"></mat-icon>
+    <div class="list-container">
+      <div class="list-header">
+        <span>
+          <button
+            *ngIf="canAddProject"
+            mat-stroked-button
+            color="primary"
+            class="btn-icon bg-white"
+            (click)="addProject()"
+            matTooltipPosition="above">
+            <mat-icon svgIcon="add" class="mr-05"></mat-icon>
+            {{ accessTranslation + '.new-project' | translate }}
+          </button>
+          <!-- [matTooltip]="! ? ('permission-needed' | translate) : null"
+          [ngClass]="{
+            'custom-disabled-button': !canAddProject
+          }" -->
+        </span>
+        <button mat-stroked-button color="primary" class="filter" (click)="drawer.toggle()">
+          <mat-icon svgIcon="filter" class="mr-05"></mat-icon>
           <span>
             {{ 'filter.title' | translate }}
           </span>

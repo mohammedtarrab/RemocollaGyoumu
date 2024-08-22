@@ -6,7 +6,10 @@
           {{ translationAccessWork + '.entry-title' | translate }}
         </span>
         <span class="mat-display-1 green">
-          {{"Project Name" }}
+          {{ translationAccessWork + '.task-title' | translate }}
+        </span>
+        <span class="mat-display-1 green">
+          {{ 'Project Name' }}
         </span>
         <span class="mat-display-1 green">
           {{ translationAccessWork + '.time-required' | translate }}
@@ -16,7 +19,13 @@
     <div formArrayName="entries" class="business-details">
       <div class="grid-def-column" *ngFor="let entry of getEntriesControls(); let i = index" [formGroupName]="i">
         <div class="row-actions">
-          <button
+          <button mat-icon-button class="action-icon" (click)="deleteEntry(i, entry)">
+            <mat-icon svgIcon="delete"></mat-icon>
+          </button>
+          <button mat-icon-button class="action-icon" (click)="editEntry(i)">
+            <mat-icon svgIcon="edit_list"></mat-icon>
+          </button>
+          <!-- <button
             [ngClass]="{ 'custom-disabled-button': !entry.get('canEditEntry')?.value }"
             [disabled]="!entry.get('canEditEntry')?.value"
             [matTooltip]="
@@ -37,12 +46,23 @@
             class="action-icon"
             (click)="editEntry(i)">
             <mat-icon svgIcon="edit_list"></mat-icon>
-          </button>
+          </button> -->
         </div>
 
         <div class="columns">
           <div class="br">{{ entry.controls['title']?.value }}</div>
-          <div class="br">{{ entry.controls['name']?.value }}</div>
+          <div class="br">
+            {{ entry?.controls['model']?.value == 'break' ? '_' : entry.controls['model_object']?.value.name }}
+          </div>
+          <div class="br">
+            {{
+              entry?.controls['project_type']?.value === 'task' ||
+              entry?.controls['project_type']?.value === 'project' ||
+              entry?.controls['model']?.value === 'task'
+                ? entry?.controls['model_object']?.value?.project?.name
+                : entry?.controls['model_object']?.value?.name
+            }}
+          </div>
           <div class="br">
             {{ convertNumberToTime(entry.controls['starts_at']?.value) }}
             <span class="dash-m4"> - </span>

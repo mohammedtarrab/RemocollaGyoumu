@@ -1,0 +1,8 @@
+<div class="mb-2 chart-container">
+  <canvas #projectTasks *ngIf="!isEmpty"></canvas>
+  <div class="no-data-to-show" *ngIf="isEmpty">
+    <mat-icon> pie_chart</mat-icon>
+    <br />
+    <span class="mat-caption">{{ accessTranslation + '.no-tasks-to-show' | translate }}</span>
+  </div>
+</div>

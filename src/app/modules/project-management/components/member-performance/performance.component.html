@@ -1,0 +1,62 @@
+<div class="profile-details">
+  <div class="heading">
+    <div class="left">
+      <img [src]="memberPerformance?.image" [alt]="memberPerformance | nameJapan" class="profile-img" />
+      <h4 class="mat-subheading-1 accent">{{ memberPerformance | nameJapan }}</h4>
+    </div>
+    <div class="right">
+      <app-datepicker
+        [month]="false"
+        [day]="false"
+        (newDate)="updateDate($event)"
+        [dateQuery]="currentYear"></app-datepicker>
+    </div>
+  </div>
+  <div class="details-grid accent">
+    <div>
+      <span>{{ accessTranslation + '.total-working-hours' | translate }}:</span
+      ><span class="br">{{ memberPerformance?.totalWorkingHours || '0' }}</span>
+    </div>
+    <div>
+      <span>{{ accessTranslation + '.completed-tasks' | translate }}:</span
+      ><span class="br">{{ memberPerformance?.completeTasksCount || '0' }}</span>
+    </div>
+    <div>
+      <span>{{ accessTranslation + '.quality' | translate }}:</span>
+      <span *ngIf="memberPerformance?.performanceEmployee as performance">
+        <ng-container *ngFor="let x of [1, 2, 3, 4, 5]">
+          <mat-icon *ngIf="x <= performance.quality && x - performance.quality !== 0.5"> star </mat-icon>
+          <mat-icon *ngIf="x > performance.quality && x - performance.quality !== 0.5"> star_border </mat-icon>
+          <mat-icon *ngIf="x - performance.quality == 0.5"> star_half </mat-icon>
+        </ng-container>
+      </span>
+    </div>
+    <div>
+      <span>{{ accessTranslation + '.average-working-hours' | translate }} :</span
+      ><span class="br">{{ memberPerformance?.averageWorkingHours || '0' }}</span>
+    </div>
+    <div>
+      <span>{{ accessTranslation + '.in-progress-tasks' | translate }}:</span>
+      <span class="br">{{ memberPerformance?.inProgressTasksCount || '0' }}</span>
+    </div>
+    <div>
+      <span>{{ accessTranslation + '.productivity' | translate }}:</span>
+      <span *ngIf="memberPerformance?.performanceEmployee as performance">
+        <ng-container *ngFor="let x of [1, 2, 3, 4, 5]">
+          <mat-icon *ngIf="x <= performance.productivity && x - performance.productivity !== 0.5"> star </mat-icon>
+          <mat-icon *ngIf="x > performance.productivity && x - performance.productivity !== 0.5">
+            star_border
+          </mat-icon>
+          <mat-icon *ngIf="x - performance.productivity == 0.5"> star_half </mat-icon>
+        </ng-container>
+      </span>
+    </div>
+    <div>
+      <span>{{ accessTranslation + '.scheduled-working-hours' | translate }}:</span
+      ><span class="br">{{ memberPerformance?.scheduledWorkingHours || '0' }}</span>
+    </div>
+  </div>
+  <div class="chart">
+    <canvas #qualityProductivity></canvas>
+  </div>
+</div>

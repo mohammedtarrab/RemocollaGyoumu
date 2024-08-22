@@ -16,7 +16,10 @@
 </mat-form-field>
 
 <mat-form-field appearance="outline" *ngIf="isRange" class="date-picker" [formGroup]="formGroup">
-  <mat-label>{{ name }}</mat-label>
+  <mat-label
+    >{{ name }}
+    <!-- <span *ngIf="getInvalidControl()" class="asterisk">*</span> -->
+  </mat-label>
   <mat-date-range-input [formGroupName]="control ? control : 'datePickerRange'" [rangePicker]="picker">
     <input matStartDate formControlName="start" readonly />
     <input matEndDate formControlName="end" readonly />
@@ -29,4 +32,7 @@
   <mat-error>
     <app-error-viewer [control]="formGroup.get(control ? control : 'datePickerRange').get('end')"> </app-error-viewer>
   </mat-error>
+  <!-- <mat-error *ngIf="isDatePickerRangeInvalid()">
+    <app-error-viewer [control]="getInvalidControl()"></app-error-viewer>
+  </mat-error> -->
 </mat-form-field>

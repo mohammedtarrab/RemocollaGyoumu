@@ -1,0 +1,52 @@
+<app-custom-dialog
+  [headerTemplate]="headerTemplate"
+  [sectionTemplate]="[section]"
+  [footerTemplate]="footerTemplate"></app-custom-dialog>
+
+<ng-template #headerTemplate>
+  <p class="mat-display-1">{{data.accessTranslation + '.entries-links' | translate}}</p>
+</ng-template>
+<ng-template #section>
+  <div class="mat-typography">
+    <h4 class="mat-display-1 headline">
+      <mat-icon svgIcon="development_entry_type"></mat-icon>
+      {{data.accessTranslation + '.development' | translate}}
+    </h4>
+    <div *ngFor="let link of data['links'].development ; let i = index" class="link">
+      <ng-container *ngIf="link.url">
+        <span class="indexing-num">{{(i+1) +' -'}}</span>
+        <a [href]="link.href" target="_blank"> {{ link.url }} </a>
+      </ng-container>
+    </div>
+    <span *ngIf="data['links'].development.length == 0" class="empty-msg">
+      {{data.accessTranslation + '.no-links-to-show' | translate}}
+    </span>
+    <h4 class="mat-display-1 headline">
+      <mat-icon svgIcon="administration_entry_type"></mat-icon>
+      {{data.accessTranslation + '.administration' | translate}}
+    </h4>
+    <div *ngFor="let link of data['links'].administration ; let i = index" class="link">
+      <ng-container *ngIf="link.url">
+        <span class="indexing-num">{{(i+1) +' -'}}</span>
+        <a [href]="link.href" target="_blank"> {{ link.url }} </a>
+      </ng-container>
+    </div>
+    <span *ngIf="data['links'].administration.length == 0" class="empty-msg">
+      {{data.accessTranslation + '.no-links-to-show' | translate}}
+    </span>
+    <h4 class="mat-display-1 headline">
+      <mat-icon svgIcon="research_entry_type"></mat-icon>
+      {{data.accessTranslation + '.research' | translate}}
+    </h4>
+    <div *ngFor="let link of data['links'].research ; let i = index" class="link">
+      <ng-container *ngIf="link.url">
+        <span class="indexing-num">{{(i+1) +' -'}}</span>
+        <a [href]="link.href" target="_blank"> {{ link.url }} </a>
+      </ng-container>
+    </div>
+    <span *ngIf="data['links'].research.length == 0" class="empty-msg">
+      {{data.accessTranslation + '.no-links-to-show' | translate}}
+    </span>
+  </div>
+</ng-template>
+<ng-template #footerTemplate> </ng-template>

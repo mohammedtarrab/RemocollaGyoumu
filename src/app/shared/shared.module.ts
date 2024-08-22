@@ -60,7 +60,8 @@ import { AmountCellComponent } from './components/amount-cell/amount-cell.compon
 import { DateRanegTranslateCell } from './components/ag-grid/cellRenderer/date-range-cell.component';
 import { NumberCellComponent } from './components/ag-grid/cellRenderer/number-cell.component';
 import { YinPipe } from './pipes/yin.pipe';
-
+import { SearchBarComponent } from './components/search-bar/search-bar.component';
+import { EvaluateStarsComponent } from './components/evaluate-stars/evaluate-stars.component';
 export function playerFactory() {
   return player;
 }
@@ -120,6 +121,8 @@ const declarations = [
   EmployeeSearchListComponent,
   SearchableDropdownComponent,
   DateRanegTranslateCell,
+  SearchBarComponent,
+  EvaluateStarsComponent,
 ];
 
 @NgModule({

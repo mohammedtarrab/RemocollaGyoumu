@@ -5,9 +5,7 @@ import { ICellRendererParams, IHeaderParams } from 'ag-grid-community';
 import { availableRoutes } from 'src/app/core/constants/routes';
 import { WindowService } from 'src/app/shared/services/window.service';
 import { M23ListsService } from '../../services/m23-lists.service';
-/**
- * Angular component representing the header cell for the closed projects list in AG-Grid.
- */
+
 @Component({
   template: `
     <div class="header-excel">
@@ -15,12 +13,9 @@ import { M23ListsService } from '../../services/m23-lists.service';
         <mat-icon svgIcon="more_icon"></mat-icon>
       </button>
       <mat-menu #menu="matMenu" class="menu">
-        <button
-          mat-menu-item
-          (click)="exportClosedProjectsList()"
-          [title]="accessTranslation + '.export-company-closed-project-list' | translate">
+        <button mat-menu-item (click)="exportClosedProjectsList()">
           <mat-icon svgIcon="export_excel"></mat-icon>
-          <span>{{ accessTranslation + '.export-company-closed-project-list' | translate }}</span>
+          <span>{{ accessTranslation + '.export-closed-project-list' | translate }}</span>
         </button>
       </mat-menu>
     </div>
@@ -50,34 +45,26 @@ import { M23ListsService } from '../../services/m23-lists.service';
   ],
 })
 export class ClosedProjectsListHeaderCell implements IHeaderAngularComp {
-  /**
-   * Reference to the parent component.
-   */
   public componentParent;
   public accessTranslation = availableRoutes.projectManagement + '.' + availableRoutes.closedProjectsList;
   public params;
-  public rowData = [];
   public cell?: ICellRendererParams;
-
-  constructor(
-    private m23ListsService: M23ListsService,
-    private translate: TranslateService
-  ) {}
+  
+  constructor(private m23ListsService: M23ListsService, private translate: TranslateService) {}
 
   agInit(params: IHeaderParams<any>): void {
     this.params = params;
     this.componentParent = this.params.context.componentParent;
   }
 
+  rowData = [];
+
   refresh(params: IHeaderParams) {
     return false;
   }
 
-  /**
-   * Exports the closed projects list to Excel.
-   */
   exportClosedProjectsList() {
-    this.m23ListsService.exportCompanyClosedProjectsListExcel().subscribe({
+    this.m23ListsService.exportClosedProjectsListExcel().subscribe({
       next: res => {
         const fileName: string = this.translate.instant(this.accessTranslation + '.title');
         WindowService.exportExcelFile(res, fileName);

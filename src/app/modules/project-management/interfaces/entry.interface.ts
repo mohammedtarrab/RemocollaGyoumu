@@ -4,11 +4,12 @@ export interface Entry {
   description: string;
   from: number;
   id: number;
-  name: string;
+  title: string;
   project: { id: number; name: string; color: string };
   task: { id: number; name: string };
   to: number;
   type: number;
   actual: string;
   viewedDate: string;
+  entryLink:string;
 }

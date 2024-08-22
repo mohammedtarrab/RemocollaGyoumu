@@ -475,19 +475,25 @@ export const routes: IRoute[] = [
         url: '/' + availableRoutes.projectsList,
         icon: '',
       },
-      {
-        name: availableRoutes.projectsList + '.customer-title',
-        url: '/' + availableRoutes.customerProjectsList,
-        icon: '',
-      },
+      // {
+      //   name: availableRoutes.projectsList + '.customer-title',
+      //   url: '/' + availableRoutes.customerProjectsList,
+      //   icon: '',
+      // },
       {
         name: availableRoutes.closedProjectsList + '.title',
         url: '/' + availableRoutes.closedProjectsList,
         icon: '',
+        needed_permission: [permissions.m23_view_closed_project],
       },
+      // {
+      //   name: availableRoutes.closedProjectsList + '.customer-title',
+      //   url: '/' + availableRoutes.closedCustomerProjectsList,
+      //   icon: '',
+      // },
       {
-        name: availableRoutes.closedProjectsList + '.customer-title',
-        url: '/' + availableRoutes.closedCustomerProjectsList,
+        name: availableRoutes.projectsDashboard + '.my-dashboard',
+        url: '/' + 'dashboard/entries',
         icon: '',
       },
     ],

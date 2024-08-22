@@ -1,0 +1,58 @@
+<div class="mb-2 chart-container">
+  <form [formGroup]="hoursChartFormGroup" *ngIf="data">
+    <div class="row-center float-r" style="height: 10rem">
+      <div class="filter-board custom-padding" *ngIf="hoursChartFormGroup.get('type').value === 'day'">
+        <app-date-picker
+          class="mr-2"
+          [isRange]="true"
+          [name]="accessTranslation + '.due-date' | translate"
+          [formGroup]="hoursChartFormGroup"
+          [resettable]="false"
+          (updatedDate)="onRangeUpdated($event)"
+          tooltip
+          [tooltipContent]="
+            !hoursChartFormGroup.get('datePickerRange').valid
+              ? (accessTranslation + '.choose-date-range' | translate)
+              : ''
+          ">
+        </app-date-picker>
+        <button
+          mat-stroked-button
+          color="primary"
+          class="bg-white"
+          (click)="applyDaysChartFilter()"
+          [disabled]="!hoursChartFormGroup.get('datePickerRange').valid">
+          {{ 'buttons.apply' | translate }}
+        </button>
+        <button mat-stroked-button color="primary" class="bg-white" (click)="reset()">
+          {{ 'buttons.reset' | translate }}
+        </button>
+      </div>
+      <div class="filter-board" *ngIf="hoursChartFormGroup.get('type').value === 'month'">
+        <div class="d-flex flex-column">
+          <app-datepicker
+            [day]="false"
+            (newDate)="updateDate($event, 'start')"
+            [dateQuery]="initialDate"
+            class="mr-2"></app-datepicker>
+          <app-datepicker
+            [day]="false"
+            (newDate)="updateDate($event, 'end')"
+            [dateQuery]="initialDate"
+            class="mr-2"></app-datepicker>
+        </div>
+        <button mat-stroked-button color="primary" class="bg-white" (click)="applyMonthsChartFilter()">
+          {{ 'buttons.apply' | translate }}
+        </button>
+        <!-- [disabled]="form.value.start >= form.value.end || form.invalid"
+        [color]="form.value.start >= form.value.end || form.invalid ? 'accent' : 'primary'" -->
+      </div>
+
+      <mat-button-toggle-group formControlName="type">
+        <mat-button-toggle value="day">{{ accessTranslation + '.day' | translate }}</mat-button-toggle>
+        <mat-button-toggle value="month">{{ accessTranslation + '.month' | translate }}</mat-button-toggle>
+      </mat-button-toggle-group>
+    </div>
+  </form>
+  <canvas #projectHours></canvas>
+</div>

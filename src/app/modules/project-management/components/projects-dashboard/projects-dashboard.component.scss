@@ -1,0 +1,157 @@
+@import 'assets/styles/_mixins';
+.count {
+  font-size: 0.8rem;
+}
+::ng-deep app-projects-dashboard {
+  height: 100%;
+  .mat-button-toggle-checked {
+    color: var(--primaryColor) !important;
+    font-weight: 500;
+    background: #eee;
+    &:first-child {
+      border-bottom-left-radius: 1rem;
+      box-shadow: inset 0px -20px 0px -15px var(--primaryColor);
+    }
+    &:nth-of-type(2) {
+      border-radius: 0;
+      box-shadow: inset 0px -20px 0px -15px var(--primaryColor);
+    }
+    &:last-child {
+      border-bottom-right-radius: 1rem;
+      box-shadow: inset 0px -20px 0px -15px var(--primaryColor);
+    }
+  }
+  .mat-button-toggle {
+    width: 120px;
+    max-width: 120px;
+    min-width: 80px;
+    transition: all 300ms ease-out;
+    &:hover {
+      &:first-child {
+        border-bottom-left-radius: 1rem;
+        box-shadow: inset 0px -20px 0px -15px var(--primaryColor);
+      }
+      &:nth-of-type(2) {
+        border-radius: 0;
+        box-shadow: inset 0px -20px 0px -15px var(--primaryColor);
+      }
+      &:last-child {
+        border-bottom-right-radius: 1rem;
+        box-shadow: inset 0px -20px 0px -15px var(--primaryColor);
+      }
+    }
+  }
+  .mat-button-toggle-standalone.mat-button-toggle-appearance-standard:not([class*='mat-elevation-z']),
+  .mat-button-toggle-group-appearance-standard:not([class*='mat-elevation-z']) {
+    position: absolute;
+    left: 50%;
+    top: 5rem;
+    transform: translateX(-50%);
+    z-index: 100;
+    border-radius: 1rem;
+    border: 1px solid #eee;
+    border-radius: 1rem;
+  }
+
+  .mat-drawer.mat-drawer-end {
+    height: 98%;
+    margin: auto 0;
+  }
+}
+
+.board-header {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.4rem;
+  border: 1px solid var(--lightGray);
+  box-shadow:
+    0 1px 2px 0 rgba(60, 64, 67, 0.1),
+    0 1px 6px 1px rgba(60, 64, 67, 0.05);
+  position: relative;
+  z-index: 1;
+  background: white;
+  align-items: center;
+  border-radius: 0.5rem;
+  .search-filter {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    .square {
+      width: max-content;
+      min-width: 30px;
+      height: 30px;
+      border-radius: 0.25rem;
+      color: var(--white);
+      line-height: 30px;
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 0.1rem;
+      cursor: context-menu;
+      &:first-of-type {
+        background: gray;
+      }
+      &:nth-of-type(2) {
+        background: var(--primaryColor);
+      }
+      &:nth-of-type(3) {
+        background: var(--statusRed);
+      }
+    }
+  }
+}
+
+section.dashboard-grid-container {
+  overflow: auto;
+  height: 100%;
+  .tasks-grid {
+    position: relative;
+    flex-direction: row;
+    grid-column: 2 / span 12;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(auto, 1fr));
+    column-gap: 4rem;
+    row-gap: 2rem;
+    padding: 1rem;
+    & app-entry:last-child,
+    & app-task:last-child {
+      // padding-bottom: 5rem;
+    }
+    .no-data {
+      position: absolute;
+      left: 50%;
+      top: 45%;
+      transform: translate(-50%, -50%);
+    }
+  }
+  .mat-progress-spinner.loader-spinner {
+    bottom: 3rem;
+    left: 50%;
+    transform: translate(-50%, 0);
+  }
+  .entries-grid {
+    @extend .tasks-grid;
+    grid-template-columns: repeat(12, minmax(auto, 1fr));
+    column-gap: 3rem;
+    row-gap: 2rem;
+  }
+}
+
+// Responsive Tasks & Entries Grid
+app-entry,
+app-task {
+  display: -ms-inline-grid;
+  display: -moz-inline-grid;
+  @include for-xs {
+    grid-column-end: span 12;
+  }
+  @include for-sm {
+    grid-column-end: span 6;
+  }
+  @include for-md {
+    grid-column-end: span 4;
+  }
+  @include for-lg {
+    grid-column-end: span 3;
+  }
+}

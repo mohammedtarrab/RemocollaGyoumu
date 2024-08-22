@@ -5,7 +5,7 @@ import { registerLocaleData } from '@angular/common';
 import localeJa from '@angular/common/locales/ja';
 import { formatDate } from '@angular/common';
 import { TranslateService } from '@ngx-translate/core';
-import { UntypedFormGroup } from '@angular/forms';
+import { AbstractControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { Subscription } from 'rxjs';
 import * as moment from 'moment';
 
@@ -116,6 +116,33 @@ export class DatePickerComponent implements OnInit, OnDestroy {
 
     if (this.isRange) this.updateDate();
   }
+  // isDatePickerRangeInvalid(): boolean {
+  //   const startControl = this.formGroup.get('datePickerRange.start');
+  //   const endControl = this.formGroup.get('datePickerRange.end');
+  //   // Check if the start date is filled but end date is not, or vice versa
+  //   return (
+  //     (startControl?.value && !endControl?.value) ||
+  //     (!startControl?.value && endControl?.value) ||
+  //     startControl?.invalid ||
+  //     endControl?.invalid
+  //   );
+  // }
+
+  // getInvalidControl() {
+  //   const startControl = this.formGroup.get('datePickerRange.start');
+  //   const endControl = this.formGroup.get('datePickerRange.end');
+
+  //   if (startControl?.invalid && startControl?.touched) {
+  //     return startControl;
+  //   } else if (endControl?.invalid && endControl?.touched) {
+  //     return endControl;
+  //   }
+  //   else if(startControl.value&&!endControl.value){
+  //     return endControl
+  //   }
+  //   return null;
+  // }
+
   /**
    * Updates the date range when the end date changes.
    */
@@ -142,7 +169,7 @@ export class DatePickerComponent implements OnInit, OnDestroy {
    * Resets the form group associated with the date picker.
    */
   resetFormGroup() {
-    this.formGroup.reset();
+    this.formGroup.get('datePickerRange').reset();
   }
 
   ngOnDestroy(): void {

@@ -143,7 +143,7 @@ export class TimePickerDropComponent implements OnInit, OnChanges, OnDestroy {
         /**
          * If the value is falsy and not in range mode, reset 'myControl'.
          */
-        if (!v && !this.range) this.myControl.reset('');
+        if (v=== undefined && !this.range) this.myControl.reset('');
 
         /**
          * Asynchronously check and set errors in 'myControl' based on 'valueControl'.

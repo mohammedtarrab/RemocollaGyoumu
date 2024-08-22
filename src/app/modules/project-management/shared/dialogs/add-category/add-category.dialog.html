@@ -1,0 +1,36 @@
+<app-custom-dialog
+  [headerTemplate]="headerTemplate"
+  [messageTemplate]="section"
+  [footerTemplate]="footerTemplate"
+  [hideClose]="true"></app-custom-dialog>
+
+<ng-template #headerTemplate>
+  <p class="mat-display-1">
+    {{!data?.edit ? (accessTranslation + '.add-new-category' | translate ):( accessTranslation + '.edit-new-category'|
+    translate)}}
+  </p>
+</ng-template>
+
+<ng-template #section>
+  <form class="mat-typography" [formGroup]="addCategoryFormGroup" (ngSubmit)="submitForm()">
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>{{ accessTranslation + '.category-name' | translate }}</mat-label>
+      <input #categoryName matInput type="text" autocomplete="off" formControlName="categoryName" />
+      <mat-error><app-error-viewer [control]="getFormControl()"></app-error-viewer></mat-error>
+    </mat-form-field>
+  </form>
+</ng-template>
+
+<ng-template #footerTemplate>
+  <button mat-stroked-button color="accent" class="bg-white" (click)="dialogRef.close()">
+    {{ 'buttons.cancel' | translate }}
+  </button>
+  <button
+    mat-stroked-button
+    color="primary"
+    class="bg-white"
+    [disabled]="!getFormControl().valid"
+    (click)="submitForm()">
+    {{ 'buttons.save' | translate }}
+  </button>
+</ng-template>

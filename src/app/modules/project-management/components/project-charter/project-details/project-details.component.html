@@ -1,229 +1,144 @@
 <div class="top-btn">
-  <ng-container *ngIf="!editMode">
-    <mat-form-field
-      appearance="outline"
-      class="w-100"
-      [matTooltip]="'tooltip.select-the-current-status-for-the-project' | translate">
-      <mat-label>{{ accessTranslation + '.status' | translate }}</mat-label>
-      <mat-select [(ngModel)]="projectStatus" (valueChange)="onChangeProjectStatus($event)">
-        <mat-option *ngFor="let status of projectStatuses; let i = index" [value]="i + 1">
-          {{ accessTranslation + '.' + status | translate }}
-        </mat-option>
-      </mat-select>
-    </mat-form-field>
-    <button
-      mat-stroked-button
-      color="yellow"
-      (click)="switchEditMode()"
-      matTooltipPosition="left"
-      [matTooltip]="
-        projectDetails?.status === 3 || projectDetails?.status === 4
-          ? ('tooltip.project-closed' | translate)
-          : ('buttons.edit' | translate)
-      "
-      [ngClass]="{ 'custom-disabled-button': projectDetails?.status === 3 || projectDetails?.status === 4 }">
-      <mat-icon svgIcon="edit_list"> </mat-icon>
-    </button>
-    <div class="header-excel">
-      <button mat-icon-button [matMenuTriggerFor]="menu">
-        <mat-icon svgIcon="more_icon"></mat-icon>
-      </button>
-      <mat-menu #menu="matMenu" class="menu">
-        <button mat-menu-item (click)="exportExcelList()">
-          <mat-icon svgIcon="export_excel"></mat-icon>
-          <span>{{ accessTranslation + '.export-list' | translate }}</span>
-        </button>
-      </mat-menu>
-    </div>
-  </ng-container>
-  <ng-container *ngIf="editMode">
-    <button
-      mat-stroked-button
-      color="gray"
-      (click)="switchEditMode(); fillFormValues()"
-      [matTooltip]="'tooltip.close' | translate">
-      <mat-icon svgIcon="close"> </mat-icon>
-    </button>
-    <button
-      mat-stroked-button
-      color="save"
-      [disabled]="!charterFormGroup.valid || checkDates(charterFormGroup.value.start, charterFormGroup.value.end)"
-      (click)="save()"
-      [matTooltip]="'tooltip.save' | translate">
-      <mat-icon svgIcon="save"> </mat-icon>
-    </button>
-  </ng-container>
+  <button
+    mat-stroked-button
+    color="yellow"
+    (click)="switchEditMode()"
+    *ngIf="canEditProject && !editMode && !isClosedProject">
+    <mat-icon svgIcon="edit_list"> </mat-icon>
+  </button>
+  <button
+  class="export"
+  *ngIf="!editMode"
+    mat-stroked-button
+    matTooltip="{{ accessTranslation + '.export-project-details' | translate }}"
+    (click)="exportExcelProjectDetails()">
+    <mat-icon svgIcon="export_excel"> </mat-icon>
+  </button>
+
+  <button mat-stroked-button color="gray" (click)="switchEditMode(); fillFormValues()" *ngIf="editMode">
+    <mat-icon svgIcon="close"> </mat-icon>
+  </button>
+  <button mat-stroked-button color="save" (click)="save()" *ngIf="editMode" [disabled]="charterFormGroup.invalid">
+    <mat-icon svgIcon="save"> </mat-icon>
+  </button>
 </div>
-<div class="project-details" *ngIf="!editMode && projectDetails">
-  <mat-icon svgIcon="back" class="back-btn" (click)="back()" [matTooltip]="'tooltip.back' | translate"> </mat-icon>
+<div class="project-details" [formGroup]="charterFormGroup">
   <div class="details-content">
-    <div class="w-100">
-      <div class="row-center gap-1 mb-1">
+    <div class="w-50">
+      <div class="row-center gap-1">
         <h4
+          *ngIf="!editMode"
           class="mat-subheading-1 br"
-          [matTooltip]="projectDetails?.name?.split('').length > 25 ? projectDetails?.name : ''">
-          {{
-            projectDetails?.name?.split('').length > 25
-              ? projectDetails?.name.substr(0, 25) + '...'
-              : projectDetails?.name
-          }}
+          [matTooltip]="projectDetails?.name?.split('').length > 20 ? projectDetails?.name : ''">
+          {{ projectDetails?.name }}
         </h4>
+        <mat-form-field appearance="outline" *ngIf="editMode">
+          <mat-label>{{ accessTranslation + '.project-name' | translate }}</mat-label>
+          <input type="text" matInput formControlName="name" autocomplete="off" />
+          <mat-error><app-error-viewer [control]="charterFormGroup.get('name')"></app-error-viewer></mat-error>
+        </mat-form-field>
         <app-color-picker
-          class="mt-05"
-          [matTooltip]="editMode ? ('tooltip.choose-project-color' | translate) : ''"
-          [viewMode]="true"
+          *ngIf="projectDetails?.color"
+          [viewMode]="editMode ? false : true"
           [colorControl]="charterFormGroup?.get('color')"
           [colors]="colors"></app-color-picker>
       </div>
-      <span class="row-center date mb-3">
-        <mat-icon svgIcon="date" class="mr-05"></mat-icon>
+      <p class="mat-display-2 br" *ngIf="!editMode && projectDetails?.description">
         {{
-          (projectDetails?.start | dateTranslate: translate.currentLang) +
-            ' ~ ' +
-            (projectDetails?.end | dateTranslate: translate.currentLang)
+          projectDetails?.description?.split('').length > 150 && !seeMore
+            ? projectDetails?.description?.substring(0, 150) + '...'
+            : projectDetails?.description
         }}
-      </span>
-      <div class="grid-wrapper">
-        <div>
-          <div class="f-bold">{{ (accessTranslation + '.project-manager' | translate) + ': ' }}</div>
-          <p class="br">{{ projectDetails?.projectManager | nameJapan }}</p>
-        </div>
-        <div>
-          <div class="f-bold">{{ (accessTranslation + '.role' | translate) + ': ' }}</div>
-          <p class="br">{{ projectDetails?.projectManager?.role }}</p>
-        </div>
-        <div>
-          <div class="f-bold">{{ (accessTranslation + '.tecris' | translate) + ': ' }}</div>
-          <p class="br">
-            {{
-              projectDetails?.projectManager['tecris']
-                ? (accessTranslation + '.included' | translate)
-                : (accessTranslation + '.not-included' | translate)
-            }}
-          </p>
-        </div>
-        <div>
-          <div class="f-bold">{{ (accessTranslation + '.hours-spent' | translate) + ': ' }}</div>
-          <p class="br">
-            {{ projectDetails?.projectManager['spentHours'] + ('shared.hour-sign' | translate) }}
-          </p>
-        </div>
-        <div>
-          <div class="f-bold">{{ (accessTranslation + '.responsibilities' | translate) + ': ' }}</div>
-          <p class="br">{{ projectDetails?.projectManager?.responsibilities }}</p>
-        </div>
-      </div>
-      <div class="desciption">
-        <div class="f-bold">{{ accessTranslation + '.description' | translate }}:</div>
-        <ng-container *ngIf="projectDetails?.description as desc">
-          <p class="desciption-field br">{{ desc }}</p>
-        </ng-container>
-        <p *ngIf="!projectDetails?.description" class="f-size1">
-          {{ accessTranslation + '.no-description-yet' | translate }}
-        </p>
-      </div>
-    </div>
-  </div>
-</div>
-
-<div [formGroup]="charterFormGroup" *ngIf="editMode" class="project-details-edit">
-  <div class="w-50">
-    <div class="d-flex gap-1 mb-1" style="align-items: center">
-      <mat-form-field
-        appearance="outline"
-        *ngIf="editMode"
-        class="w-100"
-        [matTooltip]="'tooltip.enter-a-name-for-the-project' | translate">
-        <mat-label>{{ accessTranslation + '.project-name' | translate }}</mat-label>
-        <input type="text" matInput formControlName="name" autocomplete="off" />
-        <mat-error><app-error-viewer [control]="charterFormGroup.get('name')"></app-error-viewer></mat-error>
+        <a *ngIf="projectDetails?.description?.split('').length > 150" (click)="seeMore = !seeMore" class="see-more">
+          {{ !seeMore ? (accessTranslation + '.see-more' | translate) : (accessTranslation + '.see-less' | translate) }}
+        </a>
+      </p>
+      <mat-form-field appearance="outline" class="textarea" *ngIf="editMode">
+        <mat-label>{{ accessTranslation + '.description' | translate }}</mat-label>
+        <textarea matInput rows="11" cols="111" formControlName="description"></textarea>
+        <mat-error><app-error-viewer [control]="charterFormGroup.get('description')"></app-error-viewer></mat-error>
       </mat-form-field>
-      <app-color-picker
-        [matTooltip]="editMode ? ('tooltip.choose-project-color' | translate) : ''"
-        [viewMode]="false"
-        [colorControl]="charterFormGroup?.get('color')"
-        [colors]="colors"></app-color-picker>
     </div>
-    <div class="d-flex gap-1 mb-1">
-      <app-date-picker
-        class="date-picker"
-        [matTooltip]="'tooltip.select-start-date-project' | translate"
-        [control]="charterFormGroup.get('start')"
-        [name]="accessTranslation + '.start-date' | translate"></app-date-picker>
-      <app-date-picker
-        class="date-picker"
-        [matTooltip]="'tooltip.select-end-date-project' | translate"
-        [control]="charterFormGroup.get('end')"
-        [name]="accessTranslation + '.end-date' | translate"></app-date-picker>
-    </div>
-    <ng-container formGroupName="projectManager">
-      <div class="d-flex gap-1" style="margin: 0 !important">
+
+    <div class="right-details" *ngIf="projectDetails?.color">
+      <span class="row-center" *ngIf="!editMode && (projectDetails?.start || projectDetails?.end)">
+        <mat-icon svgIcon="date"></mat-icon>
+        <span>
+          <span *ngIf="projectDetails?.start">
+            {{ projectDetails?.start | dateTranslate: translate.currentLang }}
+          </span>
+          <span *ngIf="projectDetails?.start && projectDetails?.end"> ~ </span>
+          <span *ngIf="projectDetails?.end">
+            {{ projectDetails?.end | dateTranslate: translate.currentLang }}
+          </span>
+        </span>
+      </span>
+      <div class="date" *ngIf="editMode">
+        <app-date-picker
+          class="mb-1"
+          [control]="charterFormGroup.get('start')"
+          [name]="accessTranslation + '.start-date' | translate"
+          [isRange]="false"></app-date-picker>
+        <app-date-picker
+          class="mb-1"
+          [control]="charterFormGroup.get('end')"
+          [name]="accessTranslation + '.end-date' | translate"
+          [isRange]="false"></app-date-picker>
+      </div>
+      <span class="row-center">
+        <mat-icon svgIcon="hour"></mat-icon>
+        {{ projectDetails?.hours + ' ' + (accessTranslation + '.hours' | translate) }}
+      </span>
+      <span span class="row-center" *ngIf="!editMode">
+        {{ (accessTranslation + '.project-manager' | translate) + ': ' + (projectDetails?.projectManager | nameJapan) }}
+      </span>
+      <span class="row-center" *ngIf="editMode">
         <app-searchable-dropdown
-          class="mb-1 w-100"
-          [matTooltip]="'tooltip.choose-project-manager' | translate"
-          [showProperties]="['nameFamilyKanji', 'nameKanji']"
-          [currentValue]="charterFormGroup.get('projectManager').value"
+          [showProperties]="['name']"
+          [currentValue]="currentManager"
           [accessTranslation]="accessTranslation"
           [skipReset]="true"
           [allUsers]="true"
-          [fControl]="charterFormGroup.get('projectManager').get('id')"
-          apiEndpoint="project-management/search-employees"
-          filterOn="employee_name"
+          [fControl]="charterFormGroup.get('projectManager')"
+          [apiEndpoint]="'project-management/project/team-members/' + id"
+          filterOn="employeeName"
           label="project-manager"
-          placeholder="search-for-employee">
+          placeholder="select-project-manager">
         </app-searchable-dropdown>
-        <!-- <m4-employee-search-list
-          [required]="true"
-          class="mb-1 w-100"
-          [matTooltip]="'tooltip.choose-project-manager' | translate"
-          [allUsers]="true"
-          [fControl]="charterFormGroup.get('projectManager').get('id')"
-          [v]="charterFormGroup.get('projectManager')?.get('id').value"
-          name="project-manager"
-          [accessTranslation]="accessTranslation"></m4-employee-search-list> -->
-      </div>
-      <div class="d-flex mb-1 gap-1" style="align-items: center">
-        <mat-form-field
-          appearance="outline"
-          *ngIf="editMode"
-          class="w-100"
-          [matTooltip]="'tooltip.set-project-manager-role' | translate">
-          <mat-label>{{ accessTranslation + '.role' | translate }}</mat-label>
-          <input type="text" matInput formControlName="role" autocomplete="off" />
+        <!-- <mat-form-field appearance="outline" class="w-100">
+          <mat-label>{{ accessTranslation + '.project-manager' | translate }}</mat-label>
+          <mat-select formControlName="projectManager">
+            <mat-option *ngFor="let member of projectDetails.teamMembers" [value]="member.id">
+              {{ member | nameJapan }}
+            </mat-option>
+          </mat-select>
           <mat-error>
-            <app-error-viewer [control]="charterFormGroup.get('projectManager')?.get('role')"></app-error-viewer>
+            <app-error-viewer [control]="charterFormGroup.get('projectManager')"> </app-error-viewer>
+          </mat-error>
+        </mat-form-field> -->
+      </span>
+      <span class="row-center" *ngIf="!editMode"
+        >{{
+          (accessTranslation + '.status' | translate) +
+            ': ' +
+            (accessTranslation + '.' + projectStatuses[projectDetails?.status - 1].name | translate)
+        }}
+      </span>
+      <span class="row-center" *ngIf="editMode">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>{{ accessTranslation + '.status' | translate }}</mat-label>
+          <mat-select formControlName="status">
+            <mat-option *ngFor="let status of projectStatuses; let i = index" [value]="status.id">
+              {{ accessTranslation + '.' + status.name | translate }}
+            </mat-option>
+          </mat-select>
+          <mat-error>
+            <app-error-viewer [control]="charterFormGroup.get('status')"> </app-error-viewer>
           </mat-error>
         </mat-form-field>
-        <mat-checkbox formControlName="tecris" color="primary">{{
-          accessTranslation + '.tecris' | translate
-        }}</mat-checkbox>
-      </div>
-      <div class="d-flex mb-1 gap-1">
-        <mat-form-field
-          appearance="outline"
-          *ngIf="editMode"
-          class="w-100"
-          [matTooltip]="'tooltip.set-project-manager-responsibilities' | translate">
-          <mat-label>{{ accessTranslation + '.responsibilities' | translate }}</mat-label>
-          <input type="text" matInput formControlName="responsibilities" autocomplete="off" />
-          <mat-error>
-            <app-error-viewer
-              [control]="charterFormGroup.get('projectManager')?.get('responsibilities')"></app-error-viewer>
-          </mat-error>
-        </mat-form-field>
-      </div>
-    </ng-container>
-  </div>
-  <div class="w-50">
-    <mat-form-field
-      appearance="outline"
-      class="textarea w-100"
-      [matTooltip]="'tooltip.write-a-description-about-the-project' | translate">
-      <mat-label>{{ accessTranslation + '.description' | translate }}</mat-label>
-      <textarea matInput rows="13" cols="111" formControlName="description" style="font-size: 13px"></textarea>
-      <mat-error>
-        <app-error-viewer [control]="charterFormGroup.get('description')"></app-error-viewer>
-      </mat-error>
-    </mat-form-field>
+      </span>
+    </div>
   </div>
 </div>
+<m23-task-status-chart [accessTranslation]="accessTranslation"></m23-task-status-chart>
+<m23-spent-hours-chart [accessTranslation]="accessTranslation" (dateRange)="getDate($event)"></m23-spent-hours-chart>

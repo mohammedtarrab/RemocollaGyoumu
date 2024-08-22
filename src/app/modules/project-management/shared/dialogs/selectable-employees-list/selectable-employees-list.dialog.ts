@@ -1,10 +1,9 @@
 import { Component, Inject, OnInit } from '@angular/core';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { availableRoutes } from 'src/app/core/constants/routes';
-import { UntypedFormControl } from '@angular/forms';
-/**
- * A dialog component for selecting employees with an option to save the selected list when adding new project.
- */
+import { UntypedFormBuilder, UntypedFormControl } from '@angular/forms';
+import { CharterService } from '../../../services/charter.service';
+
 @Component({
   selector: 'selectable-employees-list-dialog-user',
   templateUrl: './selectable-employees-list.dialog.html',
@@ -14,34 +13,38 @@ export class SelectableEmployeesListDialog implements OnInit {
   accessTranslation = availableRoutes.projectManagement + '.' + availableRoutes.projectCharter;
   userId: UntypedFormControl;
   selectedList = [];
-
   constructor(
     @Inject(MAT_DIALOG_DATA) public data: any,
-    private dialogRef: MatDialogRef<SelectableEmployeesListDialog>
+    private dialogRef: MatDialogRef<SelectableEmployeesListDialog>,
+    private fb: UntypedFormBuilder,
+    public charterService: CharterService,
   ) {}
 
-  ngOnInit(): void {}
+  ngOnInit(): void {
+    this.initFormGroup();
+    this.updateFormGroup();
+  }
 
-  /**
-   * Cancels and closes the dialog without saving changes.
-   * @memberof SelectableEmployeesListDialog
-   */
   cancel() {
     this.dialogRef.close();
   }
 
-  /**
-   * Handles the change in the selected list.
-   * @param {any[]} selectedList - The updated selected list.
-   */
+  private initFormGroup() {
+    // this.selectableEmployeesListFormGroup = this.fb.group({
+    // })
+  }
+  private updateFormGroup() {
+    // this.selectableEmployeesListFormGroup.patchValue({...this.data})
+  }
   onSelectedListChange(selectedList) {
     this.selectedList = selectedList;
   }
-
-  /**
-   * Saves the selected list by emitting an array of selected employee IDs.
-   */
   save() {
-    this.dialogRef.close(this.selectedList.map(el => el.id));
+
+
+    this.charterService.addProjectTeamMembers(this.data.id, { employeeIds: this.selectedList.map(el => el.id) }).subscribe(res => {
+      this.dialogRef.close(res.data.teamMembers);
+      // this.gridOptions.api.setRowData(res.data.employees);
+    });
   }
 }

@@ -149,8 +149,6 @@ export class FillInReportService {
     for (let i = 0; i < entryTypes.length; i++) {
       const timeSlot: TimeSlot | EntryType = entryTypes[i];
       if (pins.comeTime && (timeSlot.starts_at < pins.comeTime || timeSlot.ends_at < pins.comeTime)) {
-        console.log(timeSlot.starts_at);
-        console.log(timeSlot.ends_at);
         this.sameTimeTimeSlot = false;
         this.conflictWithArrivalTime = true;
 

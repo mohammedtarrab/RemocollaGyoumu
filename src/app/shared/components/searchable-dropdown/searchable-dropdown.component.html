@@ -23,7 +23,7 @@
       <mat-option *ngFor="let item of filteredList" [value]="item.id" style="height: 3.5em !important">
         <div class="item-container">
           <img [src]="item?.image" *ngIf="item?.image" />
-          <span *ngFor="let property of showProperties">{{ item[property] }} </span>
+          <span>{{ item.nameFamilyKanji ? item.nameFamilyKanji + ' ' + item.nameKanji : item.name }}</span>
         </div>
       </mat-option>
       <mat-option *ngIf="currentValue?.id" [value]="currentValue.id" style="height: 3.5em !important; display: none">

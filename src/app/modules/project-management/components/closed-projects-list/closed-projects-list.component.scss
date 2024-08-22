@@ -1,14 +1,28 @@
-.list-grid {
-  width: 100%;
-  height: 72vh !important;
+// .list-grid {
+//   width: 100%;
+//   height: 72vh !important;
+// }
+// .top-section {
+//   display: flex;
+//   justify-content: flex-end;
+//   padding: 0.5rem 0;
+// }
+
+:host {
+  height: 100%;
 }
-.top-section {
+.list-container {
   display: flex;
-  justify-content: flex-end;
-  padding: 0.5rem 0;
-}
-:ng-deep {
-  .ag-row {
-    cursor: initial !important;
+  flex-direction: column;
+  height: 100%;
+  .list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .list-grid {
+    width: 100%;
+    height: 95%;
+    margin-top: 1rem;
   }
 }
