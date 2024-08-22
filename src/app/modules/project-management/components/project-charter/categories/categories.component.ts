@@ -36,6 +36,7 @@ export class CategoriesComponent implements OnInit {
   canAddTask = false;
   isClosedProject: boolean = false;
   isLoading: boolean = false;
+  private currentRoute: string = '';
   statusPermissions: TaskStatusPermissions[];
   projectDate: { start: string; end: string } = { start: '', end: '' };
   listOfInputs = {
@@ -74,6 +75,9 @@ export class CategoriesComponent implements OnInit {
       categories: this.fb.array([]),
     });
     this.getProjectCategories();
+    this.route.url.subscribe(() => {
+      this.currentRoute = this.router.url;
+    });
   }
 
   getProjectCategories() {
@@ -118,7 +122,6 @@ export class CategoriesComponent implements OnInit {
           start: [task.start],
           end: [task.end],
           name: [task.name],
-          priority: [task.priority],
           status: [task.status],
           estimatedHours: [task.estimatedHours],
           totalTimeEntries: [task.totalTimeEntries],
@@ -132,6 +135,10 @@ export class CategoriesComponent implements OnInit {
           canViewTask: [task.canViewTask],
           canEditProgress: [task.canEditProgress],
           canChangeAssignedEmployee: [task.canChangeAssignedEmployee],
+          entries: [task.entries],
+          priority: [task.priority],
+          productivity: [task.productivity],
+          quality: [task.quality],
         })
       );
     });
@@ -148,7 +155,7 @@ export class CategoriesComponent implements OnInit {
         if (categoryName) {
           this.charterService.addNewCategory(categoryName, this.id).subscribe(({ data }) => {
             (this.categoriesForm.get('categories') as UntypedFormArray).push(
-              this.fb.group({ id: data.id, name: data.name, tasks: this.fb.array([]) })
+              this.fb.group({ id: data.id, name: data.name, tasks: this.fb.array([]), entries: data.entries })
             );
           });
           this.cdk.detectChanges();
@@ -180,14 +187,14 @@ export class CategoriesComponent implements OnInit {
       });
   }
 
-  deleteCategory(id: number, index: number) {
+  deleteCategory(id: number, index: number, name: string) {
     this.dialog
       .openDialog(DeleteDialogComponent, {
         width: '500px',
         height: '200px',
         data: {
           title: 'category',
-          nameToDelete: 'hola',
+          nameToDelete: name,
           msg: 'delete-msg',
         },
       })
@@ -286,10 +293,17 @@ export class CategoriesComponent implements OnInit {
   }
 
   viewTaskDetails = task => {
-    if (task.canViewTask)
-      this.router.navigateByUrl(
-        'layout/projects-management/projects-list/' + this.id + '/categories/' + 'task/' + task?.id
-      );
+    if (task.canViewTask) {
+      if (this.currentRoute.includes('closed-projects-list')) {
+        this.router.navigateByUrl(
+          'layout/projects-management/closed-projects-list/' + this.id + '/categories/task/' + task?.id
+        );
+      } else {
+        this.router.navigateByUrl(
+          'layout/projects-management/projects-list/' + this.id + '/categories/task/' + task?.id
+        );
+      }
+    }
   };
 
   catchSelectedTask(selectedTask: { id: number; type: string }, category) {
