@@ -98,7 +98,7 @@
                 <button
                   mat-menu-item
                   [disabled]="false"
-                  (click)="deleteCategory(category.value.id, i)"
+                  (click)="deleteCategory(category.value.id, i,category.value.name)"
                   *ngIf="canDeleteCategory && !isClosedProject"
                   class="delete-category-btn">
                   <mat-icon style="color: var(--statusRed) !important">delete_outline</mat-icon>
@@ -125,7 +125,7 @@
                   *ngFor="let task of getTasks(category).controls; let j = index"
                   (taskId)="catchSelectedTask($event, category)"
                   [formGroupName]="j"
-                  [taskData]="task?.value"
+                  [taskData]="task.value"
                   [isClosedProject]="isClosedProject"
                   [openTaskDetailsFn]="viewTaskDetails"
                   [userShow]="true">
