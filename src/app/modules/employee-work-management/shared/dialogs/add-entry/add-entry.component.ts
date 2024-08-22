@@ -39,6 +39,7 @@ export class AddEntryComponent implements OnInit, OnDestroy {
   optionSelectedOfEntry: Project | Break;
   sub$: Subscription;
   tasks = [];
+  disableTask: boolean = false;
   isLoading = false;
   constructor(
     @Inject(MAT_DIALOG_DATA)
@@ -98,8 +99,7 @@ export class AddEntryComponent implements OnInit, OnDestroy {
       this.getControl('model_id').setValue(null);
       this.dashboardService.getMemberTasks(optionValue?.id).subscribe({
         next: res => {
-          this.isLoading = false;
-          this.tasks = res.data;
+          this.checkValidTask(res.data); // const backupTask: UntypedFormGroup = this.timeSlotForm.value;
         },
         error: () => {
           this.isLoading = false;
@@ -163,9 +163,35 @@ export class AddEntryComponent implements OnInit, OnDestroy {
     if (this.selectedTimeSlot?.model_object?.project) {
       this.isLoading = true;
       this.dashboardService.getMemberTasks(this.selectedTimeSlot?.model_object?.project?.id).subscribe(res => {
-        this.isLoading = false;
-        this.tasks = res.data;
+        this.checkValidTask(res.data);
       });
+    }
+  }
+  checkValidTask(tasks: any[]) {
+    if (this.data.timeSlotIndex === null) {
+      this.isLoading = false;
+      this.disableTask = false;
+      this.tasks = tasks;
+      return;
+    } else {
+      const backupTask = this.timeSlotForm.value.model_object;
+      this.disableTask = false;
+      this.tasks = [];
+      this.isLoading = false;
+      tasks.forEach(task => {
+        if (task.id === this.timeSlotForm.value.model_object.id) {
+          this.tasks = tasks;
+          this.timeSlotForm.get('model_id').enable();
+          return;
+        }
+      });
+      if (this.tasks.length === 0) {
+        this.disableTask = true;
+        this.timeSlotForm.get('model_id').setValue(this.timeSlotForm.value.model_object.id);
+        this.tasks.push(backupTask);
+        this.timeSlotForm.get('model_id').disable();
+        return;
+      }
     }
   }
   updateValidatorsBasedOnMode(mode: string): void {

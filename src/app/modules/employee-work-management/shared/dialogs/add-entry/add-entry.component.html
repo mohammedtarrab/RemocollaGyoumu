@@ -116,7 +116,11 @@
 
         <mat-form-field appearance="outline" class="w-100 mb-1">
           <mat-label>{{ m23AccessTranslation + '.task' | translate }}</mat-label>
-          <mat-select autocomplete="off" formControlName="model_id" panelClass="dropDown-overlay">
+          <mat-select
+            [matTooltip]="disableTask ? 'tooltipMessage' : ''"
+            autocomplete="off"
+            formControlName="model_id"
+            panelClass="dropDown-overlay">
             <mat-option *ngFor="let task of tasks" [value]="task.id"> {{ task.name }} </mat-option>
           </mat-select>
           <mat-spinner *ngIf="isLoading" matSuffix [diameter]="20"></mat-spinner>
