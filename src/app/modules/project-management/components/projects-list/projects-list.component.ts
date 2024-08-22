@@ -14,7 +14,17 @@ import { CharterService } from '../../services/charter.service';
 export class ProjectsListComponent extends ProjectsListGrid implements OnInit {
   public listOfInputs = {
     project_name: { name: 'project-name', type: 'input', control: 'name' },
-    project_manager: { name: 'project-manager', type: 'input', control: 'projectManager' },
+    nameEmployee: {
+      name: 'project-manager',
+      type: 'searchable-dropdown',
+      control: 'employee_id',
+      apiEndpoint: 'project-management/team-member/projects-managers',
+      label: 'project-manager',
+      placeholder: 'search-for-project-manager',
+      filterOn: 'employee_name',
+      showProperties: ['nameFamilyKanji', 'nameKanji'],
+    },
+    // project_manager: { name: 'project-manager', type: 'input', control: 'projectManager' },
     status: {
       name: 'status',
       type: 'enum',
@@ -53,8 +63,8 @@ export class ProjectsListComponent extends ProjectsListGrid implements OnInit {
         this.paginationConfig = { ...this.paginationConfig, last_page: res.meta.last_page };
         this.gridOptions.api.setRowData(res.data);
         this.canAddProject = res.canAddProject;
-        this.canDeleteProject = res.canAddProject;
-        this.canChangeProjectStatus = res.canAddProject;
+        this.canDeleteProject = res.canDeleteProject;
+        this.canChangeProjectStatus = res.canChangeProjectStatus;
         this.charterService.canDeleteProject = res.canDeleteProject;
         this.charterService.canChangeProjectStatus = res.canChangeProjectStatus;
       });
