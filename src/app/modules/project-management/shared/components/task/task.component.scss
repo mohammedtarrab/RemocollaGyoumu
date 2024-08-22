@@ -184,6 +184,9 @@
   align-items: center;
   column-gap: 0.7rem;
   padding: 0.4rem 0;
+  img {
+    border-radius: 50%;
+  }
 }
 .passed-estimated-hours {
   color: #ff4343 !important;
