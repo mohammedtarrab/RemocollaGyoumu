@@ -28,13 +28,15 @@ const routes: Routes = [
   {
     path: '',
     pathMatch: 'full',
-    redirectTo: 'dashboard/entries',
+    redirectTo: 'projects-list',
   },
+
   {
     path: 'dashboard',
     pathMatch: 'full',
     redirectTo: 'dashboard/entries',
   },
+
   {
     path: '',
     data: { breadcrumb: '' },
@@ -61,13 +63,17 @@ const routes: Routes = [
             children: [
               {
                 path: ':id',
-                data: { breadcrumb: 'details' },
+                data: { breadcrumb: '' },
                 component: TaskDetailsComponent,
               },
             ],
           },
         ],
       },
+
+      /**
+       *start project List
+       */
       {
         path: availableRoutes.projectsList,
         data: { breadcrumb: availableRoutes.projectsList },
@@ -95,7 +101,6 @@ const routes: Routes = [
               {
                 path: '',
                 data: { breadcrumb: '' },
-                // component: CategoriesComponent,
                 children: [
                   {
                     path: 'categories',
@@ -129,6 +134,9 @@ const routes: Routes = [
           },
         ],
       },
+      /**
+       *end project List
+       */
       {
         path: availableRoutes.closedProjectsList,
         data: { breadcrumb: availableRoutes.closedProjectsList },
@@ -138,11 +146,11 @@ const routes: Routes = [
             data: { breadcrumb: '' },
             component: ClosedProjectsListComponent,
           },
-          {
-            path: availableRoutes.addProject,
-            data: { breadcrumb: availableRoutes.addProject },
-            component: AddProjectComponent,
-          },
+          // {
+          //   path: availableRoutes.addProject,
+          //   data: { breadcrumb: availableRoutes.addProject },
+          //   component: AddProjectComponent,
+          // },
           {
             path: ':id',
             data: { breadcrumb: '' },
@@ -170,7 +178,7 @@ const routes: Routes = [
                       {
                         path: 'task',
                         data: { breadcrumb: 'task' },
-                        children: [{ path: ':id', data: { breadcrumb: 'details' }, component: TaskDetailsComponent }],
+                        children: [{ path: ':id', data: { breadcrumb: '' }, component: TaskDetailsComponent }],
                       },
                     ],
                   },
@@ -185,6 +193,7 @@ const routes: Routes = [
           },
         ],
       },
+
       {
         path: availableRoutes.teamMembersPerformanceList,
         data: { breadcrumb: availableRoutes.teamMembersPerformanceList },
