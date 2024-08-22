@@ -1503,6 +1503,7 @@
     "title": "Project Management",
     "projects-dashboard": {
       "title": "Projects Dashboard",
+      "my-dashboard": "My Dashboard",
       "name": "Name",
       "total": "Total",
       "task-priority": "Task Priority",
@@ -1634,7 +1635,8 @@
       "comments": "Comments",
       "export-projects-list": "Export Projects List",
       "export-projects-list-summary": "Export Projects List Summary",
-      "hr": "h"
+      "hr": "h",
+      "search-for-project-manager": "Search For Project Mmanager"
     },
     "closed-projects-list": {
       "id": "ID",
@@ -2567,7 +2569,8 @@
     "evaluate": "Evaluate",
     "expired": "Expired",
     "renew": "Renew",
-    "choose": "Choose"
+    "choose": "Choose",
+    "reset": "Reset"
   },
   "buttons-status": {
     "employed": "Employed",

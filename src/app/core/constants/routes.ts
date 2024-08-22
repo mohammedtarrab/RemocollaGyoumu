@@ -491,6 +491,11 @@ export const routes: IRoute[] = [
       //   url: '/' + availableRoutes.closedCustomerProjectsList,
       //   icon: '',
       // },
+      {
+        name: availableRoutes.projectsDashboard + '.my-dashboard',
+        url: '/' + 'dashboard/entries',
+        icon: '',
+      },
     ],
   },
 

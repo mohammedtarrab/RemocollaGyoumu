@@ -1542,6 +1542,7 @@
     "title": "プロジェクト管理",
     "projects-dashboard": {
       "title": "ダッシュボード",
+      "my-dashboard": "My Dashboard",
       "my-entries": "マイエントリー",
       "my-tasks": "マイタスク",
       "tasks": "タスク",
