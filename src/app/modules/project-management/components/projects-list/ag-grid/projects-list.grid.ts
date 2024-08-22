@@ -13,6 +13,7 @@ import { ColorCell } from 'src/app/shared/components/color-cell/color-cell.compo
 
 @Component({
   template: '',
+  styles: [``],
 })
 export class ProjectsListGrid extends AgGridComponent implements OnInit {
   accessTranslation = availableRoutes.projectManagement + '.' + availableRoutes.projectsList;
@@ -37,7 +38,17 @@ export class ProjectsListGrid extends AgGridComponent implements OnInit {
     },
     {
       headerName: 'completed-tasks',
-      field: 'taskStatuses.completedTasks',
+      field: 'taskStatuses',
+      cellRenderer: params => {
+        const completedTasks = params.value.completedTasks;
+        const tasksCount = params.data.tasks_count;
+        return `<div style="padding-left: 30px;">${completedTasks}/${tasksCount}</div>`;
+      },
+      // valueGetter: (params) => {
+      //   const completedTasks = params.data.taskStatuses.completedTasks;
+      //   const tasksCount = params.data.taskStatuses.tasks_count;
+      //   return `${completedTasks}/${tasksCount}`;
+      // },
     },
     {
       headerName: 'start-date',
