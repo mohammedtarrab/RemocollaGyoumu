@@ -6,16 +6,20 @@ import { DeleteDialogComponent } from '../../../../../../shared/components/delet
 import { M23ListsService } from 'src/app/modules/project-management/services/m23-lists.service';
 import { availableRoutes } from 'src/app/core/constants/routes';
 import { projectStatuses } from 'src/app/modules/project-management/shared/constants/project-statuses';
+import { permissions } from 'src/app/core/constants/permissions';
+import { AuthenticationService } from 'src/app/core/services/authentication.service';
+import { map } from 'rxjs/operators';
+import { Observable } from 'rxjs';
 
 @Component({
   template: `
     <div class="action-buttons">
-      <button mat-icon-button [matMenuTriggerFor]="menu" *ngIf="canDeleteProject || canChangeProjectStatus">
+      <button mat-icon-button [matMenuTriggerFor]="menu" *ngIf="(checkPermission() | async) || canDeleteProject">
         <mat-icon class="more-menu-custom">more_vert</mat-icon>
       </button>
 
       <mat-menu #menu="matMenu">
-        <button mat-menu-item [matMenuTriggerFor]="status" *ngIf="canChangeProjectStatus">
+        <button mat-menu-item [matMenuTriggerFor]="status" *ngIf="checkPermission() | async">
           <span>{{ accessTranslation + '.change-status' | translate }}</span>
         </button>
         <button mat-menu-item (click)="deleteProject()" *ngIf="canDeleteProject" class="delete-action-btn">
@@ -72,15 +76,15 @@ export class ProjectsListActionCell implements ICellRendererAngularComp {
   transId: number;
   projectStatuses = projectStatuses;
   canDeleteProject: boolean = false;
-  canChangeProjectStatus: boolean = false;
+  hasPermission: any;
   constructor(
     private dialog: DialogService,
-    public listsService: M23ListsService
+    public listsService: M23ListsService,
+    public auth: AuthenticationService
   ) {}
 
   agInit(params: ICellRendererParams): void {
     this.cell = params;
-    this.canChangeProjectStatus = params.context.componentParent.canChangeProjectStatus;
     this.canDeleteProject = params.context.componentParent.canDeleteProject;
   }
 
@@ -117,5 +121,15 @@ export class ProjectsListActionCell implements ICellRendererAngularComp {
         else this.cell.api.applyTransaction({ update: [data] });
         this.cell.api.refreshCells({ force: true });
       });
+  }
+  checkPermission(): Observable<boolean> {
+    return this.auth.user.pipe(
+      map(user => {
+        return (
+          user._permissions.includes(permissions.m23_view_all_project_list) ||
+          user.id === this.cell?.data?.projectManager?.id
+        );
+      })
+    );
   }
 }
