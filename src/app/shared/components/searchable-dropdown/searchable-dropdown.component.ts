@@ -5,6 +5,7 @@ import { pagination } from 'src/app/core/constants/pagination';
 import { ApiEndpointsService } from 'src/app/core/services/api-endpoints.service';
 import { ApiHttpService } from 'src/app/core/services/api-http.service';
 import { camelToKebab } from '../../functions/camelToKebabCase';
+import { rest } from 'lodash';
 /** Searchable dropdown for displaying options with the ability to filter */
 @Component({
   selector: 'app-searchable-dropdown',
@@ -62,6 +63,7 @@ export class SearchableDropdownComponent implements OnInit {
           return this.getList(query).pipe(
             takeUntil(this.input$),
             catchError(error => {
+              this.filteredList = [];
               const flag: string = error.error.flag;
               this.errorMsg = camelToKebab(flag);
               return of([]);
@@ -71,9 +73,19 @@ export class SearchableDropdownComponent implements OnInit {
       )
       .subscribe({
         next: list => {
-          this.filteredList = list.data || [];
-          this.res = list.data;
           this.isLoading = false;
+          if (!list || list === undefined || list === null || list.length === 0) {
+            this.filteredList = [];
+            this.isNotFound = true;
+            return;
+          }
+          if (!list.data) {
+            this.res = list;
+            this.separate(list);
+          } else {
+            this.filteredList = list.data || [];
+            this.res = list.data;
+          }
           this.fControl.markAsTouched();
           if (this.filteredList.length == 0) {
             if (this.apiEndpoint == 'employee') {
@@ -128,6 +140,7 @@ export class SearchableDropdownComponent implements OnInit {
     this.inputValue = '';
     this.page = 1;
     this.isNotFound = false;
+    this.filteredList = [];
   }
   initApi() {
     this.errorMsg = null;
@@ -151,9 +164,18 @@ export class SearchableDropdownComponent implements OnInit {
       .pipe(takeUntil(this.input$))
       .subscribe({
         next: res => {
-          this.filteredList = res.data;
-          this.res = res.data;
+          if (res.length === 0 || !res) {
+            this.filteredList = [];
+            return;
+          }
           this.isLoading = false;
+          if (!res.data) {
+            this.res = res;
+            this.separate(res);
+          } else {
+            this.filteredList = res.data;
+            this.res = res.data;
+          }
         },
         error: error => {
           this.filteredList = [];
@@ -170,6 +192,12 @@ export class SearchableDropdownComponent implements OnInit {
    * this method is responsible for infinite scroll pagination
    * @param e - scroll event
    */
+  separate(array: any[]) {
+    array.forEach(e => {
+      const rest = (({ employee, ...rest }) => rest)(e);
+      this.filteredList.push({ ...rest, ...e.employee });
+    });
+  }
   onScroll(e) {
     if (this.res.length < pagination.limit) return;
     if (!this.isScrolling) {
@@ -184,9 +212,14 @@ export class SearchableDropdownComponent implements OnInit {
         })
         .subscribe({
           next: res => {
-            this.filteredList = [...this.filteredList, ...res.data];
-            this.res = res.data;
             this.isScrolling = false;
+            if (!res.data) {
+              this.res = res;
+              this.separate(res);
+            } else {
+              this.filteredList = [...this.filteredList, ...res.data];
+              this.res = res.data;
+            }
           },
           error: error => {
             this.isScrolling = false;
