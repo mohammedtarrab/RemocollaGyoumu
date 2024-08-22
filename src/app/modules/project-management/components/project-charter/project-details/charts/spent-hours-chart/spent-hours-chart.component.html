@@ -7,6 +7,7 @@
           [isRange]="true"
           [name]="accessTranslation + '.due-date' | translate"
           [formGroup]="hoursChartFormGroup"
+          [resettable]="false"
           (updatedDate)="onRangeUpdated($event)"
           tooltip
           [tooltipContent]="
@@ -22,6 +23,9 @@
           (click)="applyDaysChartFilter()"
           [disabled]="!hoursChartFormGroup.get('datePickerRange').valid">
           {{ 'buttons.apply' | translate }}
+        </button>
+        <button mat-stroked-button color="primary" class="bg-white" (click)="reset()">
+          {{ 'buttons.reset' | translate }}
         </button>
       </div>
       <div class="filter-board" *ngIf="hoursChartFormGroup.get('type').value === 'month'">

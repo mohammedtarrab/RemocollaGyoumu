@@ -1,4 +1,4 @@
-import { Component, ElementRef, Input, ViewChild } from '@angular/core';
+import { Component, EventEmitter, ElementRef, Input, Output, ViewChild } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
 import { TranslateService } from '@ngx-translate/core';
 import { Chart } from 'chart.js';
@@ -15,12 +15,13 @@ import { DateTranslatePipe } from 'src/app/shared/pipes/dateTranslate.pipe';
 export class SpentHoursChartComponent implements M23Chart {
   @ViewChild('projectHours') private projectHours: ElementRef<any>;
   @Input('accessTranslation') accessTranslation: string;
+  @Output('dateRange') dateRange: EventEmitter<any> = new EventEmitter<any>();
   private projectHoursChart;
   public data;
-  private daysRange: any = null;
-  private projectId: any;
-  private startMonth: any = null;
-  private endMonth: any = null;
+  daysRange: any = null;
+  projectId: any;
+  startMonth: any = null;
+  endMonth: any = null;
   hoursChartFormGroup;
   initialDate: { year: number; month: number; day: number };
 
@@ -104,21 +105,48 @@ export class SpentHoursChartComponent implements M23Chart {
   }
   applyDaysChartFilter() {
     const date = this.daysRange;
+    this.dateRange.emit(date);
     if (date && date.start && date.end)
       this.charterService.getHoursSpentChart(this.projectId, 'day', date).subscribe(res => {
         this.projectHoursChart.options.scales.y.suggestedMax = 25;
         this.updateChartData(res);
       });
+    else {
+      this.charterService.getProjectCharter(this.projectId).subscribe(res => {
+        // this.projectHoursChart.options.scales.y.suggestedMax = 25;
+        this.updateChartData(res);
+      });
+    }
+  }
+  reset() {
+    this.dateRange.emit(null)
+    this.charterService.getProjectCharter(this.projectId).subscribe(res => {
+      this.projectHoursChart.options.scales.y.suggestedMax = 25;
+      this.hoursChartFormGroup.get('datePickerRange').reset();
+      this.updateChartData(res);
+    });
   }
   updateDate(date, type: string) {
-    if (type === 'start') this.startMonth = date;
-    else if (type === 'end') this.endMonth = date;
+    if (type === 'start') {
+      this.startMonth = date;
+    } else if (type === 'end') {
+      this.endMonth = date;
+    }
   }
   applyMonthsChartFilter() {
-    const date = {
-      start: `${this.startMonth.year}-${this.startMonth.month}-1`,
-      end: `${this.endMonth.year}-${this.endMonth.month}-1`,
-    };
+    let date: { start; end };
+    if (this.startMonth.month === this.endMonth.month) {
+      date = {
+        start: `${this.startMonth.year}-${this.startMonth.month}-1`,
+        end: `${this.endMonth.year}-${this.endMonth.month}-31`,
+      };
+    } else {
+      date = {
+        start: `${this.startMonth.year}-${this.startMonth.month}-1`,
+        end: `${this.endMonth.year}-${this.endMonth.month}-1`,
+      };
+    }
+    this.dateRange.emit(date);
     this.charterService.getHoursSpentChart(this.projectId, 'month', date).subscribe(res => {
       this.projectHoursChart.options.scales.y.suggestedMax = 125;
       this.updateChartData(res);
@@ -151,7 +179,10 @@ export class SpentHoursChartComponent implements M23Chart {
     this.draw();
   }
   private updateChartData(res) {
-    this.data = res.data;
+    if (res.data.projectSpentHours) {
+      this.data = res.data.projectSpentHours;
+    } else this.data = res.data;
+
     this.projectHoursChart.data.datasets[0].data = this.getValues;
     this.projectHoursChart.data.labels = this.getTranslatedLabels;
     this.projectHoursChart.update();
