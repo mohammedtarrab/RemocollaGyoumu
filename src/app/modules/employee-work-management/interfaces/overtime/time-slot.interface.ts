@@ -5,8 +5,8 @@ export interface TimeSlot {
   entry_type_id?: number;
   model_id?: number;
   model_object?: any;
-  project_type: 0 | 1;
-  model: 'break' | 'project';
+  // project_type: 0 | 1;
+  model: 'break' | 'task';
   id?: number;
   starts_at: number;
   ends_at: number;
@@ -18,4 +18,6 @@ export interface TimeSlot {
   extra_percentage?: number;
   work_type?: number;
   signatures: number;
+  entry_link?: any;
+  type?: number;
 }

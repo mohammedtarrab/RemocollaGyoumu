@@ -1,0 +1,26 @@
+:host {
+  ::ng-deep {
+    .mat-button-toggle-standalone,
+    .mat-button-toggle-group {
+      width: 100% !important;
+      .mat-button-toggle {
+        width: calc(100% / 3);
+      }
+      .mat-button-toggle-checked {
+        background-color: var(--primaryColor);
+        color: white;
+      }
+    }
+  }
+}
+.add-task-dialog {
+  width: 100%;
+}
+.forms {
+  display: flex;
+  flex-direction: column;
+  row-gap: 1rem;
+}
+p {
+  text-align: initial;
+}

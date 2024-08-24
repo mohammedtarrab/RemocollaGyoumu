@@ -3,9 +3,7 @@ import * as moment from 'moment';
 import { QueryStringParameters } from 'src/app/core/api/query-string-parameters';
 import { ApiEndpointsService } from 'src/app/core/services/api-endpoints.service';
 import { ApiHttpService } from 'src/app/core/services/api-http.service';
-/**
- * Service for managing Projects management Module lists and related operations.
- */
+
 @Injectable({
   providedIn: 'root',
 })
@@ -14,16 +12,19 @@ export class M23ListsService {
     private apiHttpService: ApiHttpService,
     private apiEndpointsService: ApiEndpointsService
   ) {}
-
-  /**
-   * Retrieves the closed projects list with optional filters.
-   * @param {any} filterObj - The filter parameters object.
-   * @param {number} page - The page number for pagination.
-   * @returns {Observable<any>} - The observable of the API response.
-   */
+  getTeamMembersPerformanceList(filterObj, page) {
+    const url = this.apiEndpointsService.createUrlWithQueryParameters(
+      'project-management/team-member',
+      (qs: QueryStringParameters) => {
+        this.checkDatePicker(filterObj, qs);
+        qs.push('page', page);
+      }
+    );
+    return this.apiHttpService.get(url);
+  }
   getClosedProjectsList(filterObj, page) {
     const url = this.apiEndpointsService.createUrlWithQueryParameters(
-      'project-management/company/project/closed',
+      'project-management/project/closed-project',
       (qs: QueryStringParameters) => {
         this.checkDatePicker(filterObj, qs);
         qs.push('page', page);
@@ -32,15 +33,9 @@ export class M23ListsService {
     return this.apiHttpService.get(url);
   }
 
-  /**
-   * Retrieves the projects list with optional filters.
-   * @param {any} filterObj - The filter parameters object.
-   * @param {number} page - The page number for pagination.
-   * @returns {Observable<any>} - The observable of the API response.
-   */
   getProjectsList(filterObj, page) {
     const url = this.apiEndpointsService.createUrlWithQueryParameters(
-      'project-management/company/project',
+      'project-management/project',
       (qs: QueryStringParameters) => {
         this.checkDatePicker(filterObj, qs);
         qs.push('page', page);
@@ -49,151 +44,37 @@ export class M23ListsService {
     return this.apiHttpService.get(url);
   }
 
-  /**
-   * Retrieves the customer projects list with optional filters.
-   * @param {any} filterObj - The filter parameters object.
-   * @param {number} page - The page number for pagination.
-   * @returns {Observable<any>} - The observable of the API response.
-   */
-  getCustomerProjectsList(filterObj, page) {
-    const url = this.apiEndpointsService.createUrlWithQueryParameters(
-      'project-management/customer/project',
-      (qs: QueryStringParameters) => {
-        this.checkDatePicker(filterObj, qs);
-        qs.push('page', page);
-      }
-    );
-    return this.apiHttpService.get(url);
-  }
-
-  /**
-   * Retrieves the customer closed projects list with optional filters.
-   * @param {any} filterObj - The filter parameters object.
-   * @param {number} page - The page number for pagination.
-   * @returns {Observable<any>} - The observable of the API response.
-   */
-  getCustomerClosedProjectsList(filterObj, page) {
-    const url = this.apiEndpointsService.createUrlWithQueryParameters(
-      'project-management/customer/project/closed',
-      (qs: QueryStringParameters) => {
-        this.checkDatePicker(filterObj, qs);
-        qs.push('page', page);
-      }
-    );
-    return this.apiHttpService.get(url);
-  }
-
-  /**
-   * Deletes a company project by ID.
-   * @param {number} id - The project ID.
-   * @returns {Observable<any>} - The observable of the API response.
-   */
-  deleteCompanyProject(id: number) {
-    const url = this.apiEndpointsService.createUrlWithPathVariables('project-management', ['company', 'project', id]);
+  deleteProject(id: number) {
+    const url = this.apiEndpointsService.createUrlWithPathVariables('project-management', ['project', id]);
     return this.apiHttpService.delete(url);
   }
 
-  /**
-   * Deletes a project in the customer's list by ID.
-   * @param {number} id - The project ID.
-   * @returns {Observable<any>} - The observable of the API response.
-   */
-  deleteCustomerProject(id: number) {
-    const url = this.apiEndpointsService.createUrlWithPathVariables('project-management', ['customer', 'project', id]);
-    return this.apiHttpService.delete(url);
-  }
-
-  /**
-   * Changes the status of a project by ID.
-   * @param {number} status - The new project status.
-   * @param {number} id - The project ID.
-   * @returns {Observable<any>} - The observable of the API response.
-   */
   changeProjectStatus(status: number, id: number) {
     const url = this.apiEndpointsService.createUrlWithPathVariables('project-management', ['project', id]);
     return this.apiHttpService.post(url, { status });
   }
-
   /**
-   * Exports the list of company projects to Excel.
-   * @returns {Observable<any>} - The observable of the API response.
+   *  this method create url for export in project management
+   * @returns request api from type get data
    */
-  exportCompanyProjectsList() {
+  exportProjectsList() {
     const options = { observe: 'response', responseType: 'blob' };
     const url = this.apiEndpointsService.createUrlWithPathVariables('project-management', [
-      'company',
       'project',
-      'export-project',
+      'export-projects-summary',
     ]);
     return this.apiHttpService.get(url, options);
   }
+  // exportM23List() {
+  //   const options = { spinner:"true", spinner: 'NoSpinner' };
+  //   const url = this.apiEndpointsService.createUrlWithPathVariables('project-management', [
+  //     'project',
+  //     'management',
+  //     'export-project',
+  //   ]);
+  //   return this.apiHttpService.get(url, options);
+  // }
 
-  /**
-   * Exports the list of customer projects to Excel.
-   * @returns {Observable<any>} - The observable of the API response.
-   */
-  exportCustomerProjectsList() {
-    const options = { observe: 'response', responseType: 'blob' };
-    const url = this.apiEndpointsService.createUrlWithPathVariables('project-management', [
-      'customer',
-      'project',
-      'export-project',
-    ]);
-    return this.apiHttpService.get(url, options);
-  }
-
-  /**
-   * Exports the list of closed company projects to Excel.
-   * @returns {Observable<any>} - The observable of the API response.
-   */
-  exportCompanyClosedProjectsListExcel() {
-    const url = this.apiEndpointsService.createUrlWithPathVariables('project-management', [
-      'company',
-      'project',
-      'export-closed-project',
-    ]);
-    const options = { observe: 'response', responseType: 'blob' };
-    return this.apiHttpService.get(url, options);
-  }
-
-  /**
-   * Exports the list of closed customer projects to Excel.
-   * @returns {Observable<any>} - The observable of the API response.
-   */
-  exportCustomerClosedProjectsListExcel() {
-    const url = this.apiEndpointsService.createUrlWithPathVariables('project-management', [
-      'customer',
-      'project',
-      'export-closed-project',
-    ]);
-    const options = { observe: 'response', responseType: 'blob' };
-    return this.apiHttpService.get(url, options);
-  }
-
-  /**
-   * Adds a new (Customer / Company) project.
-   * @param {any} newProjectData - The data for the new project.
-   * @param {number} [saleId] - The sale ID if applicable.
-   * @returns {Observable<any>} - The observable of the API response.
-   */
-  addNewProject(newProjectData, saleId?: number) {
-    let url = '';
-    if (saleId)
-      url = this.apiEndpointsService.createUrlWithPathVariables('project-management', [
-        'customer',
-        'project',
-        'sale',
-        saleId,
-      ]);
-    else url = this.apiEndpointsService.createUrlWithPathVariables('project-management', ['company', 'project']);
-    return this.apiHttpService.post(url, { ...newProjectData });
-  }
-
-  /**
-   * Checks and formats date picker data for query parameters.
-   * @param {any} data - The data object containing date picker information.
-   * @param {QueryStringParameters} qs - The query string parameters object.
-   */
   checkDatePicker(data, qs) {
     for (let key in data) {
       if (data[key]) {
@@ -213,5 +94,27 @@ export class M23ListsService {
         }
       }
     }
+  }
+
+  exportClosedProjectsListExcel() {
+    const url = this.apiEndpointsService.createUrlWithPathVariables('project-management', [
+      'project',
+      'export-closed-project',
+    ]);
+    const options = { observe: 'response', responseType: 'blob' };
+    return this.apiHttpService.get(url, options);
+  }
+
+  exportTeamMembersPerformanceListExcel() {
+    const url = this.apiEndpointsService.createUrlWithPathVariables('project-management', [
+      'export-team-member-performance',
+    ]);
+    const options = { observe: 'response', responseType: 'blob' };
+    return this.apiHttpService.get(url, options);
+  }
+
+  addNewProject(newProjectData) {
+    const url = this.apiEndpointsService.createUrlWithPathVariables('project-management', ['project']);
+    return this.apiHttpService.post(url, { ...newProjectData });
   }
 }

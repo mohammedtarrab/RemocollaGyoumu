@@ -11,6 +11,14 @@
       margin: 1rem 0 1.1875rem !important;
     }
   }
+  .asterisk {
+    color: var(--primaryColor) ;
+    font-weight: bold;
+  }
+  asteriskInvalid{
+    color: red ;
+    font-weight: bold;
+  }
 }
 .reset-btn {
   padding: 0;
@@ -21,4 +29,8 @@
   cursor: pointer;
   scale: 0.8;
   translate: 4.2px 1.6px;
+}
+.asterisk {
+  color: red;
+  font-weight: bold;
 }

@@ -48,7 +48,6 @@ export class MultiSelectSearchListComponent implements OnInit {
    * Background color for the component.
    */
   @Input() color: string = '#e0e0e0';
-
   /**
    * Event emitter for form validation status.
    */
@@ -130,6 +129,7 @@ export class MultiSelectSearchListComponent implements OnInit {
    * @returns {Map<number, any>}
    */
   get mapIds() {
+    // return this.charterService.membersMapIds;
     return this.charterService.membersMapIds;
   }
 
@@ -147,17 +147,22 @@ export class MultiSelectSearchListComponent implements OnInit {
     this.m23MembersForm.statusChanges.subscribe((status: string) => {
       this.formValid.emit(status === 'VALID' ? true : false);
     });
+    this.selectedList.emit([]);
+    this.mapIds.clear();
   }
-
+  // resetSelectedList(): void {
+  //   this.selectedList.emit([]);
+  // }
   /**
    * Initializes the list by fetching data from the API and filling the data list.
    */
   private initList(): void {
     this.getList().subscribe({
       next: res => {
-        this.dataList = res.data.employee;
+        if (!res.data.employee) this.dataList = res.data;
+        else this.dataList = res.data?.employee;
         this.fillDataList(this.dataList);
-        this.receivedData = res.data.employee;
+        this.receivedData = res.data;
       },
       error: error => {},
     });
@@ -175,29 +180,29 @@ export class MultiSelectSearchListComponent implements OnInit {
           selected: [this.memberArray?.controls[i]?.value?.selected ? true : e.selected?.selected ? true : false],
           number: [e.number],
           id: [e.id],
-          role: [
-            this.memberArray?.controls[i]?.value?.role
-              ? this.memberArray?.controls[i]?.value?.role
-              : e.selected?.role
-                ? e.selected.role
-                : null,
-            [(control: AbstractControl) => FieldLengthValidator.maxNotRequired(control, 20)],
-          ],
-          tecris: [
-            this.memberArray?.controls[i]?.value?.tecris
-              ? this.memberArray?.controls[i]?.value?.tecris
-              : e.selected?.tecris
-                ? e.selected.tecris
-                : false,
-          ],
-          responsibilities: [
-            this.memberArray?.controls[i]?.value?.responsibilities
-              ? this.memberArray?.controls[i]?.value?.responsibilities
-              : e.selected?.responsibilities
-                ? e.selected.responsibilities
-                : null,
-            [(control: AbstractControl) => FieldLengthValidator.maxNotRequired(control, 100)],
-          ],
+          // role: [
+          //   this.memberArray?.controls[i]?.value?.role
+          //     ? this.memberArray?.controls[i]?.value?.role
+          //     : e.selected?.role
+          //       ? e.selected.role
+          //       : null,
+          //   [(control: AbstractControl) => FieldLengthValidator.maxNotRequired(control, 20)],
+          // ],
+          // tecris: [
+          //   this.memberArray?.controls[i]?.value?.tecris
+          //     ? this.memberArray?.controls[i]?.value?.tecris
+          //     : e.selected?.tecris
+          //       ? e.selected.tecris
+          //       : false,
+          // ],
+          // responsibilities: [
+          //   this.memberArray?.controls[i]?.value?.responsibilities
+          //     ? this.memberArray?.controls[i]?.value?.responsibilities
+          //     : e.selected?.responsibilities
+          //       ? e.selected.responsibilities
+          //       : null,
+          //   [(control: AbstractControl) => FieldLengthValidator.maxNotRequired(control, 100)],
+          // ],
           employee: [
             {
               image: e?.image || e?.personalDetail?.image || e?.personalDetails?.image,
@@ -243,6 +248,9 @@ export class MultiSelectSearchListComponent implements OnInit {
    * @param {number} i - The index of the item.
    */
   flipStatus(e, item, i) {
+    if (!this.mapIds) {
+      return;
+    }
     if (e.checked) {
       this.mapIds.set(item.value.id, {
         role: '',
@@ -264,24 +272,24 @@ export class MultiSelectSearchListComponent implements OnInit {
   /**
    * Handles the change in member details by updating the map of member IDs.
    */
-  onChangeMemberDetail() {
-    this.m23MembersForm.get('members').value.forEach(e => {
-      if (this.mapIds.has(e.id)) {
-        this.mapIds.set(e.id, {
-          selected: true,
-          role: e.role,
-          responsibilities: e.responsibilities,
-          tecris: e.tecris,
-          number: e.number,
-          id: e.id,
-          employee: {
-            ...e?.employee,
-          },
-        });
-      }
-    });
-    this.selectedList.emit(this.getSelectedMembers());
-  }
+  // onChangeMemberDetail() {
+  //   this.m23MembersForm.get('members').value.forEach(e => {
+  //     if (this.mapIds.has(e.id)) {
+  //       this.mapIds.set(e.id, {
+  //         selected: true,
+  //         role: e.role,
+  //         responsibilities: e.responsibilities,
+  //         tecris: e.tecris,
+  //         number: e.number,
+  //         id: e.id,
+  //         employee: {
+  //           ...e?.employee,
+  //         },
+  //       });
+  //     }
+  //   });
+  //   this.selectedList.emit(this.getSelectedMembers());
+  // }
 
   /**
    * Retrieves the list of selected members based on the map of member IDs.
@@ -308,7 +316,7 @@ export class MultiSelectSearchListComponent implements OnInit {
       this.getList(true)
         .pipe(
           map(res => {
-            const employees = res.data.employee;
+            const employees = res.data;
             employees.forEach(emp => {
               emp.selected = this.mapIds.get(emp.id);
             });
@@ -327,6 +335,50 @@ export class MultiSelectSearchListComponent implements OnInit {
           },
         });
     }
+  }
+
+  /**
+   * Handles the input event by initiating a search with a debounce.
+   * @param {Event} event - The input event.
+   */
+  onInput(event) {
+    const containerElement = this.rowsWrapper.nativeElement;
+    containerElement.scrollTop = 0;
+    this.searchText$.next(event.target.value);
+  }
+
+  /**
+   * Sets up the search functionality with debouncing and handling API requests.
+   */
+  private onSearch() {
+    this.searchText$
+      .pipe(
+        debounceTime(500),
+        distinctUntilChanged(),
+        switchMap(query => {
+          this.searchLoader = true;
+          this.page = 0;
+          return this.getList(true, query);
+        }),
+        map(res => {
+          const employees = res.data;
+          employees.forEach(emp => {
+            emp.selected = this.mapIds.get(emp.id);
+          });
+          return employees;
+        })
+      )
+      .subscribe({
+        next: res => {
+          this.dataList = res;
+          this.memberArray.clear();
+          this.fillDataList(this.dataList);
+          this.searchLoader = false;
+        },
+        error: error => {
+          this.searchLoader = false;
+        },
+      });
   }
 
   /**
@@ -349,6 +401,10 @@ export class MultiSelectSearchListComponent implements OnInit {
         })
         .pipe(
           map(res => {
+            if (res.data) {
+              const key = Object.keys(res?.data)[Object.keys(res?.data).length - 1];
+              return { data: res.data[key] };
+            }
             const key = Object.keys(res)[Object.keys(res).length - 1];
             return { data: res[key] };
           })
@@ -360,6 +416,10 @@ export class MultiSelectSearchListComponent implements OnInit {
         })
         .pipe(
           map(res => {
+            if (res.data) {
+              const key = Object.keys(res?.data)[Object.keys(res?.data).length - 1];
+              return { data: res.data[key] };
+            }
             const key = Object.keys(res)[Object.keys(res).length - 1];
             return { data: res[key] };
           })
@@ -371,50 +431,6 @@ export class MultiSelectSearchListComponent implements OnInit {
           return { data: res[key] };
         })
       );
-  }
-
-  /**
-   * Handles the input event by initiating a search with a debounce.
-   * @param {Event} event - The input event.
-   */
-  onInput(event) {
-    const containerElement = this.rowsWrapper.nativeElement;
-    containerElement.scrollTop = 0;
-    this.searchLoader = true;
-    this.searchText$.next(event.target.value);
-  }
-
-  /**
-   * Sets up the search functionality with debouncing and handling API requests.
-   */
-  private onSearch() {
-    this.searchText$
-      .pipe(
-        debounceTime(500),
-        distinctUntilChanged(),
-        switchMap(query => {
-          this.page = 0;
-          return this.getList(true, query);
-        }),
-        map(res => {
-          const employees = res.data.employee;
-          employees.forEach(emp => {
-            emp.selected = this.mapIds.get(emp.id);
-          });
-          return employees;
-        })
-      )
-      .subscribe({
-        next: res => {
-          this.dataList = res;
-          this.memberArray.clear();
-          this.fillDataList(this.dataList);
-          this.searchLoader = false;
-        },
-        error: error => {
-          this.searchLoader = false;
-        },
-      });
   }
 
   /**

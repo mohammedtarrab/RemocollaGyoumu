@@ -1,0 +1,81 @@
+<div class="entry-header" [style.--project-color]="entryData.project.color">
+  <div class="headline">
+    <h3 class="title br">{{ entryData.project.name }}</h3>
+    <!-- <button mat-icon-button [matMenuTriggerFor]="menu" class="more-actions" (click)="$event.stopPropagation()">
+      <mat-icon>more_vert</mat-icon>
+    </button> -->
+    <mat-menu #menu="matMenu" class="more-menu-entries">
+      <button mat-menu-item (click)="updateEntryDetails(entryData)">
+        <mat-icon>edit</mat-icon>
+        <span>{{ accessTranslation + '.edit' | translate }}</span>
+      </button>
+      <button mat-menu-item class="delete-entry-btn" (click)="deleteEntry()">
+        <mat-icon>delete_outline</mat-icon>
+        <span>{{ accessTranslation + '.delete' | translate }}</span>
+      </button>
+    </mat-menu>
+  </div>
+  <div class="date">
+    <mat-icon svgIcon="pm_calendar_icon"></mat-icon>
+    <h5>{{ getFormattedDate(entryData?.date) }}</h5>
+  </div>
+</div>
+<div class="entry-body" [style.--project-color]="entryData.project.color">
+  <div class="task">
+    <h3 class="task-name">{{ entryData.task.name }}</h3>
+    <button type="button" (click)="showEntryDetails()" class="eye-btn">
+      <mat-icon svgIcon="feather_eye_icon" style="scale: 1"></mat-icon>
+    </button>
+  </div>
+  <div class="time">
+    <mat-icon svgIcon="clock_icon"></mat-icon>
+    <span class="total-hours">{{ entryData.actual }}</span>
+    <span>/{{ entryData.from + '~' + entryData.to }}</span>
+    <div *ngIf="canChangeTask" class="change-task-menu">
+      <button mat-icon-button [matMenuTriggerFor]="task" (click)="showActionChangeTask($event)">
+        <mat-icon>more_vert</mat-icon>
+      </button>
+      <mat-menu #task>
+        <button mat-menu-item (click)="changeTask()">
+          {{ accessTranslation + '.change-task' | translate }}
+        </button>
+      </mat-menu>
+    </div>
+  </div>
+  <div class="entry-details">
+    <h4 class="prop">{{ accessTranslation + '.entry-name' | translate }}:</h4>
+    <span class="br">
+      {{ entryData.title }}
+    </span>
+    <h4 class="prop">{{ accessTranslation + '.entry-type' | translate }}:</h4>
+    <span class="br">
+      {{ accessTranslation + '.' + entryStatus[+entryData.type - 1] | translate }}
+    </span>
+  </div>
+</div>
+
+<!-- <div class="entry-card" [style.--project-color]="entryData.project.color">
+  <div class="entry-content">
+    <div class="row-center">
+      <h3 class="title">{{ accessTranslation + '.task-name' | translate }}: {{ entryData.task.name }}</h3>
+      <button mat-icon-button [matMenuTriggerFor]="menu" class="more-actions" (click)="$event.stopPropagation()">
+        <mat-icon>more_vert</mat-icon>
+      </button>
+
+    </div>
+    <span class="details"> {{ entryData.name }} </span>
+    <div class="hours mat-caption">
+      <span class="row-center">
+        <mat-icon svgIcon="clock_icon" style="color: currentColor !important; scale: 0.65rem"></mat-icon>
+        <span>{{ entryData.from + '~' + entryData.to + ' (' + entryData.actual + ')' }}</span>
+        <br />
+        <span class="viewed-date">{{ entryData.viewedDate }}</span>
+      </span>
+      <span class="entry-type"
+        ><mat-icon [svgIcon]="entryStatus[+entryData.type - 1]" [style.fill]="'white'"></mat-icon
+      ></span>
+    </div>
+  </div>
+  <hr />
+  <p class="text-center proj-name">{{ entryData.project.name }}</p>
+</div> -->

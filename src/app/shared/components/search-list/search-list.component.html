@@ -1,0 +1,30 @@
+<mat-form-field appearance="outline" class="autocomplete">
+  <mat-label>{{ accessTranslation + '.' + name | translate }}</mat-label>
+  <input
+    autocomplete="off"
+    matInput
+    [matAutocomplete]="auto"
+    [formControl]="control"
+    (focus)="initApi()"
+    (input)="inputControl($event)" />
+  <mat-spinner [diameter]="20" *ngIf="isLoading" matSuffix></mat-spinner>
+  <mat-autocomplete
+    #auto="matAutocomplete"
+    autoActiveFirstOption
+    [displayWith]="displayUser"
+    (optionSelected)="optionSelected($event)">
+    <div infiniteScroll (scrollPosition)="onScroll($event)" class="wrapper">
+      <mat-option *ngFor="let list of filteredList" [value]="list" class="list">
+        <img [src]="list?.personalDetail?.image" alt="" *ngIf="list?.personalDetail?.image" class="img" />
+        <span *ngIf="list.nameFamilyKanji">{{ list.nameFamilyKanji + ' ' + list.nameKanji }}</span>
+        <span *ngIf="list.summary">{{ list.summary }}</span>
+      </mat-option>
+      <div class="spinner" *ngIf="isScrolling">
+        <mat-spinner [diameter]="30"></mat-spinner>
+      </div>
+    </div>
+  </mat-autocomplete>
+  <mat-error>
+    <app-error-viewer [control]="control"></app-error-viewer>
+  </mat-error>
+</mat-form-field>

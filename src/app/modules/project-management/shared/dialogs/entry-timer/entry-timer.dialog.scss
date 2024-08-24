@@ -1,0 +1,21 @@
+.mat-display-1 {
+  line-height: 3;
+}
+:host {
+  ::ng-deep {
+    .entry-timer .mat-input-element:disabled {
+      color: var(--textColor);
+    }
+    .mat-button-toggle-standalone,
+    .mat-button-toggle-group {
+      width: 100% !important;
+      .mat-button-toggle {
+        width: calc(100% / 3);
+      }
+      .mat-button-toggle-checked {
+        background-color: var(--primaryColor);
+        color: white;
+      }
+    }
+  }
+}

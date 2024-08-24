@@ -1,0 +1,34 @@
+.mat-display-1 {
+  line-height: 3;
+}
+:host {
+  ::ng-deep {
+    .mat-button-toggle-standalone,
+    .mat-button-toggle-group {
+      width: 100% !important;
+      .mat-button-toggle {
+        width: calc(100% / 3);
+      }
+      .mat-button-toggle-checked {
+        background-color: var(--primaryColor);
+        color: white;
+      }
+    }
+  }
+}
+
+table > tbody > tr {
+  height: 2.5rem;
+  > td:first-child {
+    color: var(--m4Head);
+    padding-right: 2rem;
+    min-width: 200px;
+  }
+}
+
+.cut-link {
+  max-width: 250px !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

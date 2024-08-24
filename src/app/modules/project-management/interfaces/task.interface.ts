@@ -1,4 +1,5 @@
 import { Entry } from './entry.interface';
+import { TaskStatusPermissions } from './task-status.interface';
 
 export interface Task {
   description: string;
@@ -17,6 +18,14 @@ export interface Task {
   progress: number;
   projectName: { id: number; name: string; color: string };
   employee?: assignedMember;
+  taskStatus: TaskStatusPermissions[];
+  canChangeAssignedEmployee?: boolean;
+  canEvaluate?: boolean;
+  canViewTask?: boolean;
+  canEditTask?: boolean;
+  canDeleteTask?: boolean;
+  canChangeStatus?: boolean;
+  canEditProgress?: boolean;
 }
 export interface assignedMember {
   id: number;

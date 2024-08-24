@@ -29,9 +29,9 @@
             [min]="workInstructions.starts_at"
             [max]="workInstructions.ends_at"
             [slot]="timeStep"
-            [fieldName]="translationAccess + '.arrival'"
             [valueControl]="geTimeDateControl('edit_arrival')"
-            [v]="getTimeDateValue('edit_arrival')"></app-time-picker-drop>
+            [v]="getTimeDateValue('edit_arrival')"
+            [fieldName]="translationAccess + '.arrival'"></app-time-picker-drop>
           <ng-container *ngIf="getTimeDateValue('actual_arrival')">
             <div class="real-arrival mt-05 mat-body-2">
               <div>{{ getTimeDateValue('actual_arrival') | floatToTime }}</div>

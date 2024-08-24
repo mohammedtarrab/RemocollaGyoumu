@@ -97,9 +97,9 @@ export class FillInDayReportComponent implements OnInit, CanComponentDeactivate,
           });
       }
     });
-    this.attendanceService.getTodayReport().subscribe(res => {
-      this.authService.attendanceTime.next(res.data.day_report);
-    });
+    // this.attendanceService.getTodayReport().subscribe(res => {
+    //   this.authService.attendanceTime.next(res.data.day_report);
+    // });
   }
 
   attendanceControl() {
@@ -190,7 +190,7 @@ export class FillInDayReportComponent implements OnInit, CanComponentDeactivate,
    */
   fillExistingReport(repId: number) {
     this.fillInReportService.getExistingReport(repId).subscribe(res => {
-      this.fillSetting = res.data;
+      this.fillSetting = res?.data;
       this.authService.id = repId;
       this.authService.need = res.data.report_types.need_work_instruction;
       this.dayType = this.fillSetting.workInstruction.dayType;
@@ -198,8 +198,8 @@ export class FillInDayReportComponent implements OnInit, CanComponentDeactivate,
       this.dayTypes = res.data.overTimeSetting.day_types;
       this.entryTypes = res.data.report_entries;
       this.attendanceTypes = res.attendanceTypes;
-      const projects = (res.data['report_entries'].projects as EntryType[]) || [];
-      const breaks = (res.data['report_entries'].breaks as EntryType[]) || [];
+      const projects = res.data?.report_entries['entries'] || [];
+      // const breaks = (res.data['report_entries'].breaks as EntryType[]) || [];
       this.dayReportForm.patchValue({
         report_time_date: res.data['report_time_date'],
         report_types: {
@@ -214,7 +214,8 @@ export class FillInDayReportComponent implements OnInit, CanComponentDeactivate,
         },
         report_notes: res.data['report_notes'],
       });
-      let entries = [...projects, ...breaks];
+      // let entries = [...projects, ...breaks];
+      let entries = [...projects];
       entries.sort((a: any, b: any) => {
         return a.starts_at - b.starts_at;
       });
@@ -226,13 +227,15 @@ export class FillInDayReportComponent implements OnInit, CanComponentDeactivate,
             model_object: [entry.model_object, [Validators.required]],
             project_type: [entry.project_type],
             id: [entry.id],
-            name: [entry.name, [Validators.required]],
+            // name: [entry.name, [Validators.required]],
             ends_at: [entry.ends_at, [Validators.required]],
             starts_at: [entry.starts_at, [Validators.required]],
             color: [entry.color],
             canEditEntry: [entry?.canEditEntry],
             title: [entry?.title],
+            entry_link:[entry?.entry_link?.url],
             description: [entry?.description],
+            type: [entry?.type],
           })
         );
       });
@@ -359,6 +362,9 @@ export class FillInDayReportComponent implements OnInit, CanComponentDeactivate,
    */
   equipToPost() {
     const report: ReportForm = this.dayReportForm.getRawValue();
+    report.report_entries.entries.forEach(e => {
+      if (e.model === 'break') delete e.entry_link;
+    });
     let reportObj = {
       note: report.report_notes.note,
       entries: report.report_entries.entries,

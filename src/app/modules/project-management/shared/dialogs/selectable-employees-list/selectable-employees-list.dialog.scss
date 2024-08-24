@@ -1,10 +1,9 @@
 .mat-display-1 {
   line-height: 3;
 }
-:host {
+.mat-typography {
   ::ng-deep .items {
-    height: 21rem !important;
-    max-height: unset !important;
+    max-height: 21.5rem !important;
   }
 }
 

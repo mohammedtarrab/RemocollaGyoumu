@@ -3,12 +3,12 @@ import { Task } from './task.interface';
 export interface MemberPerformance {
   Tasks: Task[];
   averageWorkingHours: number;
-  completeTasks: number;
+  completeTasksCount: number;
   countAllTasks: number;
   employeeNumber: number;
   id: number;
   image: string;
-  inProgressTasks: number;
+  inProgressTasksCount: number;
   months: MonthPerformance[];
   nameFamilyKanji: string;
   nameFamilyKatakana: string;

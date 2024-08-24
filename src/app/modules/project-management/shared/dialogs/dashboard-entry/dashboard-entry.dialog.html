@@ -1,0 +1,130 @@
+<app-custom-dialog
+  [headerTemplate]="headerTemplate"
+  [sectionTemplate]="[section]"
+  [footerTemplate]="footerTemplate"
+  [hideClose]="true"
+  [centralizeFooter]="true"></app-custom-dialog>
+
+<ng-template #headerTemplate>
+  <p class="mat-display-1">
+    <ng-container *ngIf="!editMode"> {{ accessTranslation + '.entry-details' | translate }} </ng-container>
+    <ng-container *ngIf="editMode"> {{ accessTranslation + '.edit-entry-details' | translate }} </ng-container>
+  </p>
+</ng-template>
+<ng-template #section>
+  <ng-container *ngIf="editMode">
+    <form
+      *ngIf="dashboardEntryFormGroup as form"
+      class="mat-typography add-entry-dialog"
+      [formGroup]="form"
+      (ngSubmit)="form.valid ? dialogRef.close(form.value):''">
+      <mat-form-field appearance="outline" class="w-100 mb-2">
+        <mat-label>{{ accessTranslation + '.entry-name' | translate }}</mat-label>
+        <input autocomplete="off" matInput type="text" formControlName="title" />
+        <mat-error><app-error-viewer [control]="getFormControl('title')"></app-error-viewer></mat-error>
+      </mat-form-field>
+
+      <!-- !Don't Forget From & To Fields -->
+      <!-- <app-date-picker
+      class="w-100 mb-1"
+      [isRange]="true"
+      [name]="accessTranslation + '.due-date' | translate"
+      [formGroup]="form">
+    </app-date-picker> -->
+
+      <mat-form-field appearance="outline" class="w-100 mb-2">
+        <mat-label>{{ accessTranslation + '.project' | translate }}</mat-label>
+        <mat-select
+          autocomplete="off"
+          matNativeControl
+          formControlName="projectId"
+          panelClass="dropDown-overlay"
+          (valueChange)="onChangeProject($event)">
+          <mat-option *ngFor="let project of projects" [value]="project.id"> {{ project.name }} </mat-option>
+        </mat-select>
+        <mat-error><app-error-viewer [control]="form?.get('projectId')"></app-error-viewer></mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="w-100 mb-2">
+        <mat-label>{{ accessTranslation + '.task' | translate }}</mat-label>
+        <mat-select autocomplete="off" matNativeControl formControlName="taskId" panelClass="dropDown-overlay">
+          <mat-option *ngFor="let task of tasks" [value]="task.id"> {{ task.name }} </mat-option>
+        </mat-select>
+        <mat-spinner *ngIf="loading" matSuffix [diameter]="20"></mat-spinner>
+        <mat-error><app-error-viewer [control]="form?.get('taskId')"></app-error-viewer></mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="w-100 mb-2">
+        <mat-label>{{ accessTranslation + '.entry-link' | translate }}</mat-label>
+        <input autocomplete="off" matInput type="text" formControlName="entryLink" />
+        <mat-error><app-error-viewer [control]="getFormControl('entryLink')"></app-error-viewer></mat-error>
+      </mat-form-field>
+
+      <div class="mb-2">
+        <p>{{ accessTranslation + '.type' | translate }}:</p>
+        <mat-button-toggle-group formControlName="type" appearance="legacy">
+          <mat-button-toggle [value]="1">{{ accessTranslation + '.administration' | translate }}</mat-button-toggle>
+          <mat-button-toggle [value]="3">{{ accessTranslation + '.development' | translate }}</mat-button-toggle>
+          <mat-button-toggle [value]="2">{{ accessTranslation + '.research' | translate }}</mat-button-toggle>
+        </mat-button-toggle-group>
+        <mat-error><app-error-viewer [control]="getFormControl('type')"></app-error-viewer></mat-error>
+      </div>
+
+      <mat-form-field appearance="outline" class="w-100 mb-2 textarea">
+        <mat-label>{{ accessTranslation + '.description' | translate }}</mat-label>
+        <textarea cols="10" rows="10" formControlName="description" matInput></textarea>
+        <mat-error><app-error-viewer [control]="getFormControl('description')"></app-error-viewer></mat-error>
+      </mat-form-field>
+    </form>
+  </ng-container>
+  <div class="mat-typography" *ngIf="!editMode">
+    <table>
+      <tbody>
+        <tr class="mb-2">
+          <td>{{accessTranslation + '.entry-name'|translate}}:</td>
+          <td>{{entryData.title}}</td>
+        </tr>
+        <tr class="mb-2">
+          <td>{{accessTranslation + '.date'|translate}}:</td>
+          <td>{{entryData.date}}</td>
+        </tr>
+        <tr class="mb-2">
+          <td>{{accessTranslation + '.project-name'|translate}}:</td>
+          <td>{{entryData.project.name}}</td>
+        </tr>
+        <tr class="mb-2">
+          <td>{{accessTranslation + '.task-name'|translate}}:</td>
+          <td>{{entryData.task.name}}</td>
+        </tr>
+        <tr class="mb-2">
+          <td>{{ accessTranslation + '.entry-link' | translate }}:</td>
+          <td class="cut-link"><a [href]="entryData.entryLink" target="_blank">{{entryData.entryLink}}</a></td>
+        </tr>
+        <tr class="mb-2">
+          <td>{{accessTranslation + '.type'|translate}}:</td>
+          <td>{{accessTranslation + '.'+ entryStatuses[entryData.type-1]|translate}}</td>
+        </tr>
+        <tr class="mb-2">
+          <td>{{accessTranslation + '.description'|translate}}:</td>
+          <td>{{entryData.description}}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</ng-template>
+<ng-template #footerTemplate>
+  <button mat-stroked-button color="accent" class="bg-white" (click)="dialogRef.close()">
+    {{ 'buttons.close' | translate }}
+  </button>
+  <!-- <button
+    *ngIf="editMode"
+    mat-stroked-button
+    color="primary"
+    class="bg-white"
+    (click)="dialogRef.close(dashboardEntryFormGroup.value);editMode=false">
+    {{ 'buttons.save' | translate }}
+  </button>
+  <button *ngIf="!editMode && !preventEdit" mat-stroked-button class="edit-btn" (click)="moveToEditEntry()">
+    {{ accessTranslation + '.edit' | translate }}
+  </button> -->
+</ng-template>

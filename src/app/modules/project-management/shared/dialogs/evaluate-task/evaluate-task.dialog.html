@@ -1,0 +1,30 @@
+<app-custom-dialog
+  [headerTemplate]="headerTemplate"
+  [messageTemplate]="section"
+  [footerTemplate]="footerTemplate"
+  [hideClose]="true"></app-custom-dialog>
+
+<ng-template #headerTemplate>
+  <p class="mat-display-1">{{'dialog.evaluate-task' | translate}}</p>
+</ng-template>
+<ng-template #section>
+  <div class="mat-typography">
+    <app-evaluate-stars
+      (rateValue)="getRate($event)"
+      [taskData]="data.taskData"
+      ></app-evaluate-stars>
+  </div>
+</ng-template>
+<ng-template #footerTemplate>
+  <button mat-stroked-button color="accent" class="bg-white" (click)="dialogRef.close()">
+    {{ 'buttons.later' | translate }}
+  </button>
+  <button
+    mat-stroked-button
+    color="primary"
+    class="bg-white"
+    [disabled]="!(rate?.quality && rate?.productivity)"
+    (click)="dialogRef.close(rate)">
+    {{ 'buttons.evaluate' | translate }}
+  </button>
+</ng-template>

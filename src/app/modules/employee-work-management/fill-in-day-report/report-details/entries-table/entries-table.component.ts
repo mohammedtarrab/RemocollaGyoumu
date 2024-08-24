@@ -39,16 +39,27 @@ export class EntriesTableComponent implements OnInit {
       ];
   }
 
+  // getEntries() {
+  //   return this.formGroup?.get('entries') as UntypedFormArray;
+  // }
+
+  // getEntriesControls() {
+  //   return this.getEntries()?.controls as UntypedFormGroup[];
+  // }
+
+  // getIndexedControls(field: string, index: number) {
+  //   return this.getEntries()?.controls[index]?.get(field).value;
+  // }
   getEntries() {
-    return this.formGroup.get('entries') as UntypedFormArray;
+    return this.formGroup?.get('entries') as UntypedFormArray;
   }
 
   getEntriesControls() {
-    return this.getEntries().controls as UntypedFormGroup[];
+    return this.getEntries()?.controls as UntypedFormGroup[];
   }
 
   getIndexedControls(field: string, index: number) {
-    return this.getEntries().controls[index]?.get(field).value;
+    return this.getEntries()?.controls[index]?.get(field).value;
   }
 
   getFieldValue(field: string) {

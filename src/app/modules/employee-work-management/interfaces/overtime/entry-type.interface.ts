@@ -13,6 +13,7 @@ export interface EntryType {
   project_type: number;
   canEditEntry: boolean;
   title: string;
+  entry_link: any;
   description: string;
 }
 

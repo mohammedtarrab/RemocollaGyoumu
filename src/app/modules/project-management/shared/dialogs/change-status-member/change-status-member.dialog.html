@@ -5,17 +5,14 @@
   [hideClose]="true">
 </app-custom-dialog>
 <ng-template #headerTemplate>
-  <p *ngIf="!data.tecris">
+  <p>
     <ng-container *ngIf="data.activate"> {{ accessTranslation + '.deactivate-team-member' | translate }} </ng-container>
     <ng-container *ngIf="!data.activate"> {{ accessTranslation + '.activate-team-member' | translate }} </ng-container>
   </p>
-  <p *ngIf="data.tecris">
-    <ng-container > {{ accessTranslation + '.change-tecris-status' | translate }} </ng-container>
-  </p>
 </ng-template>
 <ng-template #messageTemplate>
-  <ng-container *ngIf="!data.tecris">
-    <p class="msg-wrapper">
+  <ng-container>
+    <p>
       <ng-container *ngIf="data.activate">
         {{ accessTranslation + '.deactivate-msg-team-member' | translate }}
         <br />
@@ -26,24 +23,15 @@
       </ng-container>
     </p>
   </ng-container>
-<ng-container *ngIf="data.tecris"> 
-  <p class="msg-wrapper"> {{ accessTranslation + '.sure-change-tecris' | translate }} </p>
-</ng-container>
 </ng-template>
 <ng-template #footerTemplate>
-  <ng-container *ngIf="!data.tecris">
+  <ng-container>
     <button mat-stroked-button color="accent" (click)="cancel()">{{ 'cancel' | translate }}</button>
     <button *ngIf="data.activate" mat-stroked-button color="delete" (click)="dialogRef.close('deactivate')">
       {{ accessTranslation + '.deactivate' | translate }}
     </button>
     <button *ngIf="!data.activate" mat-stroked-button color="primary" (click)="dialogRef.close('activate')">
       {{ accessTranslation + '.activate' | translate }}
-    </button>
-  </ng-container>
-  <ng-container *ngIf="data.tecris">
-    <button mat-stroked-button color="accent" (click)="cancel()">{{ 'cancel' | translate }}</button>
-    <button  mat-stroked-button color="primary" (click)="dialogRef.close('save')">
-      {{ 'tooltip.save' | translate }}
     </button>
   </ng-container>
 </ng-template>

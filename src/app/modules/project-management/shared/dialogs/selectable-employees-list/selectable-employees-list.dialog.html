@@ -8,9 +8,8 @@
   <p class="mat-display-1">{{accessTranslation + '.add-team-member' | translate}}</p>
 </ng-template>
 <ng-template #section>
-  <div class="wrapper">
+  <div class="mat-typography wrapper">
     <app-multi-select-search-list
-      [color]="data.color"
       filterOn="employeeName"
       [apiEndpoint]="'project-management/team-member/not-participating-project/' + data.id"
       name="choose-team-member"

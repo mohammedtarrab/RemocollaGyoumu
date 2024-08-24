@@ -1,0 +1,171 @@
+<mat-drawer-container hasBackdrop="true" class="wrapper">
+  <mat-drawer #drawer mode="over" position="end">
+    <app-filter-table
+      [drawer]="drawer"
+      [fields]="listOfInputs"
+      [outFilter]="true"
+      [accessTranslation]="accessTranslation"
+      (paginationConfig)="updateFilter($event)"></app-filter-table>
+  </mat-drawer>
+  <mat-drawer-content>
+    <section class="dashboard-grid-container">
+      <div class="float-r">
+        <button
+          mat-stroked-button
+          color="save"
+          [matTooltip]="accessTranslation + '.filter-tasks' | translate"
+          (click)="drawer.toggle()">
+          <mat-icon svgIcon="filter"></mat-icon>
+        </button>
+      </div>
+      <div
+        *ngIf="categoriesForm.value.categories"
+        #categoriesContainer
+        cdkDropList
+        cdkDropListOrientation="horizontal"
+        class="categories-container"
+        (cdkDropListDropped)="drop($event)"
+        [formGroup]="categoriesForm">
+        <span
+          *ngIf="
+            (!canAddCategory || isClosedProject) &&
+            getCategories()?.controls.length === 0 &&
+            !checkPaginationConfig &&
+            !isLoading
+          "
+          class="margin-auto text-center">
+          {{ accessTranslation + '.no-categories-msg' | translate }}
+        </span>
+        <span
+          class="margin-auto text-center"
+          *ngIf="checkPaginationConfig && getCategories()?.controls.length === 0 && !isLoading">
+          {{ 'input-validation.no-data' | translate }}
+        </span>
+        <span
+          *ngIf="
+            canAddCategory &&
+            !isClosedProject &&
+            getCategories()?.controls.length === 0 &&
+            !checkPaginationConfig &&
+            !isLoading
+          "
+          class="margin-auto text-center">
+          {{ accessTranslation + '.no-categories-msg' | translate }}
+          <br />
+          <button
+            #saveBtn
+            mat-stroked-button
+            color="save"
+            class="btn-icon new-category-btn"
+            (click)="addNewCategory()"
+            [matTooltip]="accessTranslation + '.new-category' | translate">
+            <mat-icon svgIcon="add" class="new-category-btn"></mat-icon>
+          </button>
+        </span>
+        <ng-container formArrayName="categories">
+          <div
+            class="row-center category"
+            *ngFor="let category of getCategories()?.controls; let i = index"
+            [formGroupName]="i"
+            cdkDrag
+            cdkDragBoundary=".categories-container">
+            <div class="row-center heading">
+              <!-- <h5 class="category-name" contenteditable="true" role="textbox"> -->
+              <h5 class="category-name">
+                <span class="indexer">{{ i + 1 }}</span>
+                {{ category?.value?.name }}
+              </h5>
+              <div class="example-handle mr-05" cdkDragHandle style="cursor: move">
+                <!-- <svg width="1rem" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M10 9h4V6h3l-5-5-5 5h3v3zm-1 1H6V7l-5 5 5 5v-3h3v-4zm14 2l-5-5v3h-3v4h3v3l5-5zm-9 3h-4v3H7l5 5 5-5h-3v-3z"></path>
+                <path d="M0 0h24v24H0z" fill="none"></path>
+              </svg> -->
+              </div>
+              <button
+                mat-icon-button
+                [matMenuTriggerFor]="menu"
+                class="more-actions"
+                *ngIf="(canEditCategory || canDeleteCategory) && !isClosedProject">
+                <mat-icon>more_vert</mat-icon>
+              </button>
+              <!-- Menu Of Entry More Action Button-->
+              <mat-menu #menu="matMenu">
+                <button mat-menu-item (click)="editCategoryName(category, true)" *ngIf="canEditCategory">
+                  <mat-icon>edit</mat-icon>
+                  <span>{{ accessTranslation + '.edit' | translate }}</span>
+                </button>
+                <button
+                  mat-menu-item
+                  [disabled]="false"
+                  (click)="deleteCategory(category.value.id, i,category.value.name)"
+                  *ngIf="canDeleteCategory && !isClosedProject"
+                  class="delete-category-btn">
+                  <mat-icon style="color: var(--statusRed) !important">delete_outline</mat-icon>
+                  <span style="color: var(--statusRed) !important">{{
+                    accessTranslation + '.delete' | translate
+                  }}</span>
+                </button>
+              </mat-menu>
+            </div>
+            <div
+              class="category-body"
+              cdkDropList
+              [id]="category?.value?.id"
+              #taskCard="cdkDropList"
+              [cdkDropListData]="getTasks(category)?.value"
+              [cdkDropListConnectedTo]="connectedCategories"
+              (cdkDropListDropped)="dropTask($event)">
+              <span *ngIf="getTasks(category).controls?.length == 0" class="no-data-msg">
+                {{ 'input-validation.no-data-to-show' | translate }}
+              </span>
+              <div formArrayName="tasks" class="tasks" *ngIf="getTasks(category).controls?.length != 0">
+                <app-task
+                  class="task-card"
+                  *ngFor="let task of getTasks(category).controls; let j = index"
+                  (taskId)="catchSelectedTask($event, category)"
+                  [formGroupName]="j"
+                  [taskData]="task.value"
+                  [isClosedProject]="isClosedProject"
+                  [openTaskDetailsFn]="viewTaskDetails"
+                  [userShow]="true">
+                </app-task>
+                <!-- <p *ngFor="let task of getTasks(category).controls; let j = index" [formGroupName]="j">
+                {{ task.get('progress').value }}
+              </p> -->
+              </div>
+            </div>
+            <div class="category-footer">
+              <button
+                mat-stroked-button
+                color="primary"
+                class="btn-icon new-task"
+                (click)="addNewTask(category)"
+                *ngIf="canAddTask && !isClosedProject">
+                <mat-icon svgIcon="add" class="mr-05"></mat-icon>
+                {{ accessTranslation + '.new-task' | translate }}
+              </button>
+            </div>
+          </div>
+        </ng-container>
+        <button
+          #saveBtn
+          mat-stroked-button
+          color="save"
+          class="btn-icon new-category-btn"
+          (click)="addNewCategory()"
+          *ngIf="canAddCategory && getCategories()?.controls.length > 0 && !isClosedProject"
+          [matTooltip]="accessTranslation + '.new-category' | translate">
+          <mat-icon svgIcon="add" class="new-category-btn"></mat-icon>
+        </button>
+      </div>
+    </section>
+  </mat-drawer-content>
+</mat-drawer-container>
+
+<!-- <div class="row-center header">
+  <h3>{{ accessTranslation + '.categories' | translate }} ({{ 6 }})</h3>
+  <button mat-stroked-button color="save" [matTooltip]="accessTranslation + '.categories-filter' | translate">
+    <mat-icon svgIcon="filter"></mat-icon>
+  </button>
+</div> -->
