@@ -5,6 +5,9 @@ import { availableRoutes } from 'src/app/core/constants/routes';
 import { TranslateService } from '@ngx-translate/core';
 import { WindowService } from 'src/app/shared/services/window.service';
 import { M23ListsService } from 'src/app/modules/project-management/services/m23-lists.service';
+import { permissions } from 'src/app/core/constants/permissions';
+import { AuthenticationService } from 'src/app/core/services/authentication.service';
+import { Observable, map } from 'rxjs';
 
 export interface ICustomHeaderParams {
   menuIcon: string;
@@ -22,7 +25,7 @@ export interface ICustomHeaderParams {
           <mat-icon svgIcon="export_excel"></mat-icon>
           <span>{{ accessTranslation + '.export-projects-list' | translate }}</span>
         </button>
-        <button mat-menu-item (click)="exportExcelListSummary()">
+        <button *ngIf="hasPermission" mat-menu-item (click)="exportExcelListSummary()">
           <mat-icon svgIcon="export_excel"></mat-icon>
           <span>{{ accessTranslation + '.export-projects-list-summary' | translate }}</span>
         </button>
@@ -53,14 +56,19 @@ export interface ICustomHeaderParams {
 export class ProjectsListHeaderCell implements IHeaderAngularComp {
   public accessTranslation = availableRoutes.projectManagement + '.' + availableRoutes.projectsList;
   public params!: IHeaderParams & ICustomHeaderParams;
+  hasPermission: any;
 
   constructor(
     private translate: TranslateService,
-    public listsService: M23ListsService
+    public listsService: M23ListsService,
+    public auth: AuthenticationService
   ) {}
 
   agInit(params: IHeaderParams & ICustomHeaderParams): void {
     this.params = params;
+    this.checkPermission().subscribe(result => {
+      this.hasPermission = result;
+    });
   }
 
   refresh(params: IHeaderParams) {
@@ -82,5 +90,12 @@ export class ProjectsListHeaderCell implements IHeaderAngularComp {
         WindowService.exportExcelFile(res, fileName);
       },
     });
+  }
+  checkPermission(): Observable<boolean> {
+    return this.auth.user.pipe(
+      map(user => {
+        return user?._permissions.includes(permissions.m23_view_all_project_list);
+      })
+    );
   }
 }
