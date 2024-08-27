@@ -74,6 +74,12 @@ export class AddProjectComponent implements AfterViewInit, OnInit {
   }
 
   addNewProject() {
+    const nameControl = this.addProjectFormGroup.get('name');
+    if (nameControl) {
+      let nameValue = nameControl.value;
+      nameValue = nameValue.replace(/\s+/g, ' ').trim();
+      nameControl.setValue(nameValue);
+    }
     const formValue = {
       ...this.addProjectFormGroup.value,
       start: this.datePipe.transform(this.addProjectFormGroup.value.start, 'yyyy-MM-dd'),

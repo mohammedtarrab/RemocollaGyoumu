@@ -36,8 +36,9 @@ export class ProjectDetailsComponent implements OnInit {
   canEditProject = false;
   isClosedProject = false;
   currentManager: any;
-  startDate: string = '';
-  endDate: string = '';
+  startDateFiltered: string = '';
+  endDateFiltered: string = '';
+
   constructor(
     private fb: UntypedFormBuilder,
     public translate: TranslateService,
@@ -106,6 +107,12 @@ export class ProjectDetailsComponent implements OnInit {
   }
 
   save() {
+    const nameControl = this.charterFormGroup.get('name');
+    if (nameControl) {
+      let nameValue = nameControl.value;
+      nameValue = nameValue.replace(/\s+/g, ' ').trim();
+      nameControl.setValue(nameValue);
+    }
     const formValue = {
       ...this.charterFormGroup.value,
       start: this.datePipe.transform(this.charterFormGroup.value.start, 'yyyy-MM-dd'),
@@ -140,32 +147,36 @@ export class ProjectDetailsComponent implements OnInit {
     this.editMode = !this.editMode;
   }
   exportExcelProjectDetails() {
-    this.charterService.exportProjectDetails(this.id, this.startDate, this.endDate).subscribe({
+    this.charterService.exportProjectDetails(this.id, this.startDateFiltered, this.endDateFiltered).subscribe({
       next: res => {
-        const fileName: string = this.translate.instant(this.accessTranslation + '.export-project-details');
+        let fileName: string;
+        if (this.startDateFiltered && this.endDateFiltered) {
+          fileName = `${this.translate.instant(this.projectDetails.name)}  ${this.startDateFiltered} ~ ${this.endDateFiltered}`;
+        } else {
+          fileName = `${this.translate.instant(this.projectDetails.name)}  ${this.projectDetails.start} ~ ${this.projectDetails.end}`;
+        }
         WindowService.exportExcelFile(res, fileName);
       },
     });
   }
   getDate(date: any) {
-    if (date === null)
-      {this.startDate= null;
-        this.endDate = null
-      }
-    else {
+    if (date === null) {
+      this.startDateFiltered = null;
+      this.endDateFiltered = null;
+    } else {
       if (date.start) {
         if (typeof date.start === 'object' && date.start.year && date.start.month) {
-          this.startDate = `${date.start.year}-${String(date.start.month)}-${date.start.day}`;
+          this.startDateFiltered = `${date.start.year}-${String(date.start.month)}-${date.start.day}`;
         } else {
-          this.startDate = date.start;
+          this.startDateFiltered = date.start;
         }
       }
 
       if (date.end) {
         if (typeof date.end === 'object' && date.end.year && date.end.month) {
-          this.endDate = `${date.end.year}-${String(date.end.month)}-${date.end.day}`;
+          this.endDateFiltered = `${date.end.year}-${String(date.end.month)}-${date.end.day}`;
         } else {
-          this.endDate = date.end;
+          this.endDateFiltered = date.end;
         }
       }
     }
