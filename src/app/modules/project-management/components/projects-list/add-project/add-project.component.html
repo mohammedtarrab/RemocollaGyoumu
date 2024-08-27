@@ -69,6 +69,7 @@
           name="choose-team-member"
           [accessTranslation]="accessTranslation"
           [placeholder]="'search-for-an-employee'"
+          [m4_employees]="true"
           (selectedList)="onSelectedListChange($event)"></app-multi-select-search-list>
         <div class="set-manager">
           <div class="mat-display-1">{{ accessTranslation + '.choose-project-manager' | translate }}</div>
