@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Location } from '@angular/common';
 import { UntypedFormBuilder, UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { DialogService } from 'src/app/shared/services/dialog.service';
@@ -7,21 +7,25 @@ import { DashboardService } from '../../../services/dashboard.service';
 import { ActivatedRoute } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { NumberValidator } from 'src/app/shared/validators/must-number';
-import { debounceTime, tap } from 'rxjs';
+import { debounceTime, Subscription, tap } from 'rxjs';
 import { taskStatuses } from '../../../shared/constants/task-statuses';
 import { TaskDetailsGridComponent } from './ag-grid/task-details.grid';
 import { GridReadyEvent } from 'ag-grid-community';
 import { TaskPriorities } from '../../../shared/constants/task-priorities';
 import { WhiteSpaceValidator } from 'src/app/shared/validators/whiteSpace.validator';
 import { FieldLengthValidator } from 'src/app/shared/validators/must-length-fit.validator';
+import { AuthenticationService } from 'src/app/core/services/authentication.service';
 
 @Component({
   selector: 'app-task-details',
   templateUrl: './task-details.component.html',
   styleUrls: ['./task-details.component.scss'],
 })
-export class TaskDetailsComponent extends TaskDetailsGridComponent implements OnInit {
+export class TaskDetailsComponent extends TaskDetailsGridComponent implements OnInit, OnDestroy {
   id: number = +this.router.snapshot.paramMap.get('id');
+  canEditProgress: boolean = false;
+  disabled: boolean = false;
+  employeeId;
   data;
   projects = [];
   taskDetailsFormGroup: UntypedFormGroup;
@@ -35,13 +39,16 @@ export class TaskDetailsComponent extends TaskDetailsGridComponent implements On
   loading: boolean = false;
   taskStatuses = taskStatuses;
   taskPriorities = TaskPriorities;
+  sub$: Subscription;
+
   constructor(
     private fb: UntypedFormBuilder,
     private dialog: DialogService,
     private dashboardService: DashboardService,
     private router: ActivatedRoute,
     public translate: TranslateService,
-    private location: Location
+    private location: Location,
+    private auth: AuthenticationService
   ) {
     super(translate);
   }
@@ -49,6 +56,9 @@ export class TaskDetailsComponent extends TaskDetailsGridComponent implements On
   override ngOnInit(): void {
     super.ngOnInit();
     this.initFormGroup();
+    this.sub$ = this.auth.user.subscribe(res => {
+      this.employeeId = res.id;
+    });
   }
 
   initFormGroup() {
@@ -85,6 +95,14 @@ export class TaskDetailsComponent extends TaskDetailsGridComponent implements On
     this.dashboardService.getTaskDetails(this.id, this.paginationConfig).subscribe({
       next: res => {
         this.data = res.data;
+        this.data.taskStatus.forEach(res => {
+          if (res.disable) {
+            this.disabled = true;
+            return;
+          } else this.disabled = false;
+        });
+        if (this.data.employee.id === this.employeeId) this.canEditProgress = true;
+        else this.canEditProgress = false;
         this.projects = res.projects;
         this.taskDetailsFormGroup.patchValue(
           {
@@ -98,7 +116,7 @@ export class TaskDetailsComponent extends TaskDetailsGridComponent implements On
         );
         this.gridOptions.api.setRowData(res?.data?.entries);
         this.gridOptions.api.setPinnedBottomRowData([{ actual: res?.data?.totalFilterEntries }]);
-        if (this.data.canEditTask) {
+        if (!this.canEditProgress || this.disabled) {
           this.taskDetailsFormGroup.get('progress').disable({ emitEvent: false });
         }
       },
@@ -109,7 +127,7 @@ export class TaskDetailsComponent extends TaskDetailsGridComponent implements On
   save() {
     this.dashboardService
       .updateTask(this.id, {
-        ...this.taskDetailsFormGroup.value,
+        ...this.taskDetailsFormGroup.getRawValue(),
       })
       .subscribe({
         next: ({ data }) => {
@@ -199,7 +217,7 @@ export class TaskDetailsComponent extends TaskDetailsGridComponent implements On
     this.getTaskDetails();
     this.catchProgress();
   }
-   get getTooltip(): string {
+  get getTooltip(): string {
     const status = this.data?.status;
     const projectStatus = this.data?.projectName?.status;
 
@@ -208,5 +226,8 @@ export class TaskDetailsComponent extends TaskDetailsGridComponent implements On
     }
 
     return status >= 4 ? this.translate.instant('tooltip.task-completed') : this.translate.instant('buttons.edit');
+  }
+  override ngOnDestroy(): void {
+    this.sub$.unsubscribe();
   }
 }
