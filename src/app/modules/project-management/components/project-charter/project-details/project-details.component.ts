@@ -1,5 +1,12 @@
 import { Component, EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
-import { UntypedFormGroup, UntypedFormBuilder, Validators } from '@angular/forms';
+import {
+  UntypedFormGroup,
+  UntypedFormBuilder,
+  Validators,
+  FormGroup,
+  FormControl,
+  UntypedFormControl,
+} from '@angular/forms';
 import { TranslateService } from '@ngx-translate/core';
 import { availableRoutes } from 'src/app/core/constants/routes';
 import { CharterService } from '../../../services/charter.service';
@@ -13,6 +20,7 @@ import { SpentHoursChartComponent } from './charts/spent-hours-chart/spent-hours
 import { WhiteSpaceValidator } from 'src/app/shared/validators/whiteSpace.validator';
 import { DatePipe } from '@angular/common';
 import { WindowService } from 'src/app/shared/services/window.service';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'project-details',
@@ -38,7 +46,8 @@ export class ProjectDetailsComponent implements OnInit {
   currentManager: any;
   startDateFiltered: string = '';
   endDateFiltered: string = '';
-
+  subStart$: Subscription;
+  subEnd$: Subscription;
   constructor(
     private fb: UntypedFormBuilder,
     public translate: TranslateService,
@@ -51,27 +60,52 @@ export class ProjectDetailsComponent implements OnInit {
     this.id = this.charterService.id;
     this.getProjectCharter();
     this.onLangChange();
-  }
-
-  initFormGroup() {
-    this.charterFormGroup = this.fb.group({
-      name: [
-        null,
-        [
-          Validators.required,
-          WhiteSpaceValidator.noWhiteSpace,
-          control => FieldLengthValidator.maxNotRequired(control, 50),
-        ],
-      ],
-      description: [null, [control => FieldLengthValidator.maxNotRequired(control, 200)]],
-      color: [null, Validators.required],
-      projectManager: [null, Validators.required],
-      status: [null, Validators.required],
-      start: [null],
-      end: [null],
+    this.subStart$ = this.charterFormGroup.valueChanges.subscribe(() => {
+      this.validateDates();
     });
   }
 
+  initFormGroup() {
+    this.charterFormGroup = this.fb.group(
+      {
+        name: [
+          null,
+          [
+            Validators.required,
+            WhiteSpaceValidator.noWhiteSpace,
+            control => FieldLengthValidator.maxNotRequired(control, 50),
+          ],
+        ],
+        description: [null, [control => FieldLengthValidator.maxNotRequired(control, 200)]],
+        color: [null, Validators.required],
+        projectManager: [null, Validators.required],
+        status: [null, Validators.required],
+        start: [null],
+        end: [null],
+      },
+      { validators: this.dateValidator }
+    );
+  }
+  dateValidator(group: FormGroup): { [key: string]: any } | null {
+    const start = group.get('start')?.value;
+    const end = group.get('end')?.value;
+    if (new Date(start) > new Date(end)) {
+      return { invalidRange: true };
+    }
+    return null;
+  }
+
+  validateDates(): void {
+    const endControl = this.charterFormGroup.get('end');
+    if (this.charterFormGroup.errors && this.charterFormGroup.errors['invalidRange']) {
+      endControl.markAsTouched();
+      endControl.setErrors({ invalidEndDate: true }, { emitEvent: true });
+    } else {
+      if (endControl.hasError('invalidEndDate')) {
+        endControl.setErrors(null);
+      }
+    }
+  }
   getProjectCharter() {
     this.charterService.getProjectCharter(this.id).subscribe(res => {
       this.currentManager = {
