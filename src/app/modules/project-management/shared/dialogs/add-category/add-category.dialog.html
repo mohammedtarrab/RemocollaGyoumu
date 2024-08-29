@@ -6,8 +6,12 @@
 
 <ng-template #headerTemplate>
   <p class="mat-display-1">
-    {{!data?.edit ? (accessTranslation + '.add-new-category' | translate ):( accessTranslation + '.edit-new-category'|
-    translate)}}
+    <ng-container *ngIf="isEditedCategory(data); else addNewCategory">
+      {{ accessTranslation + '.edit-new-category' | translate }}
+    </ng-container>
+    <ng-template #addNewCategory>
+      {{ accessTranslation + '.add-new-category' | translate }}
+    </ng-template>
   </p>
 </ng-template>
 

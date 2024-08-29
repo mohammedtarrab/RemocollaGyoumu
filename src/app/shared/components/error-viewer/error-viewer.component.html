@@ -151,6 +151,9 @@
     <span *ngSwitchCase="!!control.errors.nameKatakanaMax">
       {{ validationTranslation + '.name-Katakana-max' | translate }}
     </span>
+    <span *ngSwitchCase="!!control.errors.nameAlreadyExist">
+      {{ validationTranslation + '.name-already-exist' | translate }}
+    </span>
     <span *ngSwitchCase="!!control.errors.mustMatch">
       {{ validationTranslation + '.passwords-not-matched' | translate }}
     </span>
@@ -178,6 +181,9 @@
     </span>
     <span *ngSwitchCase="!!control.errors.invalidRange">
       {{ validationTranslation + '.invalid-range' | translate }}
+    </span>
+    <span *ngSwitchCase="!!control.errors.invalidEndDate">
+      {{ validationTranslation + '.invalid-end-date' | translate }}
     </span>
 
     <span *ngSwitchCase="!!control.errors.joining_date">

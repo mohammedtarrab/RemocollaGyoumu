@@ -150,6 +150,7 @@ export class CategoriesComponent implements OnInit {
       .openDialog(AddCategoryDialog, {
         width: '300px',
         height: '220px',
+        data: this.categoriesForm.get('categories').value,
       })
       .subscribe((categoryName: string) => {
         if (categoryName) {
@@ -160,6 +161,22 @@ export class CategoriesComponent implements OnInit {
           });
           this.cdk.detectChanges();
           this.categoriesContainer.nativeElement.scrollTo(this.categoriesContainer.nativeElement.scrollWidth, 0);
+        }
+      });
+  }
+
+  editCategoryName(category: any, edit: boolean = false) {
+    this.dialog
+      .openDialog(AddCategoryDialog, {
+        width: '300px',
+        height: '220px',
+        data: { value: category.value.name, edit: edit },
+      })
+      .subscribe((name: string) => {
+        if (name && category) {
+          this.charterService.editCategory(name, category.value.id).subscribe(res => {
+            category.patchValue({ name });
+          });
         }
       });
   }
@@ -239,22 +256,6 @@ export class CategoriesComponent implements OnInit {
   /** Clamps a number between zero and a maximum. */
   clamp(value: number, max: number): number {
     return Math.max(0, Math.min(max, value));
-  }
-
-  editCategoryName(category: any, edit: boolean = false) {
-    this.dialog
-      .openDialog(AddCategoryDialog, {
-        width: '300px',
-        height: '220px',
-        data: { value: category.value.name, edit: edit },
-      })
-      .subscribe((name: string) => {
-        if (name && category) {
-          this.charterService.editCategory(name, category.value.id).subscribe(res => {
-            category.patchValue({ name });
-          });
-        }
-      });
   }
 
   catchFilterData(formValue) {
