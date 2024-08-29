@@ -10,14 +10,22 @@
       border: none !important;
       margin: 1rem 0 1.1875rem !important;
     }
+    .mat-datepicker-toggle-default-icon {
+      // color: black;
+    }
   }
   .asterisk {
-    color: var(--primaryColor) ;
+    color: var(--primaryColor);
     font-weight: bold;
   }
-  asteriskInvalid{
-    color: red ;
+  asteriskInvalid {
+    color: red;
     font-weight: bold;
+  }
+  .date-picker.error {
+    .mat-datepicker-toggle-default-icon {
+      color: var(--errorColor) !important;
+    }
   }
 }
 .reset-btn {

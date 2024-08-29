@@ -15,7 +15,12 @@
   </mat-error>
 </mat-form-field>
 
-<mat-form-field appearance="outline" *ngIf="isRange" class="date-picker" [formGroup]="formGroup">
+<mat-form-field
+  appearance="outline"
+  *ngIf="isRange"
+  [ngClass]="{ error: errors}"
+  class="date-picker"
+  [formGroup]="formGroup">
   <mat-label
     >{{ name }}
     <!-- <span *ngIf="getInvalidControl()" class="asterisk">*</span> -->
