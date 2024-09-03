@@ -41,11 +41,10 @@ export class AddCategoryDialog implements OnInit {
   }
 
   ngOnInit(): void {
-    console.log(this.editMode);
     this.initFormGroup(this.data);
     this.getFormControl().valueChanges.subscribe(value => {
       if (this.editMode) this.editMode = false;
-      
+
       this.checkIfCategoryExists(value.replace(/\s+/g, ' ').trim());
     });
   }
