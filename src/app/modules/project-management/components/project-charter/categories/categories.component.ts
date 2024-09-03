@@ -150,7 +150,7 @@ export class CategoriesComponent implements OnInit {
       .openDialog(AddCategoryDialog, {
         width: '300px',
         height: '220px',
-        data: this.categoriesForm.get('categories').value,
+        data: { existingCategories: this.categoriesForm.get('categories').value },
       })
       .subscribe((categoryName: string) => {
         if (categoryName) {
@@ -170,11 +170,14 @@ export class CategoriesComponent implements OnInit {
       .openDialog(AddCategoryDialog, {
         width: '300px',
         height: '220px',
-        data: { value: category.value.name, edit: edit },
+        data: {
+          editedCategory: { value: category.value.name, edit: edit },
+          existingCategories: this.categoriesForm.get('categories').value,
+        },
       })
       .subscribe((name: string) => {
         if (name && category) {
-          this.charterService.editCategory(name, category.value.id).subscribe(res => {
+          this.charterService.editCategory(name, category.value.id).subscribe(() => {
             category.patchValue({ name });
           });
         }
