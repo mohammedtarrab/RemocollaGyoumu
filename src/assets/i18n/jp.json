@@ -279,7 +279,6 @@
     "evaluate-task": "タスク評価",
     "quality": "クオリティ",
     "productivity": "生産性"
-
   },
   "dynamic-module-builder": {
     "title": "Dynamic Module Builder",
@@ -1611,7 +1610,8 @@
       "task-priority": "優先度",
       "task-status": "タスクステータス",
       "team-member": "チームメンバー",
-      "entries-list": "エントリー覧"
+      "entries-list": "エントリー覧",
+      "contain-entries": "this task contain Entries"
     },
     "projects-list": {
       "id": "ID",
@@ -2519,8 +2519,8 @@
     "user-not-found": "従業員を見つかりません",
     "no-data-to-show": "データ無し",
     "project-must-end-after-it-starts": "プロジェクトは開始の後終了しなければなりません",
-    "invalid-end-date":"Project Must End After It Starts",
-    "name-already-exist":"The Name Already Exist"
+    "invalid-end-date": "Project Must End After It Starts",
+    "name-already-exist": "The Name Already Exist"
   },
   "auth-pages": {
     "email-address": "メールアドレス",

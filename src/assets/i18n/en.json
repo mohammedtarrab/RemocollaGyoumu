@@ -1576,7 +1576,8 @@
       "team-member": "Team Member",
       "entries-list": "Entries List",
       "chose-task": "Chose Tasks ",
-      "change-task": "Change Tasks "
+      "change-task": "Change Tasks ",
+      "contain-entries": "this task contain Entries"
     },
     "projects-list": {
       "id": "ID",
@@ -2496,8 +2497,8 @@
     "user-not-found": "Employee Not Found",
     "no-data-to-show": "No Data To Show",
     "project-must-end-after-it-starts": "Project Must End After It Starts",
-    "invalid-end-date":"Project Must End After It Starts",
-    "name-already-exist":"The Name Already Exist"
+    "invalid-end-date": "Project Must End After It Starts",
+    "name-already-exist": "The Name Already Exist"
   },
   "auth-pages": {
     "email-address": "Email Address",
