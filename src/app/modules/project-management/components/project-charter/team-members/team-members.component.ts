@@ -9,7 +9,6 @@ import { SelectableEmployeesListDialog } from '../../../shared/dialogs/selectabl
 })
 export class TeamMembersComponent extends TeamMembersGrid implements OnInit {
   date;
-  accountsManagementData;
   id: number;
   canAddTeamMember = false;
   canDeleteTeamMember = false;
@@ -40,16 +39,6 @@ export class TeamMembersComponent extends TeamMembersGrid implements OnInit {
     });
   }
 
-  updatePage(e) {
-    this.catchPagination(e);
-    this.initAgGrid();
-  }
-
-  // updateFilter(e) {
-  //   this.catchFilterData(e?.formValue);
-  //   this.initAgGrid();
-  // }
-
   addTeamMember() {
     this.dialog
       .openDialog(SelectableEmployeesListDialog, {
@@ -63,11 +52,14 @@ export class TeamMembersComponent extends TeamMembersGrid implements OnInit {
       .subscribe(data => {
         if (data) {
           this.gridOptions.api.setRowData(data);
-          // this.charterService.addProjectTeamMembers(this.id, { employeeIds: data }).subscribe(res => {
-          // });
         }
       });
   }
+  updatePage(e) {
+    this.catchPagination(e);
+    this.initAgGrid();
+  }
+
   updateFilter(e) {
     this.catchFilterData(e?.formValue);
     this.initAgGrid();
