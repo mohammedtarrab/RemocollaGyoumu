@@ -29,8 +29,8 @@ export class ChangeTaskComponent implements OnInit {
     });
   }
   updateFormControl() {
-    this.changeTaskIdFormGroup.patchValue({ taskId: this.data.taskId });
-    this.currentTask = { ...this.data.entryData.task };
+    this.changeTaskIdFormGroup.patchValue({ taskId: this.data?.taskId || null });
+    this.currentTask = { ...(this.data.taskDetail || {}) };
   }
   changeTask(): Observable<any> {
     const task = {

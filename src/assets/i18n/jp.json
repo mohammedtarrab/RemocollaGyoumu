@@ -2518,7 +2518,9 @@
     "contract-date-must-be-before-or-the-same-as-construction-timeline-start-date": "契約日は履行期間の開始日付より小さい又は同じでなければなりません",
     "user-not-found": "従業員を見つかりません",
     "no-data-to-show": "データ無し",
-    "project-must-end-after-it-starts": "プロジェクトは開始の後終了しなければなりません"
+    "project-must-end-after-it-starts": "プロジェクトは開始の後終了しなければなりません",
+    "invalid-end-date":"Project Must End After It Starts",
+    "name-already-exist":"The Name Already Exist"
   },
   "auth-pages": {
     "email-address": "メールアドレス",

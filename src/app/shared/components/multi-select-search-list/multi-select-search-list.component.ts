@@ -51,6 +51,7 @@ export class MultiSelectSearchListComponent implements OnInit {
   /**
    * Event emitter for form validation status.
    */
+  @Input() m4_employees: boolean = false;
   @Output() formValid: EventEmitter<boolean> = new EventEmitter<boolean>();
 
   /**
@@ -424,13 +425,24 @@ export class MultiSelectSearchListComponent implements OnInit {
             return { data: res[key] };
           })
         );
-    else
-      return this.apiHttpService.get(url).pipe(
-        map(res => {
-          const key = Object.keys(res)[Object.keys(res).length - 1];
-          return { data: res[key] };
-        })
-      );
+    else if (this.m4_employees) {
+      url = this.apiEndpointsService.createUrlWithQueryParameters(`${this.apiEndpoint}`, qs => {
+        qs.push('m4_employees', 1);
+        qs.push('page', this.page);
+        return this.apiHttpService.get(url).pipe(
+          map(res => {
+            const key = Object.keys(res)[Object.keys(res).length - 1];
+            return { data: res[key] };
+          })
+        );
+      });
+    }
+    return this.apiHttpService.get(url).pipe(
+      map(res => {
+        const key = Object.keys(res)[Object.keys(res).length - 1];
+        return { data: res[key] };
+      })
+    );
   }
 
   /**
