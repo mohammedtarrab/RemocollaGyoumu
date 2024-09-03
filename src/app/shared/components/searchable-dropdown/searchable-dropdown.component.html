@@ -32,7 +32,7 @@
           <span *ngFor="let property of showProperties">{{ currentValue[property] }} </span>
         </div>
       </mat-option>
-      <mat-option class="error-msg" *ngIf="errorMsg" disabled>{{
+      <mat-option class="error-msg"  *ngIf="errorMsg !== null && errorMsg !== undefined && errorMsg !== ''" disabled>{{
         'input-validation.' + errorMsg | translate
       }}</mat-option>
       <mat-option *ngIf="isScrolling" disabled class="scroll-loader">
