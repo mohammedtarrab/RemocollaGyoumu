@@ -7,7 +7,7 @@ import { DashboardService } from '../../../services/dashboard.service';
 import { ActivatedRoute } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { NumberValidator } from 'src/app/shared/validators/must-number';
-import { debounceTime, Subscription, tap } from 'rxjs';
+import { debounceTime, Subscription, tap ,map } from 'rxjs';
 import { taskStatuses } from '../../../shared/constants/task-statuses';
 import { TaskDetailsGridComponent } from './ag-grid/task-details.grid';
 import { GridReadyEvent } from 'ag-grid-community';
@@ -23,8 +23,8 @@ import { AuthenticationService } from 'src/app/core/services/authentication.serv
 })
 export class TaskDetailsComponent extends TaskDetailsGridComponent implements OnInit, OnDestroy {
   id: number = +this.router.snapshot.paramMap.get('id');
-  canEditProgress: boolean = false;
-  disabled: boolean = false;
+  entriesOwner: boolean = false;
+  completedTask: boolean = false;
   employeeId;
   data;
   projects = [];
@@ -97,12 +97,12 @@ export class TaskDetailsComponent extends TaskDetailsGridComponent implements On
         this.data = res.data;
         this.data.taskStatus.forEach(res => {
           if (res.disable) {
-            this.disabled = true;
+            this.completedTask = true;
             return;
-          } else this.disabled = false;
+          } else this.completedTask = false;
         });
-        if (this.data.employee.id === this.employeeId) this.canEditProgress = true;
-        else this.canEditProgress = false;
+        if (this.data.employee.id === this.employeeId) this.entriesOwner = true;
+        else this.entriesOwner = false;
         this.projects = res.projects;
         this.taskDetailsFormGroup.patchValue(
           {
@@ -116,7 +116,7 @@ export class TaskDetailsComponent extends TaskDetailsGridComponent implements On
         );
         this.gridOptions.api.setRowData(res?.data?.entries);
         this.gridOptions.api.setPinnedBottomRowData([{ actual: res?.data?.totalFilterEntries }]);
-        if (!this.canEditProgress || this.disabled) {
+        if (!this.entriesOwner || this.completedTask) {
           this.taskDetailsFormGroup.get('progress').disable({ emitEvent: false });
         }
       },
