@@ -1817,7 +1817,8 @@
       "no-categories-msg": "カテゴリ無し",
       "edit-new-category": "カテゴリを編集する",
       "select-project-manager": "プロジェクト管理者を選択",
-      "export-project-details": "一覧をエクスポートする"
+      "export-project-details": "一覧をエクスポートする",
+      "cant-deActivate": "Unable to deactivate. This team member has a project manager role"
     }
   },
   "vehicles-management": {

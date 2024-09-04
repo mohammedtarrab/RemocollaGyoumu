@@ -1788,7 +1788,8 @@
       "no-categories-msg": "There are no categories to show!",
       "edit-new-category": "Edit Category",
       "select-project-manager": "Select Project Manager",
-      "export-project-details": "Export Project Details"
+      "export-project-details": "Export Project Details",
+      "cant-deActivate": "Unable to deactivate. This team member has a project manager role"
     }
   },
   "language": "Language",
