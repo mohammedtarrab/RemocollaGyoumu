@@ -279,7 +279,6 @@
     "evaluate-task": "タスク評価",
     "quality": "クオリティ",
     "productivity": "生産性"
-
   },
   "dynamic-module-builder": {
     "title": "Dynamic Module Builder",
@@ -1611,7 +1610,8 @@
       "task-priority": "優先度",
       "task-status": "タスクステータス",
       "team-member": "チームメンバー",
-      "entries-list": "エントリー覧"
+      "entries-list": "エントリー覧",
+      "contain-entries": "this task contain Entries"
     },
     "projects-list": {
       "id": "ID",
@@ -1817,7 +1817,8 @@
       "no-categories-msg": "カテゴリ無し",
       "edit-new-category": "カテゴリを編集する",
       "select-project-manager": "プロジェクト管理者を選択",
-      "export-project-details": "一覧をエクスポートする"
+      "export-project-details": "一覧をエクスポートする",
+      "cant-deActivate": "Unable to deactivate. This team member has a project manager role"
     }
   },
   "vehicles-management": {
@@ -2519,8 +2520,8 @@
     "user-not-found": "従業員を見つかりません",
     "no-data-to-show": "データ無し",
     "project-must-end-after-it-starts": "プロジェクトは開始の後終了しなければなりません",
-    "invalid-end-date":"Project Must End After It Starts",
-    "name-already-exist":"The Name Already Exist"
+    "invalid-end-date": "Project Must End After It Starts",
+    "name-already-exist": "The Name Already Exist"
   },
   "auth-pages": {
     "email-address": "メールアドレス",

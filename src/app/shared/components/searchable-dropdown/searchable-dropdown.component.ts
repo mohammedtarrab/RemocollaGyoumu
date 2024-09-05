@@ -74,9 +74,10 @@ export class SearchableDropdownComponent implements OnInit {
       .subscribe({
         next: list => {
           this.isLoading = false;
-          if (!list || list === undefined || list === null || list.length === 0) {
+          if (!list || list === undefined || list === null || list.length === 0 || list.data.length === 0) {
             this.filteredList = [];
             this.isNotFound = true;
+            this.errorMsg = 'no-data';
             return;
           }
           if (!list.data) {
@@ -164,8 +165,9 @@ export class SearchableDropdownComponent implements OnInit {
       .pipe(takeUntil(this.input$))
       .subscribe({
         next: res => {
-          if (res.length === 0 || !res) {
+          if (res.length === 0 || !res || res?.data?.length === 0) {
             this.filteredList = [];
+            this.errorMsg = 'no-data';
             return;
           }
           this.isLoading = false;

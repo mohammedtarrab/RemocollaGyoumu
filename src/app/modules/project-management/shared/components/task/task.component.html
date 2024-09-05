@@ -30,14 +30,26 @@
         {{ accessTranslation + '.evaluate' | translate }}
       </button>
       <button
-        [disabled]="taskData.entries && taskData.entries.length !==0"
-        [matTooltip]="taskData.entries && taskData.entries.length !== 0 ? 'this task contain Entries' : ''"
+        [disabled]="taskData.entries && taskData.entries.length !== 0"
+        [matTooltip]="
+          taskData.entries && taskData.entries.length !== 0 ? (accessTranslation + '.contain-entries' | translate) : ''
+        "
+        matTooltipPosition="right"
         mat-menu-item
         (click)="changeAssignedMember()"
         *ngIf="taskData?.canChangeAssignedEmployee">
         {{ accessTranslation + '.change-assigned-member' | translate }}
       </button>
-      <button mat-menu-item class="delete-entry-btn" (click)="deleteTask()" *ngIf="taskData?.canDeleteTask">
+      <button
+        mat-menu-item
+        class="delete-entry-btn"
+        [ngClass]="taskData.entries && taskData.entries.length !== 0 ? 'disable-delete-entry-btn' : ''"
+        [disabled]="taskData.entries && taskData.entries.length !== 0"
+        [matTooltip]="
+          taskData.entries && taskData.entries.length !== 0 ? (accessTranslation + '.contain-entries' | translate) : ''
+        "
+        (click)="deleteTask()"
+        *ngIf="taskData?.canDeleteTask">
         <span>{{ accessTranslation + '.delete' | translate }}</span>
       </button>
     </mat-menu>

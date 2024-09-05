@@ -17,7 +17,7 @@ export class ProjectsListComponent extends ProjectsListGrid implements OnInit {
     nameEmployee: {
       name: 'project-manager',
       type: 'searchable-dropdown',
-      control: 'employee_id',
+      control: 'projectManager',
       apiEndpoint: 'project-management/team-member/projects-managers',
       label: 'project-manager',
       placeholder: 'search-for-project-manager',
