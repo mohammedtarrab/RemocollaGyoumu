@@ -107,7 +107,7 @@ export class EntryComponent implements OnInit {
         },
       })
       .subscribe(res => {
-        this.entryData.task = res.data;
+        if (res) this.entryData.task = res.data;
       });
   }
 }
