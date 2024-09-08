@@ -84,7 +84,7 @@ export class ProjectsListHeaderCell implements IHeaderAngularComp {
     });
   }
   exportExcelListSummary() {
-    this.listsService.exportProjectsList().subscribe({
+    this.listsService.exportProjectsListSummary().subscribe({
       next: res => {
         const fileName: string = this.translate.instant(this.accessTranslation + '.title-file-excel-details');
         WindowService.exportExcelFile(res, fileName);
