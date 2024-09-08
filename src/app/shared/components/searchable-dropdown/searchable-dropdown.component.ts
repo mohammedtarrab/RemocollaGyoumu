@@ -1,11 +1,10 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { AbstractControl, FormBuilder, FormControl } from '@angular/forms';
 import { Subject, catchError, debounceTime, distinctUntilChanged, of, switchMap, takeUntil } from 'rxjs';
 import { pagination } from 'src/app/core/constants/pagination';
 import { ApiEndpointsService } from 'src/app/core/services/api-endpoints.service';
 import { ApiHttpService } from 'src/app/core/services/api-http.service';
 import { camelToKebab } from '../../functions/camelToKebabCase';
-import { rest } from 'lodash';
 /** Searchable dropdown for displaying options with the ability to filter */
 @Component({
   selector: 'app-searchable-dropdown',
@@ -37,18 +36,18 @@ export class SearchableDropdownComponent implements OnInit {
   isScrolling = false;
   isLoading = false;
   input$ = new Subject<string>();
-  // countries = [];
-  // filteredCountries: Record<string, string>[] = [];
-  // this property is responsible the search control
   control: FormControl;
-  isNotFound: boolean;
+  isNotFound: boolean = false;
   inputValue: string = '';
-
   constructor(
     private apiEndpointsService: ApiEndpointsService,
     private apiHttpService: ApiHttpService,
-    private fb: FormBuilder
+    private fb: FormBuilder,
   ) {}
+  onDropdownClosed() {
+    if (this.isNotFound) this.filteredList.push(this.currentValue);
+  }
+
   ngOnInit(): void {
     // the following code subscribe on every input change to call backend API
     this.input$
@@ -73,9 +72,11 @@ export class SearchableDropdownComponent implements OnInit {
       )
       .subscribe({
         next: list => {
+          this.isNotFound = false;
           this.isLoading = false;
           if (!list || list === undefined || list === null || list.length === 0 || list.data.length === 0) {
             this.filteredList = [];
+            this.isLoading = false;
             this.isNotFound = true;
             this.errorMsg = 'no-data';
             return;
@@ -167,6 +168,7 @@ export class SearchableDropdownComponent implements OnInit {
         next: res => {
           if (res.length === 0 || !res || res?.data?.length === 0) {
             this.filteredList = [];
+            this.isLoading = false;
             this.errorMsg = 'no-data';
             return;
           }
@@ -186,6 +188,9 @@ export class SearchableDropdownComponent implements OnInit {
           if (error.status == 422) {
             const flag: string = error.error.flag;
             this.errorMsg = camelToKebab(flag);
+          }
+          if (error.status === 404) {
+            this.errorMsg = 'no-data';
           }
         },
       });

@@ -3,6 +3,7 @@
   <mat-select
     #selectElement
     (selectionChange)="optionSelected($event)"
+    (closed)="onDropdownClosed()"
     [formControl]="getControl"
     panelClass="{{ isFilterPanel ? 'searchable-select-panel searchable-filter-panel' : 'searchable-select-panel' }}">
     <!-- <mat-select-trigger> hola</mat-select-trigger> -->
