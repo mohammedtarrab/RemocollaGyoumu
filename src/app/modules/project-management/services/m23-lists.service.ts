@@ -65,6 +65,14 @@ export class M23ListsService {
     ]);
     return this.apiHttpService.get(url, options);
   }
+  exportProjectsListSummary() {
+    const options = { observe: 'response', responseType: 'blob' };
+    const url = this.apiEndpointsService.createUrlWithPathVariables('project-management', [
+      'project',
+      'export-projects-summary',
+    ]);
+    return this.apiHttpService.get(url, options);
+  }
   // exportM23List() {
   //   const options = { spinner:"true", spinner: 'NoSpinner' };
   //   const url = this.apiEndpointsService.createUrlWithPathVariables('project-management', [

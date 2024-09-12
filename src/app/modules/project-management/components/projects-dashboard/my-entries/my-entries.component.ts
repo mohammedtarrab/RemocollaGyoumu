@@ -114,7 +114,7 @@ export class MyEntriesComponent implements OnInit, OnChanges, OnDestroy {
     this.customLoaderService.showLoader();
     this.searchControl.setValue(text);
     this.page = 1;
-    if (this.paginationConfig.filter) this.paginationConfig.filter.name = text;
+    if (this.paginationConfig.filter) this.paginationConfig.filter.title = text;
     this.getSearchedEntries().subscribe({
       next: list => {
         this.customLoaderService.hideLoader();
@@ -207,7 +207,7 @@ export class MyEntriesComponent implements OnInit, OnChanges, OnDestroy {
   }
 
   catchFilterData(formValue) {
-    this.paginationConfig.filter = { ...formValue, name: this.searchControl.value };
+    this.paginationConfig.filter = { ...formValue, title: this.searchControl.value };
     this.paginationConfig = { ...this.paginationConfig, reset: true, current_page: 1 };
   }
 

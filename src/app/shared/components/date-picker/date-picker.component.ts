@@ -187,7 +187,7 @@ export class DatePickerComponent implements OnInit, OnDestroy, OnChanges {
   }
 
   subscribeToControlChanges(): void {
-    this.sub = this.formGroup.valueChanges.subscribe(value => {
+    this.sub = this.formGroup?.valueChanges.subscribe(value => {
       const start = value.datePickerRange?.start;
       const end = value.datePickerRange?.end;
       const datePickerRangeGroup = this.formGroup.get('datePickerRange') as UntypedFormGroup;
