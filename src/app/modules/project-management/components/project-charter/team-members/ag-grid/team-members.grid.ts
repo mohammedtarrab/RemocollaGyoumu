@@ -29,13 +29,13 @@ export class TeamMembersGrid extends AgGridComponent implements OnInit {
     },
     {
       headerName: 'quality',
-      field: 'qualityForEachProject',
+      field: 'quality',
       flex: 1,
       cellRenderer: StarRateCell,
     },
     {
       headerName: 'productivity',
-      field: 'productivityForEachProject',
+      field: 'productivity',
       flex: 1,
       cellRenderer: StarRateCell,
     },

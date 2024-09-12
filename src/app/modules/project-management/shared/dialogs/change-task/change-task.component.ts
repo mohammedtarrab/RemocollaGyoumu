@@ -1,5 +1,5 @@
 import { Component, Inject, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { AbstractControl, FormBuilder, FormControl, FormGroup, UntypedFormControl, Validators } from '@angular/forms';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { Observable } from 'rxjs';
 import { ApiEndpointsService } from 'src/app/core/services/api-endpoints.service';
@@ -25,12 +25,17 @@ export class ChangeTaskComponent implements OnInit {
   }
   initFormGroup() {
     this.changeTaskIdFormGroup = this.fb.group({
-      taskId: [null, Validators.required],
+      taskId: [null, [Validators.required]],
     });
   }
+
+  public get getTaskIdControl(): FormControl {
+    return this.changeTaskIdFormGroup.get('taskId') as FormControl;
+  }
+
   updateFormControl() {
-    this.changeTaskIdFormGroup.patchValue({ taskId: this.data.taskId });
-    this.currentTask = { ...this.data.entryData.task };
+    this.changeTaskIdFormGroup.patchValue({ taskId: this.data?.taskId || null });
+    this.currentTask = { ...(this.data.taskDetail || {}) };
   }
   changeTask(): Observable<any> {
     const task = {

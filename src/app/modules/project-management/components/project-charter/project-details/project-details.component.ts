@@ -1,5 +1,12 @@
 import { Component, EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
-import { UntypedFormGroup, UntypedFormBuilder, Validators } from '@angular/forms';
+import {
+  UntypedFormGroup,
+  UntypedFormBuilder,
+  Validators,
+  FormGroup,
+  FormControl,
+  UntypedFormControl,
+} from '@angular/forms';
 import { TranslateService } from '@ngx-translate/core';
 import { availableRoutes } from 'src/app/core/constants/routes';
 import { CharterService } from '../../../services/charter.service';
@@ -13,6 +20,7 @@ import { SpentHoursChartComponent } from './charts/spent-hours-chart/spent-hours
 import { WhiteSpaceValidator } from 'src/app/shared/validators/whiteSpace.validator';
 import { DatePipe } from '@angular/common';
 import { WindowService } from 'src/app/shared/services/window.service';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'project-details',
@@ -36,8 +44,10 @@ export class ProjectDetailsComponent implements OnInit {
   canEditProject = false;
   isClosedProject = false;
   currentManager: any;
-  startDate: string = '';
-  endDate: string = '';
+  startDateFiltered: string = '';
+  endDateFiltered: string = '';
+  subStart$: Subscription;
+  subEnd$: Subscription;
   constructor(
     private fb: UntypedFormBuilder,
     public translate: TranslateService,
@@ -50,27 +60,52 @@ export class ProjectDetailsComponent implements OnInit {
     this.id = this.charterService.id;
     this.getProjectCharter();
     this.onLangChange();
-  }
-
-  initFormGroup() {
-    this.charterFormGroup = this.fb.group({
-      name: [
-        null,
-        [
-          Validators.required,
-          WhiteSpaceValidator.noWhiteSpace,
-          control => FieldLengthValidator.maxNotRequired(control, 50),
-        ],
-      ],
-      description: [null, [control => FieldLengthValidator.maxNotRequired(control, 200)]],
-      color: [null, Validators.required],
-      projectManager: [null, Validators.required],
-      status: [null, Validators.required],
-      start: [null],
-      end: [null],
+    this.subStart$ = this.charterFormGroup.valueChanges.subscribe(() => {
+      this.validateDates();
     });
   }
 
+  initFormGroup() {
+    this.charterFormGroup = this.fb.group(
+      {
+        name: [
+          null,
+          [
+            Validators.required,
+            WhiteSpaceValidator.noWhiteSpace,
+            control => FieldLengthValidator.maxNotRequired(control, 50),
+          ],
+        ],
+        description: [null, [control => FieldLengthValidator.maxNotRequired(control, 200)]],
+        color: [null, Validators.required],
+        projectManager: [null, Validators.required],
+        status: [null, Validators.required],
+        start: [null],
+        end: [null],
+      },
+      { validators: this.dateValidator }
+    );
+  }
+  dateValidator(group: FormGroup): { [key: string]: any } | null {
+    const start = group.get('start')?.value;
+    const end = group.get('end')?.value;
+    if (new Date(start) > new Date(end)) {
+      return { invalidRange: true };
+    }
+    return null;
+  }
+
+  validateDates(): void {
+    const endControl = this.charterFormGroup.get('end');
+    if (this.charterFormGroup.errors && this.charterFormGroup.errors['invalidRange']) {
+      endControl.markAsTouched();
+      endControl.setErrors({ invalidEndDate: true }, { emitEvent: true });
+    } else {
+      if (endControl.hasError('invalidEndDate')) {
+        endControl.setErrors(null);
+      }
+    }
+  }
   getProjectCharter() {
     this.charterService.getProjectCharter(this.id).subscribe(res => {
       this.currentManager = {
@@ -106,6 +141,12 @@ export class ProjectDetailsComponent implements OnInit {
   }
 
   save() {
+    const nameControl = this.charterFormGroup.get('name');
+    if (nameControl) {
+      let nameValue = nameControl.value;
+      nameValue = nameValue.replace(/\s+/g, ' ').trim();
+      nameControl.setValue(nameValue);
+    }
     const formValue = {
       ...this.charterFormGroup.value,
       start: this.datePipe.transform(this.charterFormGroup.value.start, 'yyyy-MM-dd'),
@@ -140,32 +181,36 @@ export class ProjectDetailsComponent implements OnInit {
     this.editMode = !this.editMode;
   }
   exportExcelProjectDetails() {
-    this.charterService.exportProjectDetails(this.id, this.startDate, this.endDate).subscribe({
+    this.charterService.exportProjectDetails(this.id, this.startDateFiltered, this.endDateFiltered).subscribe({
       next: res => {
-        const fileName: string = this.translate.instant(this.accessTranslation + '.export-project-details');
+        let fileName: string;
+        if (this.startDateFiltered && this.endDateFiltered) {
+          fileName = `${this.translate.instant(this.projectDetails.name)}  ${this.startDateFiltered} ~ ${this.endDateFiltered}`;
+        } else {
+          fileName = `${this.translate.instant(this.projectDetails.name)}  ${this.projectDetails.start} ~ ${this.projectDetails.end}`;
+        }
         WindowService.exportExcelFile(res, fileName);
       },
     });
   }
   getDate(date: any) {
-    if (date === null)
-      {this.startDate= null;
-        this.endDate = null
-      }
-    else {
+    if (date === null) {
+      this.startDateFiltered = null;
+      this.endDateFiltered = null;
+    } else {
       if (date.start) {
         if (typeof date.start === 'object' && date.start.year && date.start.month) {
-          this.startDate = `${date.start.year}-${String(date.start.month)}-${date.start.day}`;
+          this.startDateFiltered = `${date.start.year}-${String(date.start.month)}-${date.start.day}`;
         } else {
-          this.startDate = date.start;
+          this.startDateFiltered = date.start;
         }
       }
 
       if (date.end) {
         if (typeof date.end === 'object' && date.end.year && date.end.month) {
-          this.endDate = `${date.end.year}-${String(date.end.month)}-${date.end.day}`;
+          this.endDateFiltered = `${date.end.year}-${String(date.end.month)}-${date.end.day}`;
         } else {
-          this.endDate = date.end;
+          this.endDateFiltered = date.end;
         }
       }
     }

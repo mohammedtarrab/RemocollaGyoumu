@@ -37,11 +37,6 @@
           {{ accessTranslation + '.no-categories-msg' | translate }}
         </span>
         <span
-          class="margin-auto text-center"
-          *ngIf="checkPaginationConfig && getCategories()?.controls.length === 0 && !isLoading">
-          {{ 'input-validation.no-data' | translate }}
-        </span>
-        <span
           *ngIf="
             canAddCategory &&
             !isClosedProject &&
@@ -61,6 +56,11 @@
             [matTooltip]="accessTranslation + '.new-category' | translate">
             <mat-icon svgIcon="add" class="new-category-btn"></mat-icon>
           </button>
+        </span>
+        <span
+          class="no-data margin-auto text-center"
+          *ngIf="checkPaginationConfig && getCategories()?.controls.length === 0 && !isLoading">
+          {{ 'input-validation.no-data' | translate }}
         </span>
         <ng-container formArrayName="categories">
           <div
@@ -98,7 +98,7 @@
                 <button
                   mat-menu-item
                   [disabled]="false"
-                  (click)="deleteCategory(category.value.id, i,category.value.name)"
+                  (click)="deleteCategory(category.value.id, i, category.value.name)"
                   *ngIf="canDeleteCategory && !isClosedProject"
                   class="delete-category-btn">
                   <mat-icon style="color: var(--statusRed) !important">delete_outline</mat-icon>

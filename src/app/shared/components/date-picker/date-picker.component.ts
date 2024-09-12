@@ -1,4 +1,13 @@
-import { Component, OnInit, Input, Output, EventEmitter, OnDestroy, Injectable } from '@angular/core';
+import {
+  Component,
+  OnInit,
+  OnChanges,
+  Input,
+  Output,
+  EventEmitter,
+  OnDestroy,
+  Injectable,
+} from '@angular/core';
 import { NativeDateAdapter, DateAdapter } from '@angular/material/core';
 import { DatePipe } from '@angular/common';
 import { registerLocaleData } from '@angular/common';
@@ -37,7 +46,7 @@ export class MyDateAdapter extends NativeDateAdapter {
   styleUrls: ['./date-picker.component.scss'],
   providers: [{ provide: DateAdapter, useClass: MyDateAdapter }, DatePipe],
 })
-export class DatePickerComponent implements OnInit, OnDestroy {
+export class DatePickerComponent implements OnInit, OnDestroy, OnChanges {
   /**
    * Input: The form control for the date picker.
    */
@@ -97,6 +106,7 @@ export class DatePickerComponent implements OnInit, OnDestroy {
    * Subscription to track changes in the end date for date range selection.
    */
   sub: Subscription;
+  errors: boolean = false;
 
   constructor(
     private translate: TranslateService,
@@ -115,6 +125,7 @@ export class DatePickerComponent implements OnInit, OnDestroy {
       this.dateAdapter.setLocale('en-US');
 
     if (this.isRange) this.updateDate();
+    this.subscribeToControlChanges();
   }
   // isDatePickerRangeInvalid(): boolean {
   //   const startControl = this.formGroup.get('datePickerRange.start');
@@ -170,6 +181,35 @@ export class DatePickerComponent implements OnInit, OnDestroy {
    */
   resetFormGroup() {
     this.formGroup.get('datePickerRange').reset();
+  }
+  ngOnChanges(): void {
+    if (this.isRange) this.subscribeToControlChanges();
+  }
+
+  subscribeToControlChanges(): void {
+    this.sub = this.formGroup?.valueChanges.subscribe(value => {
+      const start = value.datePickerRange?.start;
+      const end = value.datePickerRange?.end;
+      const datePickerRangeGroup = this.formGroup.get('datePickerRange') as UntypedFormGroup;
+
+      if (start && !end) {
+        this.errors = true;
+        datePickerRangeGroup.setErrors({ invalidRange: true });
+        datePickerRangeGroup.get('start').setErrors({ invalidRange: true });
+        datePickerRangeGroup.get('end').setErrors({ invalidRange: true });
+      } else {
+        this.errors = false
+        if (datePickerRangeGroup.hasError('invalidRange')) {
+          datePickerRangeGroup.setErrors(null);
+        }
+        if (datePickerRangeGroup.get('start').hasError('invalidRange')) {
+          datePickerRangeGroup.get('start').setErrors(null);
+        }
+        if (datePickerRangeGroup.get('end').hasError('invalidRange')) {
+          datePickerRangeGroup.get('end').setErrors(null);
+        }
+      }
+    });
   }
 
   ngOnDestroy(): void {

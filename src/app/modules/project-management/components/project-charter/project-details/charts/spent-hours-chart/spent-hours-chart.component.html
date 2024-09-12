@@ -44,8 +44,9 @@
         <button mat-stroked-button color="primary" class="bg-white" (click)="applyMonthsChartFilter()">
           {{ 'buttons.apply' | translate }}
         </button>
-        <!-- [disabled]="form.value.start >= form.value.end || form.invalid"
-        [color]="form.value.start >= form.value.end || form.invalid ? 'accent' : 'primary'" -->
+        <button mat-stroked-button color="primary" class="bg-white" (click)="reset()">
+          {{ 'buttons.reset' | translate }}
+        </button>
       </div>
 
       <mat-button-toggle-group formControlName="type">

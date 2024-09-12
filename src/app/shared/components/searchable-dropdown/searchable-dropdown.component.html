@@ -3,6 +3,7 @@
   <mat-select
     #selectElement
     (selectionChange)="optionSelected($event)"
+    (closed)="onDropdownClosed()"
     [formControl]="getControl"
     panelClass="{{ isFilterPanel ? 'searchable-select-panel searchable-filter-panel' : 'searchable-select-panel' }}">
     <!-- <mat-select-trigger> hola</mat-select-trigger> -->
@@ -32,7 +33,7 @@
           <span *ngFor="let property of showProperties">{{ currentValue[property] }} </span>
         </div>
       </mat-option>
-      <mat-option class="error-msg" *ngIf="errorMsg" disabled>{{
+      <mat-option class="error-msg"  *ngIf="errorMsg !== null && errorMsg !== undefined && errorMsg !== ''" disabled>{{
         'input-validation.' + errorMsg | translate
       }}</mat-option>
       <mat-option *ngIf="isScrolling" disabled class="scroll-loader">

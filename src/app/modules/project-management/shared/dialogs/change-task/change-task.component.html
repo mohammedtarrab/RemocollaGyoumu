@@ -8,12 +8,12 @@
 </ng-template>
 <ng-template #section>
   <app-searchable-dropdown
-    [currentValue]="data.entryData.task"
+    [currentValue]="data.taskDetail"
     [showProperties]="['name']"
     [label]="'tasks'"
     [placeholder]="'chose-task'"
     [filterOn]="'name'"
-    [apiEndpoint]="'project-management/project/' + data.projectId + '/tasks'"
+    [apiEndpoint]="'project-management/task/tasks-for-employee/' + data.projectId"
     [skipReset]="true"
     [allUsers]="false"
     [fControl]="changeTaskIdFormGroup.get('taskId')"
@@ -23,7 +23,12 @@
   <button mat-stroked-button color="accent" class="bg-white" (click)="cancel()">
     {{ 'buttons.cancel' | translate }}
   </button>
-  <button mat-stroked-button color="primary" class="bg-white" (click)="save()">
+  <button
+    [disabled]="getTaskIdControl.invalid"
+    mat-stroked-button
+    color="primary"
+    class="bg-white"
+    (click)="save()">
     {{ 'buttons.save' | translate }}
   </button>
 </ng-template>

@@ -101,13 +101,13 @@ export class EntryComponent implements OnInit {
         data: {
           accessTranslation: this.accessTranslation,
           projectId: this.entryData.project.id,
-          taskId: this.entryData.task.id,
+          taskDetail: this.entryData.task || { id: null, name: '' },
+          taskId: this.entryData.task?.id || null,
           entryId: this.entryData.id,
-          entryData: this.entryData,
         },
       })
       .subscribe(res => {
-        this.entryData.task = res.data;
+        if (res) this.entryData.task = res.data;
       });
   }
 }

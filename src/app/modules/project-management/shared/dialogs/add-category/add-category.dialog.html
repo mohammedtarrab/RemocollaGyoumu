@@ -6,8 +6,10 @@
 
 <ng-template #headerTemplate>
   <p class="mat-display-1">
-    {{!data?.edit ? (accessTranslation + '.add-new-category' | translate ):( accessTranslation + '.edit-new-category'|
-    translate)}}
+    <ng-container *ngIf="isEditedCategory(data.editedCategory ?? null); else addNewCategory">
+      {{ accessTranslation + '.edit-new-category' | translate }}
+    </ng-container>
+    <ng-template #addNewCategory> {{ accessTranslation + '.add-new-category' | translate }} </ng-template>
   </p>
 </ng-template>
 
@@ -29,7 +31,7 @@
     mat-stroked-button
     color="primary"
     class="bg-white"
-    [disabled]="!getFormControl().valid"
+    [disabled]="!getFormControl().valid || editMode"
     (click)="submitForm()">
     {{ 'buttons.save' | translate }}
   </button>

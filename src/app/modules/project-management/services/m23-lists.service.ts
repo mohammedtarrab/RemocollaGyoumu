@@ -61,6 +61,14 @@ export class M23ListsService {
     const options = { observe: 'response', responseType: 'blob' };
     const url = this.apiEndpointsService.createUrlWithPathVariables('project-management', [
       'project',
+      'export-project',
+    ]);
+    return this.apiHttpService.get(url, options);
+  }
+  exportProjectsListSummary() {
+    const options = { observe: 'response', responseType: 'blob' };
+    const url = this.apiEndpointsService.createUrlWithPathVariables('project-management', [
+      'project',
       'export-projects-summary',
     ]);
     return this.apiHttpService.get(url, options);

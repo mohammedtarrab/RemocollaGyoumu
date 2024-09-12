@@ -12,7 +12,7 @@ import { availableRoutes } from 'src/app/core/constants/routes';
     <mat-slide-toggle
       #template
       [disabled]="isProjectManager"
-      [matTooltip]="isProjectManager ? 'cant deActivate project manager' : ''"
+      [matTooltip]="isProjectManager ? (accessTranslation + '.cant-deActivate' | translate) : ''"
       [checked]="cell.data.status === 1"
       color="primary"
       (change)="changeStatus($event)"

@@ -118,14 +118,6 @@ export class SpentHoursChartComponent implements M23Chart {
       });
     }
   }
-  reset() {
-    this.dateRange.emit(null)
-    this.charterService.getProjectCharter(this.projectId).subscribe(res => {
-      this.projectHoursChart.options.scales.y.suggestedMax = 25;
-      this.hoursChartFormGroup.get('datePickerRange').reset();
-      this.updateChartData(res);
-    });
-  }
   updateDate(date, type: string) {
     if (type === 'start') {
       this.startMonth = date;
@@ -186,5 +178,13 @@ export class SpentHoursChartComponent implements M23Chart {
     this.projectHoursChart.data.datasets[0].data = this.getValues;
     this.projectHoursChart.data.labels = this.getTranslatedLabels;
     this.projectHoursChart.update();
+  }
+  reset() {
+    this.dateRange.emit(null);
+    this.charterService.getProjectCharter(this.projectId).subscribe(res => {
+      this.projectHoursChart.options.scales.y.suggestedMax = 25;
+      this.hoursChartFormGroup.get('datePickerRange').reset();
+      this.updateChartData(res);
+    });
   }
 }
