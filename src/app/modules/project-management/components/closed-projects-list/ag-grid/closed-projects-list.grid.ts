@@ -21,7 +21,17 @@ export class ClosedProjectsListGrid extends AgGridComponent implements OnInit {
   noRowsTemplate: any;
   public listOfInputs = {
     project_name: { name: 'project-name', type: 'input', control: 'name' },
-    project_manager: { name: 'project-manager', type: 'input', control: 'projectManager' },
+    // project_manager: { name: 'project-manager', type: 'input', control: 'employee_name' },
+    project_manager: {
+      name: 'project-manager',
+      type: 'searchable-dropdown',
+      control: 'projectManager',
+      apiEndpoint: 'project-management/team-member/projects-managers',
+      label: 'project-manager',
+      placeholder: 'search-for-project-manager',
+      filterOn: 'employee_name',
+      showProperties: ['nameFamilyKanji', 'nameKanji'],
+    },
     status: {
       name: 'status',
       type: 'enum',
