@@ -117,7 +117,7 @@
         <mat-form-field appearance="outline" class="w-100 mb-1">
           <mat-label>{{ m23AccessTranslation + '.task' | translate }}</mat-label>
           <mat-select
-            [matTooltip]="disableTask ? 'tooltipMessage' : ''"
+            [matTooltip]="disableTask ? ('tooltip.task-completed' | translate) : ''"
             autocomplete="off"
             formControlName="model_id"
             panelClass="dropDown-overlay">
