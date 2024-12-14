@@ -1577,7 +1577,7 @@
       "entries-list": "Entries List",
       "chose-task": "Chose Tasks ",
       "change-task": "Change Tasks ",
-      "contain-entries": "this task contain Entries"
+      "contain-entries": "Unable to delete, The task contains entries"
     },
     "projects-list": {
       "id": "ID",
@@ -1667,7 +1667,8 @@
       "active": "Active",
       "inactive": "Inactive",
       "not-created": "Not Created",
-      "number": "No."
+      "number": "No.",
+      "search-for-project-manager": "Search For Project Mmanager"
     },
     "team-members-performance-list": {
       "title": "Team Members Performance List",
@@ -2499,7 +2500,8 @@
     "no-data-to-show": "No Data To Show",
     "project-must-end-after-it-starts": "Project Must End After It Starts",
     "invalid-end-date": "Project Must End After It Starts",
-    "name-already-exist": "The Name Already Exist"
+    "name-already-exist": "The Name Already Exist",
+    "edit-arrival-conflict-with-entry":"There is an entry before the arrival time"
   },
   "auth-pages": {
     "email-address": "Email Address",

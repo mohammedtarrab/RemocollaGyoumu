@@ -2521,7 +2521,8 @@
     "no-data-to-show": "データ無し",
     "project-must-end-after-it-starts": "プロジェクトは開始の後終了しなければなりません",
     "invalid-end-date": "Project Must End After It Starts",
-    "name-already-exist": "The Name Already Exist"
+    "name-already-exist": "The Name Already Exist",
+    "edit-arrival-conflict-with-entry": "There is an entry before the arrival time"
   },
   "auth-pages": {
     "email-address": "メールアドレス",
