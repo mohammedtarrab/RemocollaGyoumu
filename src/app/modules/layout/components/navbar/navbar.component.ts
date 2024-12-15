@@ -289,7 +289,8 @@ export class NavbarComponent implements OnInit, OnDestroy {
   updateDepartureTime(): void {
     if (
       typeof this.attendanceTime?.actual_departure !== 'number' &&
-      typeof this.attendanceTime?.edit_departure !== 'number'
+      typeof this.attendanceTime?.edit_departure !== 'number' ||
+      this.geTimeDateControl('edit_departure').invalid
     )
       return;
     this.attendanceService.editDepartureTime(this.geTimeDateControl('edit_departure').value).subscribe(res => {
@@ -329,7 +330,7 @@ export class NavbarComponent implements OnInit, OnDestroy {
                 this.attendanceTime = res.data.day_report;
               },
               error: () => {
-                this.getTodayReport()
+                this.getTodayReport();
               },
             });
           }

@@ -249,10 +249,10 @@ export class EntryTimelineComponent implements OnInit, OnDestroy {
   validatePinsWithEntries() {
     const entries: EntryType[] = this.getEntries().value;
     if (entries.length !== 0) {
-      if (
-        this.pins.comeTime > entries[0].starts_at ||
-        (typeof this.pins.leaveTime == 'number' && this.pins.leaveTime < entries[entries.length - 1].ends_at)
-      ) {
+      if (this.pins.comeTime > entries[0].starts_at) {
+        this.notify.showNotification(this.translate.instant('input-validation.edit-arrival-conflict-with-entry'));
+        this.goPinBack();
+      } else if (typeof this.pins.leaveTime == 'number' && this.pins.leaveTime < entries[entries.length - 1].ends_at) {
         this.notify.showNotification(this.translate.instant('input-validation.invalid-action'));
         this.goPinBack();
       } else {

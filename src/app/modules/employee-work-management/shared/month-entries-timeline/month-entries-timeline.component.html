@@ -53,7 +53,7 @@
           class="entries"
           matTooltipPosition="above"
           [matTooltip]="
-            entry.name + ' (' + (entry.starts_at | floatToTime) + ' ~ ' + (entry.ends_at | floatToTime) + ')'
+            entry.title + ' (' + (entry.starts_at | floatToTime) + ' ~ ' + (entry.ends_at | floatToTime) + ')'
           "
           *ngFor="let entry of r.all_entries; let i = index"
           [style]="{

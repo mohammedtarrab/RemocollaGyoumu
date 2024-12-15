@@ -212,15 +212,23 @@ export class AddEntryComponent implements OnInit, OnDestroy {
   }
 
   saveTimeSlot() {
-    const newEntry: boolean = this.selectedTimeSlot === undefined ? true : false;
+    const exist: boolean = this.selectedTimeSlot === undefined ? true : false;
     const copyEntryTypesArray = JSON.parse(JSON.stringify(this.data.entryTypesForm.value));
-    if (newEntry) copyEntryTypesArray.push(this.timeSlotForm.value);
-    if (!newEntry) copyEntryTypesArray[this.data.timeSlotIndex] = this.timeSlotForm.value;
+    if (exist) copyEntryTypesArray.push(this.timeSlotForm.value);
+    if (!exist) copyEntryTypesArray[this.data.timeSlotIndex] = this.timeSlotForm.value;
     if (!this.fillInReportService.validateTimeSlot(copyEntryTypesArray, this.data.unAvailableTimes, this.data.pins)) {
-      this.notify.showNotification(this.translate.instant(`input-validation.invalid-action`));
-      return;
+      if (this.fillInReportService.conflictWithArrivalTime) {
+        this.notify.showNotification(this.translate.instant(`input-validation.conflict-arrival`));
+        return;
+      } else if (this.fillInReportService.conflictWithDepartureTime) {
+        this.notify.showNotification(this.translate.instant(`input-validation.conflict-deparutre`));
+        return;
+      } else {
+        this.notify.showNotification(this.translate.instant(`input-validation.conflict-entry`));
+        return;
+      }
     }
-    newEntry ? this.pushNewSlot() : this.patchSlot();
+    exist ? this.pushNewSlot() : this.patchSlot();
     this.sort();
     this.closeDialog();
   }
