@@ -143,12 +143,14 @@ export class FilterTableComponent implements OnInit, OnChanges, OnDestroy {
 
     if (Object.keys(this.route.snapshot.queryParams).length > 1) {
       const filterObj = { ...this.route.snapshot.queryParams };
+
       for (let key in this.fields) {
         if (this.fields[key].type === 'date_picker_range') {
           if (filterObj[this.fields[key].control])
             filterObj[this.fields[key].control] = JSON.parse(filterObj[this.fields[key].control]);
         }
       }
+      
       const obj = { ...this.route.snapshot.queryParams, ...filterObj };
       for (const key in obj) {
         if (!isNaN(obj[key])) obj[key] = Number(obj[key]);
@@ -159,6 +161,7 @@ export class FilterTableComponent implements OnInit, OnChanges, OnDestroy {
           });
         }
       }
+
       for (let key in this.fields) {
         if (typeof this.fields[key]?.callApiFunction === 'function') {
           if (this.fields[key].control && obj[this.fields[key].control]) {

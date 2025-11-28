@@ -7,7 +7,7 @@ export const environment = {
 
   // DEV Version
   // apiURL: 'https://createdev.gyoumu.cloud/api',
-  apiURL: 'https://remocolladev.gyoumu.cloud/api',
+  apiURL: 'https://remocollatest.gyoumu.cloud/api',
   // apiURL: 'https://remocollatest.gyoumu.cloud/api',
 
 };

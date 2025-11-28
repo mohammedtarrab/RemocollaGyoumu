@@ -511,11 +511,11 @@ $my-theme: mat.define-light-theme(
     line-height: unset !important;
     color: var(--accentColor);
   }
-
-  .mat-form-field-appearance-outline .mat-form-field-outline,
-  .mat-select-arrow {
-    color: var(--primaryColor);
-  }
+// Change color border mat-form-field
+  // .mat-form-field-appearance-outline .mat-form-field-outline,
+  // .mat-select-arrow {
+  //   color: var(--primaryColor);
+  // }
 
   // .mat-select-value-text,
   // .mat-option-text {
